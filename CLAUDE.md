@@ -57,6 +57,10 @@ bugs, or next phases, update the relevant STATUS.md section and the Last
 updated date in the SAME commit as the change. Never leave STATUS.md stale
 after a push.
 
+## Status handoff
+
+At the end of every session where anything changed (code, decisions, or plans), update STATUS.md: bump Last updated, rewrite the TL;DR, move finished items to Shipped recently, and refresh In progress / Next up / Needs Jimmy. Commit it with the session's other changes and push. Never put secrets, API keys, env values, passwords, or client/patient personal details in STATUS.md. Assume this file is public.
+
 ## npm note
 The shared `~/.npm` cache has an unwritable entry on this machine. If an
 install fails with EACCES / `edgesOut`, add `--cache .superpowers/npm-cache`.
