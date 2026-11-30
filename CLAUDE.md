@@ -57,6 +57,62 @@ bugs, or next phases, update the relevant STATUS.md section and the Last
 updated date in the SAME commit as the change. Never leave STATUS.md stale
 after a push.
 
+## Status handoff
+
+At the end of every session where anything changed (code, decisions, or plans), update STATUS.md: bump Last updated, rewrite the TL;DR, move finished items to Shipped recently, and refresh In progress / Next up / Needs Jimmy. Commit it with the session's other changes and push. Never put secrets, API keys, env values, passwords, or client/patient personal details in STATUS.md. Assume this file is public.
+
 ## npm note
 The shared `~/.npm` cache has an unwritable entry on this machine. If an
 install fails with EACCES / `edgesOut`, add `--cache .superpowers/npm-cache`.
+
+---
+
+<!-- Vibe Coding Playbook sections, added 2026-11-30. Where a rule here conflicts with a rule above, the rule above wins and a note says so. -->
+
+## Project
+- Stack: Astro 7 static site, TypeScript, Vitest (with happy-dom and the Astro Container API), fonts via `@fontsource`, deployed to GitHub Pages by `.github/workflows/deploy.yml`. Pre-launch review gate and comment overlay backed by the `dkm-review` Cloudflare Worker in `worker/`. Contact form posts to Formspree.
+- Layout: `src/pages/` (one thin route file per page), `src/components/`, `src/layouts/Base.astro`, `src/data/` (`site.ts` is the single source for names, links and the form id; `review.ts` configures the gate), `src/scripts/` (client scripts), `src/styles/`, `tests/`, `worker/`, `public/review/`.
+- Run the app: `npm run dev` (port 3200). Production check: `npm run build` then `npm run preview`.
+- Run the tests: `npm test` (Vitest, `tests/`), `npm run typecheck`, and `cd worker && npm test` for the Worker. CI (`.github/workflows/ci.yml`) runs test, typecheck and build.
+- Playwright is NOT installed as a test dependency. (`.playwright-mcp/` is only screenshot output from the browser tool.) See `docs/setup-plan.md`.
+
+## Communication rules
+- End every task with a summary of 5 lines or fewer: what changed, what was tested and how, what is NOT tested, risks, and decisions needed from me.
+- Don't dump long logs or full files unless I ask.
+- When you need my input, ALWAYS use the AskUserQuestion tool. Never ask open-ended questions in chat.
+- Before any non-trivial change, state your assumptions in one line. Ask first if a wrong guess would waste real time.
+- Start bigger tasks in plan mode.
+
+## Testing rules
+- Before building a feature, turn each acceptance criterion in the spec into a test, and show me the test list first.
+- Tests must fail before the feature exists and pass after it's built.
+- Never edit a test just to make it pass without telling me why.
+  - Exception already written into "Hard rules" above: launching (removing noindex, robots disallow, the gate and the overlay) is meant to break tests, and updating them is part of that deliberate change. Still say which tests changed and why.
+- Every user-facing feature or page change needs a Playwright check of its main flow.
+  - Playwright is not installed yet. Until it is, say "NOT tested end to end" in the summary rather than skipping the line.
+- Run the full test suite and show me the results before saying a task is done.
+
+## Architecture rules
+Adapted to Astro's file-based routing (see `docs/decisions.md`).
+- Feature logic lives in its own component, data module or script (for example `src/components/ContactForm.astro` with `src/scripts/inquiry-form.ts`), or in `src/features/<name>/` once a feature needs more than one file. Route files in `src/pages/` stay thin and stay where the router needs them. Never move a route file to satisfy this rule.
+- Never import from another feature's internals, only from its public component or exported functions.
+- Shared code lives in `src/layouts/`, `src/styles/` (tokens) and `src/data/site.ts`. There is no `/shared` folder; do not create one.
+- Ask me before changing anything outside the current feature, and always before touching the review gate, the Worker, or the noindex/robots setup.
+- New features get a new component or module, not more code added to an existing one.
+
+## Workflow rules
+- Commit after every working step with a clear message.
+  - Work on a branch and open a PR rather than committing to `main`, since a push to `main` deploys the live site.
+- Before finishing, list the files you touched and what else could be affected.
+- Never put secrets in code. Use `.env`, and make sure it's in `.gitignore`.
+  - The Formspree form id and the review gate's salted hash are public by design (both ship in the built site); they are not secrets, and the gate is not security (see "Hard rules").
+- Add logging to new features.
+  - This is a static site with no server of its own; see `docs/setup-plan.md` for what logging means here.
+- Read `docs/decisions.md` before changing architecture, and add a line for each new decision.
+
+## Second-opinion review
+- When I ask for a review, review as if you didn't write the code. Report only bugs, security holes, or data-loss risks, each tied to a spec requirement or a failing test. No style nitpicks.
+- External reviewers (like Codex) are read-only. Only Claude Code edits code.
+
+## Lessons learned
+- 2026-11-30: Asked an open-ended question in chat instead of using AskUserQuestion. Every question goes through the tool.
