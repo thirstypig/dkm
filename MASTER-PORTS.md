@@ -24,6 +24,7 @@ Every project keeps a byte-identical copy of this file at its root (e.g., `~/Pro
 | **thefantasticleagues-www**           | 3011     | —    | —         | —          | —     | —     | Astro dev + preview pinned to 3011 (TinaCMS wrapper) |
 | **bbq-judge / thejudgetool**          | 3030     | 4030 | —         | 5444       | 6383  | —     | Next.js app |
 | **bbq-judge / thejudgetool.com-www**  | 3031     | —    | —         | —          | —     | —     | Reserved slot for marketing dev port |
+| **bbq-judge / thejudgetool/tasting**  | 3032     | —    | —         | —          | —     | —     | Tasting by The Judge Tool — separate Next.js app in the `tasting/` folder of the thejudgetool repo |
 | **ktv-singer**                        | 3040     | 4040 | —         | 5445       | 6385  | —     | Multi-repo (app/server/shared/tvos/web/infra). Socket.IO shares the API port 4040; 8040 is reserved but nothing listens on it |
 | **tastemakers-web**                   | 3050     | —    | —         | —          | —     | —     | Next.js (public) |
 | **tastemakers-backend**               | —        | 4050 | —         | 5446       | 6384  | 4051  | `php artisan serve --port=4050`. 4051 is reserved for an admin panel, but nothing in the repo starts it |
@@ -94,6 +95,7 @@ I manage multiple projects on this machine. The global port registry:
 thefantasticleagues-app  → FE: 3010 | API: 4010 | PG: 5442 | Redis: 6381
 thefantasticleagues-www  → FE: 3011
 bbq-judge/thejudgetool   → FE: 3030 | API: 4030 | PG: 5444 | Redis: 6383
+bbq-judge/tasting        → FE: 3032
 ktv-singer               → FE: 3040 | API: 4040 (Socket.IO on same port) | PG: 5445 | Redis: 6385
 tastemakers-web          → FE: 3050
 tastemakers-backend      → API: 4050 | Admin: 4051 (reserved, unused) | PG: 5446 | Redis: 6384
@@ -150,6 +152,7 @@ lsof -i -P -n | grep LISTEN | grep -E '3010|3011|3020|3030|3031|3040|3050|3060|3
 
 ## 📝 Changelog
 
+- **2026-10-12** — Added **Tasting by The Judge Tool** on **FE 3032**, inside the existing bbq-judge block (3030–3039). It is a separate Next.js app in the `tasting/` folder of the `thejudgetool` repo, with its own database and its own Railway service. *(Restored 2026-11-21: this entry was first written into the thejudgetool mirror only, so the 2026-11-12 sync from this canonical file erased it. It now lives here and is synced to every mirror.)*
 - **2026-09-12** — **Aligned project code with this table, starting with the 4060 collisions.** alephco.io-app was running on 4060 while two other projects fell back to it: tabledrop's web app would have sent scrape requests to Aleph's server.
   - **bahtzang-trader** now uses 3070/4070 in its code fallbacks, CORS default, `railway.toml` fallback, `.env.example` files and docs. Railway sets `PORT`, so production was never on 4060.
   - **tabledrop** moved its scraper to 4080 and Redis to 6387 (code defaults, `.env.example`, status and tech pages, docs), which closes its TD-003. The scraper got its own row above.

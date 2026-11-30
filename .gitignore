@@ -5,3 +5,7 @@ dist/
 .claude/
 .superpowers/
 .playwright-mcp/
+
+# Secrets
+.env
+.env.*
