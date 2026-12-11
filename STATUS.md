@@ -1,57 +1,54 @@
 # STATUS — DKM
 Last updated: 2026-12-11
-TL;DR: The five-page site is built and live behind a review password, hidden from search, waiting on Donyell's review of copy, photos and name spelling. After her feedback comes launch; the playbook PR is merged and a small fixes PR is open.
+TL;DR: The five-page site goes public when the launch PR merges: review gate removed, indexable, full SEO head (canonical, social cards, structured data, sitemap). Contact form verified with a live test submission. Next: blog, FAQ, Credits and Press pages.
 
 ## What it is
-Marketing site for Donyell Kennedy-McCullough's talent producing and booking business, for producers, networks, brands, agencies and creator-led shows that need Black guests and talent. It presents her as "Former SVP, Artist & Talent Relations Strategy and Casting" (REVOLT, TV One, BET, Telepictures); "fractional" lives in the services copy, not her title. It is NOT a pricing page (no pricing anywhere), a credits/portfolio site (Credits page deferred), a blog, or a CMS. Built by James on her behalf; she approves all copy and photos before launch.
+Marketing site for Donyell Kennedy-McCullough's talent producing and booking business, for producers, networks, brands, agencies and creator-led shows that need Black guests and talent. It presents her as "SVP, Artist & Talent Relations Strategy and Casting" (REVOLT, TV One, BET, Telepictures), without "Former" by Jimmy's call; "fractional" lives in the services copy, not her title. It is NOT a pricing page (no pricing anywhere) or a CMS. Built by James on her behalf.
 
 ## Stack & hosting
 - Astro 7 static site, TypeScript strict, fonts self-hosted via @fontsource.
-- Tests: Vitest (72) with the Astro Container API and happy-dom; Worker tests via `node --test` (9).
-- GitHub Pages via Actions (deploys on push to `main`), custom domain with enforced HTTPS (certificate auto-renews).
+- Tests: Vitest (64) with the Astro Container API and happy-dom.
+- GitHub Pages via Actions (deploys on push to `main`, gated on typecheck and tests), custom domain with enforced HTTPS (certificate auto-renews).
 - DNS: Squarespace Domains, `dkm` subdomain points at GitHub Pages.
 - Contact form: Formspree (connected; submissions emailed by Formspree).
-- Review comments: a Cloudflare Worker (`dkm-review`) with KV storage, CORS locked to the site.
+- SEO: canonical URLs, Open Graph + Twitter card with a branded 1200x630 share image, JSON-LD (Person + ProfessionalService), hand-rolled `/sitemap.xml`, `robots.txt` allows all.
 
 ## URLs
-- Site (pre-launch, password-gated, hidden from search): https://dkm.pasadenaworks.com
+- Site: https://dkm.pasadenaworks.com
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-11: Launch PR: review gate, overlay and Worker code removed; indexable (404 stays noindex); SEO head, share card, sitemap; keyword page titles; "Former" dropped from her title.
+- 2026-12-11: Contact form verified end to end on the live site (Formspree accepted a marked TEST submission; inbox delivery to be confirmed by Jimmy).
+- 2026-12-11: Fixes PR: menu button tap target 44px, nav stays listed on phones without JavaScript, deploy runs typecheck.
 - 2026-12-11: Playbook PR #1 merged (rules in CLAUDE.md, docs/decisions.md, setup plan, spec template).
-- 2026-11-12: Pin mode hides the feedback panel so the page can be tapped.
-- 2026-11-12: Feedback overlay note no longer implies comments are private.
-- 2026-11-12: Pre-launch review layer: password gate, slide-out feedback sidebar, click-to-place pins.
-- 2026-11-12: Formspree inquiry form connected, with honeypot, keep-input-on-failure, and a not-connected state.
-- 2026-11-12: DKM monogram logo (header, footer, hero) and favicon.
-- 2026-11-12: Hidden from search: noindex on every page, robots.txt disallow-all, no sitemap.
-- 2026-11-12: Five-page site (Home, Services, How She Works, About, Contact) plus 404, from the approved design spec.
+- 2026-11-12: Formspree inquiry form, DKM monogram logo and favicon, five-page site (Home, Services, How She Works, About, Contact) plus 404.
 
 ## In progress
-- Donyell's review of copy, photos and name spelling via the feedback overlay.
-- Fixes PR (`fix/deferred-minors`): menu button tap target 44px, nav stays listed on phones without JavaScript, deploy runs typecheck.
+- Blog system with 2–3 draft posts for Donyell's approval (drafts stay unpublished until she approves).
+- FAQ page; Credits and Press pages from public-source research (`docs/research/2026-12-11-public-credits.md`), unpublished until she confirms the list.
 
 ## Open issues / blockers
-- The password gate is not security: the hash ships in public JavaScript and the repo is public.
-- The comment Worker accepts direct (non-browser) requests; no delete/moderation except the Cloudflare dashboard.
-- The logo reads "Kennedy McCullough" (no hyphen); logo files are marked as a working draft.
-- Deferred minor: the not-connected notice sits below the fields (moot while the form is connected).
+- Launched before Donyell's formal sign-off on copy and photos (Jimmy's call).
+- The title line without "Former" reads as a current role; her REVOLT tenure may have ended.
+- The logo reads "Kennedy McCullough" (no hyphen); the site text and share card use the hyphen.
+- The `dkm-review` Worker and its KV namespace are still deployed on Cloudflare until Jimmy deletes them.
 - No end-to-end browser tests; Playwright is not installed (plan in `docs/setup-plan.md`).
 
 ## Next up
-1. Collect and apply Donyell's feedback.
-2. Confirm name spelling and final logo with her (designer pass optional).
-3. Launch: remove the gate, overlay and Worker; remove the robots.txt block, then the noindex tag; add a sitemap; update the tests that guard these.
-4. Credits page once she supplies an approved list.
+1. Blog, FAQ, Credits and Press (PR B).
+2. Submit the sitemap in Google Search Console once live.
+3. Confirm name spelling and final logo with Donyell.
 
 ## Recent decisions
-- 2026-11-30: Playbook folder rules adapted for Astro's file-based routing; page files stay thin and where the router needs them. Why: a `/features` folder can't hold Astro route files.
-- 2026-11-12: Added a password gate and feedback overlay after first shipping with no gate. Why: the owner asked for it.
+- 2026-12-11: Launched publicly before Donyell's sign-off. Why: Jimmy's call.
+- 2026-12-11: Title line drops "Former". Why: Jimmy's call, accepting it reads as current.
+- 2026-12-11: Hand-rolled sitemap, branded share card instead of a photo. Why: five pages need no dependency; no unapproved photo in social previews.
+- 2026-11-30: Playbook folder rules adapted for Astro's file-based routing. Why: a `/features` folder can't hold Astro route files.
 - 2026-11-12: Muted text darkened from #8A8780 to #6F6C65. Why: WCAG AA contrast.
-- 2026-11-12: Hidden from search until Donyell approves, enforced by tests. Why: she approves all copy before launch.
-- 2026-11-12: Astro static site on GitHub Pages with Formspree, no backend. Why: mirrors the sibling sites.
 
 ## Needs Jimmy
-- Review and merge the fixes PR (`fix/deferred-minors`).
-- Get Donyell's review and her answer on the name spelling and logo.
-- Deploy-type commands (`wrangler deploy`, `gh repo create`) must be run by Jimmy; auto mode blocks them.
+- Merge PR #2 (fixes), then the launch PR. Merging the launch PR is what makes the site public.
+- Confirm the TEST inquiry email arrived (name "TEST — ignore (James)").
+- Delete the Cloudflare Worker: `npx wrangler@4 delete --name dkm-review`, then the `dkm-review-COMMENTS` KV namespace in the dashboard.
+- Add the site to Google Search Console and submit `/sitemap.xml`.

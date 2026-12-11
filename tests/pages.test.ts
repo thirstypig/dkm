@@ -127,6 +127,6 @@ describe('every page', () => {
 
   it('404 links home and is noindex', () => {
     expect(text(html.notFound)).toContain('Page not found');
-    expect(html.notFound).toContain('noindex, nofollow');
+    expect(html.notFound).toContain('<meta name="robots" content="noindex">');
   });
 });

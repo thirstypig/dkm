@@ -5,7 +5,8 @@ business. Built by James on her behalf; **she approves all copy and photos.**
 
 - Spec: `docs/superpowers/specs/2026-11-12-dkm-site-design.md`
 - Plan: `docs/superpowers/plans/2026-11-12-dkm-site.md`
-- Visual source of truth (tokens, copy): `review/index.html`
+- Visual source of truth (tokens, copy): `review/index.html` (a design
+  mockup in the repo, not the removed review gate)
 
 ## Stack
 Astro 7 static · Vitest · fonts self-hosted via `@fontsource` · GitHub Pages
@@ -19,28 +20,30 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
 
 ## Hard rules
 - **No pricing anywhere** on the site (tests enforce it).
-- Title line is exactly `Former SVP, Artist & Talent Relations Strategy and Casting`.
-  Never include LinkedIn's "(NOT HR)".
-- **Hidden from search engines** until Donyell approves: noindex meta on every
-  page + `robots.txt` disallow-all + no sitemap. To launch, remove all three
-  deliberately (tests will need updating — that is the point).
-- **Review gate + feedback overlay** (pre-launch only): `public/review/`
-  (gate.js, overlay.js), config in `src/data/review.ts` (salted hash, Worker
-  URL), loaded from `src/layouts/Base.astro`. Comments live in the
-  `dkm-review` Cloudflare Worker (`worker/`, KV `dkm-review-COMMENTS`, CORS
-  locked to dkm.pasadenaworks.com, threads = the five page names). The gate is
-  NOT security — the hash ships in public JS. Deploy the Worker with
-  `cd worker && npx wrangler@4 deploy`; test with `cd worker && npm test`.
-  **At launch remove the gate, overlay, and Worker** along with noindex.
+- Title line is exactly `SVP, Artist & Talent Relations Strategy and Casting`.
+  Never include LinkedIn's "(NOT HR)", and never the word "Former" (James's
+  call, 2026-12-11, knowing it reads as a current role).
+- **Public and indexable** since launch (2026-12-11, James's call, before
+  Donyell's formal sign-off). Only the 404 is noindex. `robots.txt` allows all
+  and names `/sitemap.xml`, which is hand-rolled in `src/pages/sitemap.xml.ts`:
+  **add every new public page to its `paths` list** (dist tests fail if not).
+- **SEO head** lives in `src/layouts/Base.astro`: canonical, Open Graph,
+  Twitter card, JSON-LD (Person + ProfessionalService). Share image is
+  `public/og.png`, rendered from `brand/og-card.html` (serve repo root, screenshot
+  the `.card` at 1200x630). Re-render it if her name or title line changes.
+- The pre-launch review gate, feedback overlay and `worker/` are gone. The
+  deployed `dkm-review` Worker and KV namespace must be deleted by James
+  (`npx wrangler@4 delete --name dkm-review`, then the KV namespace in the
+  Cloudflare dashboard).
 - Photos: only Donyell, only from `src/assets/photos/`. No children, other
   talent, or third-party images.
 - Copy in American English.
 
-## Current status (2026-11-12)
-Live at https://dkm.pasadenaworks.com behind the review gate, HTTPS
-enforced, noindex. Formspree form connected. Waiting on Donyell's review
-(copy, photos, name spelling — logo lacks the hyphen). Full picture in
-`STATUS.md`.
+## Current status (2026-12-11)
+Launching publicly at https://dkm.pasadenaworks.com (HTTPS enforced, indexable,
+Formspree verified with a live test). Blog, FAQ, Credits and Press pages are
+next. Name spelling on the logo (no hyphen) is still unconfirmed with Donyell.
+Full picture in `STATUS.md`.
 
 ## Traps
 - **Pages HTTPS cert never issues** if the custom domain was saved before DNS

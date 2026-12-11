@@ -3,7 +3,7 @@ import { site } from '../src/data/site';
 
 describe('site data', () => {
   it('title line is the approved LinkedIn-derived title', () => {
-    expect(site.titleLine).toBe('Former SVP, Artist & Talent Relations Strategy and Casting');
+    expect(site.titleLine).toBe('SVP, Artist & Talent Relations Strategy and Casting');
     expect(site.titleLine).not.toContain('NOT HR');
   });
 
