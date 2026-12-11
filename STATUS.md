@@ -36,9 +36,28 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - No end-to-end browser tests; Playwright is not installed (plan in `docs/setup-plan.md`).
 
 ## Next up
-1. Donyell reviews the 3 blog drafts, the FAQ, and the Credits/Press lists (gaps: BET, Telepictures and REVOLT credits; which TV One title she prefers).
-2. Submit the sitemap in Google Search Console once live.
-3. Confirm name spelling and final logo with Donyell.
+### P1 — launch (Jimmy)
+1. Tell Donyell before merging: the site goes public without her sign-off, and the title reads as a current SVP role (her own concept doc says "Former Senior Vice President").
+2. Merge PR #2 → #3 → #4, in order (each deploys).
+3. Verify live: `robots.txt` allows crawling, `/sitemap.xml` and `/faq/` load, share card shows in LinkedIn Post Inspector, Google Rich Results Test passes on home and `/faq/`.
+4. Confirm the TEST inquiry email arrived ("TEST — ignore (James)").
+5. Delete the review Worker (`npx wrangler@4 delete --name dkm-review`) and the `dkm-review-COMMENTS` KV namespace.
+6. Google Search Console: verify the domain (TXT record in Squarespace DNS), submit `/sitemap.xml`.
+
+### P2 — content and approvals (Donyell)
+1. Review the live site copy, photos and FAQ.
+2. Name spelling and logo hyphen; if it changes, re-render `public/og.png` from `brand/og-card.html`.
+3. Approve or edit the 3 blog drafts in `src/content/blog/`; publish with `draft: false`.
+4. Confirm Credits (20) and Press (5) from `docs/research/2026-12-11-public-credits.md`; fill BET, Telepictures and REVOLT gaps and her REVOLT end date; pick the TV One title wording; then `published: true`.
+5. Decide on analytics (e.g. Cloudflare Web Analytics, cookieless); none is installed.
+
+### P3 — later
+1. Playwright end-to-end tests for the contact form and mobile nav (`docs/setup-plan.md`).
+2. Google Business Profile for local search, if she wants it.
+3. Regular posts: turn her newsletter and LinkedIn posts into blog posts.
+4. Check the Formspree plan's monthly submission cap before inquiries grow.
+5. Optional designer pass on the logo (still a working draft).
+6. Per-post share images once posts are published.
 
 ## Recent decisions
 - 2026-12-11: Launched publicly before Donyell's sign-off. Why: Jimmy's call.
@@ -48,8 +67,5 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - 2026-11-12: Muted text darkened from #8A8780 to #6F6C65. Why: WCAG AA contrast.
 
 ## Needs Jimmy
-- Merge PR #2 (fixes), then the launch PR. Merging the launch PR is what makes the site public.
-- Confirm the TEST inquiry email arrived (name "TEST — ignore (James)").
-- Delete the Cloudflare Worker: `npx wrangler@4 delete --name dkm-review`, then the `dkm-review-COMMENTS` KV namespace in the dashboard.
-- Add the site to Google Search Console and submit `/sitemap.xml`.
-- Send Donyell the blog drafts (`src/content/blog/`) and the credits research (`docs/research/2026-12-11-public-credits.md`) to approve.
+- Everything under P1 above, starting with telling Donyell.
+- Send Donyell the P2 items to approve.
