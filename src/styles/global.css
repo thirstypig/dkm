@@ -37,7 +37,8 @@ a.logo:hover { color: var(--accent); }
 .nav a { text-decoration: none; color: var(--text); }
 .nav a:hover { color: var(--accent); }
 .nav a[aria-current="page"] { color: var(--muted); }
-.nav .ig { display: inline-flex; }
+.nav .social { display: inline-flex; }
+.nav .social + .social { margin-left: calc(-1 * var(--s3)); } /* keep the two icons a pair */
 .burger { display: none; min-height: 44px; min-width: 44px; margin-right: calc(-1 * var(--s2)); background: none; border: 0; padding: 0 var(--s2); font-family: var(--font-ui); font-size: 12px; letter-spacing: var(--track-ui); text-transform: uppercase; color: var(--ink); cursor: pointer; }
 
 /* buttons */
@@ -137,6 +138,7 @@ a.logo:hover { color: var(--accent); }
   .js .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 20; flex-direction: column; align-items: flex-start; gap: 0; background: var(--paper); border-bottom: 1px solid var(--rule); padding: 0 var(--s3) var(--s3); font-size: 14px; }
   .js .nav.nav--open { display: flex; }
   .nav a { padding: var(--s3) 0; width: 100%; border-top: 1px solid var(--rule); }
+  .nav .social + .social { margin-left: 0; }
   .split { grid-template-columns: 1fr; min-height: 0; }
   .split .txt { padding: var(--s5) var(--s3); order: 2; }
   .split .img { min-height: 460px; order: 1; }

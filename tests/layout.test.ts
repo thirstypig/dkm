@@ -65,6 +65,15 @@ describe('Base layout', () => {
 });
 
 describe('Header', () => {
+  it('links Instagram then LinkedIn as icons, top right', async () => {
+    const html = await container.renderToString(Header, { props: {} });
+    const ig = html.indexOf(`href="${site.socials.find((s) => s.label === 'Instagram')!.href}"`);
+    const li = html.indexOf(`href="${site.socials.find((s) => s.label === 'LinkedIn')!.href}"`);
+    expect(ig).toBeGreaterThan(-1);
+    expect(li).toBeGreaterThan(ig);
+    expect(html).toMatch(/<a[^>]*aria-label="LinkedIn"[^>]*>\s*<svg/);
+  });
+
   it('mobile menu button toggles nav with aria-expanded', async () => {
     const html = await container.renderToString(Header, { props: {} });
     expect(html).toMatch(/<button[^>]*aria-controls="site-nav"/);
