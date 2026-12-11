@@ -1,6 +1,6 @@
 # STATUS — DKM
 Last updated: 2026-12-11
-TL;DR: LIVE and public since 2026-12-11 (PRs #2–#4 merged): indexable, full SEO head, FAQ page, contact form verified. Blog drafts, Credits and Press wait for Donyell's approval. Next: Search Console, then her review.
+TL;DR: LIVE and public since 2026-12-11 (PRs #2–#4 merged): indexable, full SEO head, FAQ page, contact form verified. Blog drafts, Credits and Press wait for Donyell's approval. Search Console verified, sitemap submitted. Next: Donyell's review.
 
 ## What it is
 Marketing site for Donyell Kennedy-McCullough's talent producing and booking business, for producers, networks, brands, agencies and creator-led shows that need Black guests and talent. It presents her as "SVP, Artist & Talent Relations Strategy and Casting" (REVOLT, TV One, BET, Telepictures), without "Former" by Jimmy's call; "fractional" lives in the services copy, not her title. It is NOT a pricing page (no pricing anywhere) or a CMS. Built by James on her behalf.
@@ -43,7 +43,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 3. Check the share card in LinkedIn Post Inspector and run Google's Rich Results Test on home and `/faq/`.
 4. Form verified 2026-12-11: inquiries reach Jimmy's Formspree account inbox. Decide whether to also forward them to Jimmy's main inbox and/or Donyell (Gmail filter on `from:formspree.io`, or a paid Formspree plan for multiple To addresses). Check Formspree's Spam tab regularly: it caught the first two test submissions.
 5. ~~Delete the review Worker and its KV namespace~~ Done 2026-12-11.
-6. Google Search Console: URL-prefix property for https://dkm.pasadenaworks.com/, verified by HTML meta tag; then submit `sitemap.xml` and request indexing of the home page.
+6. ~~Google Search Console~~ Verified and `sitemap.xml` submitted 2026-12-11; verification meta tag kept in `Base.astro`. Still worth doing: URL Inspection → Request indexing on the home page.
 
 ### P2 — content and approvals (Donyell)
 1. Review the live site copy, photos and FAQ.

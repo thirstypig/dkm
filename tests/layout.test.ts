@@ -23,6 +23,11 @@ describe('Base layout', () => {
     expect(hidden).toContain('<meta name="robots" content="noindex">');
   });
 
+  it('carries the Google Search Console verification tag', async () => {
+    const html = await container.renderToString(Base, { props: { title: 'T', description: 'D' } });
+    expect(html).toContain('<meta name="google-site-verification" content="j77mstcC3NIh46dZTfcz4A7SfrL5ZdGaoHeDMiFn_2U">');
+  });
+
   it('renders the page description', async () => {
     const html = await container.renderToString(Base, { props: { title: 'T', description: 'D' } });
     expect(html).toContain('<meta name="description" content="D">');
