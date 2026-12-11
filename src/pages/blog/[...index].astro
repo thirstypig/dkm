@@ -1,0 +1,30 @@
+---
+/* Blog index. Built only once a post is published (or in dev, where drafts
+   show), so the live site never has an empty blog page. */
+import Base from '../../layouts/Base.astro';
+import { visiblePosts } from '../../data/blog';
+
+export function getStaticPaths() {
+  return visiblePosts.length ? [{ params: { index: undefined } }] : [];
+}
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Blog: Talent Booking and Producing" description="Notes from Donyell Kennedy-McCullough on talent booking, talent producing, and finding the right Black talent for shows, brands and events.">
+  <div class="wrap ph">
+    <p class="eyebrow">Blog</p>
+    <h1 class="h-display h1">Notes on booking talent</h1>
+  </div>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <ul class="posts">
+        {visiblePosts.map((p) => (
+          <li>
+            <p class="eyebrow">{fmt(p.frontmatter.date)}{p.frontmatter.draft && ' · Draft'}</p>
+            <h2><a href={`/blog/${p.slug}/`}>{p.frontmatter.title}</a></h2>
+            <p>{p.frontmatter.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -3,8 +3,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://dkm.pasadenaworks.com',
 
-  // NO @astrojs/sitemap, deliberately: the site stays hidden from search
-  // engines (noindex + robots disallow) until Donyell approves the copy.
+  // Sitemap is hand-rolled in src/pages/sitemap.xml.ts (no integration).
 
   // Fail on a busy port instead of quietly taking the next one. 3200 comes
   // from ~/Projects/MASTER-PORTS.md; a busy reserved port means a stale

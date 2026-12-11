@@ -1,0 +1,30 @@
+---
+/* Not built until Donyell confirms it (press.published), except in dev. */
+import Base from '../../layouts/Base.astro';
+import { press } from '../../data/press';
+
+export function getStaticPaths() {
+  return press.published || import.meta.env.DEV ? [{ params: { index: undefined } }] : [];
+}
+---
+<Base title="Press" description="Press, announcements and podcast appearances featuring Donyell Kennedy-McCullough, talent producer and talent booker." noindex={!press.published}>
+  <div class="wrap ph">
+    <p class="eyebrow">Press</p>
+    <h1 class="h-display h1">In the press</h1>
+  </div>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <ul class="tl">
+        {press.items.map((p) => (
+          <li>
+            <span class="yr">{p.year}</span>
+            <div>
+              <div class="co"><a href={p.source} target="_blank" rel="noopener">{p.title}</a></div>
+              <div class="role">{p.outlet} · {p.kind}</div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

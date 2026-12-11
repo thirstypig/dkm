@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faq } from '../data/faq';
+
+const ld = [{
+  '@type': 'FAQPage',
+  mainEntity: faq.map((q) => ({
+    '@type': 'Question',
+    name: q.question,
+    acceptedAnswer: { '@type': 'Answer', text: q.answer },
+  })),
+}];
+---
+<Base
+  title="FAQ: Talent Producing and Talent Booking"
+  description="Answers to common questions about hiring a talent producer or talent booker: what the work covers, who it's for, and how to get started."
+  ld={ld}
+>
+  <div class="wrap ph">
+    <p class="eyebrow">FAQ</p>
+    <h1 class="h-display h1">Questions producers ask</h1>
+  </div>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <dl class="faq">
+        {faq.map((q) => (
+          <div>
+            <dt>{q.question}</dt>
+            <dd>{q.answer}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <CtaBand heading="Tell her about your project" />
+</Base>

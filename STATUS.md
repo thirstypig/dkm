@@ -1,13 +1,13 @@
 # STATUS — DKM
 Last updated: 2026-12-11
-TL;DR: The five-page site goes public when the launch PR merges: review gate removed, indexable, full SEO head (canonical, social cards, structured data, sitemap). Contact form verified with a live test submission. Next: blog, FAQ, Credits and Press pages.
+TL;DR: The five-page site goes public when the launch PR merges: review gate removed, indexable, full SEO head (canonical, social cards, structured data, sitemap). Contact form verified with a live test submission. PR B adds an FAQ page (live) plus a blog, Credits and Press that stay unbuilt until Donyell approves them.
 
 ## What it is
 Marketing site for Donyell Kennedy-McCullough's talent producing and booking business, for producers, networks, brands, agencies and creator-led shows that need Black guests and talent. It presents her as "SVP, Artist & Talent Relations Strategy and Casting" (REVOLT, TV One, BET, Telepictures), without "Former" by Jimmy's call; "fractional" lives in the services copy, not her title. It is NOT a pricing page (no pricing anywhere) or a CMS. Built by James on her behalf.
 
 ## Stack & hosting
 - Astro 7 static site, TypeScript strict, fonts self-hosted via @fontsource.
-- Tests: Vitest (64) with the Astro Container API and happy-dom.
+- Tests: Vitest (76) with the Astro Container API and happy-dom.
 - GitHub Pages via Actions (deploys on push to `main`, gated on typecheck and tests), custom domain with enforced HTTPS (certificate auto-renews).
 - DNS: Squarespace Domains, `dkm` subdomain points at GitHub Pages.
 - Contact form: Formspree (connected; submissions emailed by Formspree).
@@ -25,8 +25,8 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - 2026-11-12: Formspree inquiry form, DKM monogram logo and favicon, five-page site (Home, Services, How She Works, About, Contact) plus 404.
 
 ## In progress
-- Blog system with 2–3 draft posts for Donyell's approval (drafts stay unpublished until she approves).
-- FAQ page; Credits and Press pages from public-source research (`docs/research/2026-12-11-public-credits.md`), unpublished until she confirms the list.
+- PR B (`content/blog-faq`): FAQ page (public, FAQPage structured data); blog system (Markdown in `src/content/blog/`, RSS at `/blog/rss.xml`, BlogPosting data) with 3 drafts for Donyell; Credits (20 items) and Press (5 items) from public-source research, not built until she confirms. Footer "More" links appear per section as each goes public.
+- To publish: a post → set `draft: false` in its file; Credits/Press → set `published: true` in `src/data/credits.ts` / `src/data/press.ts`. Sitemap, footer and RSS follow automatically. Drafts and hidden pages render under `npm run dev` for preview.
 
 ## Open issues / blockers
 - Launched before Donyell's formal sign-off on copy and photos (Jimmy's call).
@@ -36,7 +36,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - No end-to-end browser tests; Playwright is not installed (plan in `docs/setup-plan.md`).
 
 ## Next up
-1. Blog, FAQ, Credits and Press (PR B).
+1. Donyell reviews the 3 blog drafts, the FAQ, and the Credits/Press lists (gaps: BET, Telepictures and REVOLT credits; which TV One title she prefers).
 2. Submit the sitemap in Google Search Console once live.
 3. Confirm name spelling and final logo with Donyell.
 
@@ -52,3 +52,4 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Confirm the TEST inquiry email arrived (name "TEST — ignore (James)").
 - Delete the Cloudflare Worker: `npx wrangler@4 delete --name dkm-review`, then the `dkm-review-COMMENTS` KV namespace in the dashboard.
 - Add the site to Google Search Console and submit `/sitemap.xml`.
+- Send Donyell the blog drafts (`src/content/blog/`) and the credits research (`docs/research/2026-12-11-public-credits.md`) to approve.
