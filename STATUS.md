@@ -1,6 +1,6 @@
 # STATUS — DKM
-Last updated: 2026-11-30
-TL;DR: The five-page site is built and live behind a review password, hidden from search, waiting on Donyell's review of copy, photos and name spelling. After her feedback comes launch; meanwhile the playbook PR awaits Jimmy's review.
+Last updated: 2026-12-11
+TL;DR: The five-page site is built and live behind a review password, hidden from search, waiting on Donyell's review of copy, photos and name spelling. After her feedback comes launch; the playbook PR is merged and a small fixes PR is open.
 
 ## What it is
 Marketing site for Donyell Kennedy-McCullough's talent producing and booking business, for producers, networks, brands, agencies and creator-led shows that need Black guests and talent. It presents her as "Former SVP, Artist & Talent Relations Strategy and Casting" (REVOLT, TV One, BET, Telepictures); "fractional" lives in the services copy, not her title. It is NOT a pricing page (no pricing anywhere), a credits/portfolio site (Credits page deferred), a blog, or a CMS. Built by James on her behalf; she approves all copy and photos before launch.
@@ -18,6 +18,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-11: Playbook PR #1 merged (rules in CLAUDE.md, docs/decisions.md, setup plan, spec template).
 - 2026-11-12: Pin mode hides the feedback panel so the page can be tapped.
 - 2026-11-12: Feedback overlay note no longer implies comments are private.
 - 2026-11-12: Pre-launch review layer: password gate, slide-out feedback sidebar, click-to-place pins.
@@ -28,13 +29,13 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 
 ## In progress
 - Donyell's review of copy, photos and name spelling via the feedback overlay.
-- Playbook PR (#1, `setup/playbook`): adds the playbook rules to CLAUDE.md, `docs/decisions.md`, the spec template and `docs/setup-plan.md`, plus this STATUS.md handoff. Docs only; awaiting Jimmy's review.
+- Fixes PR (`fix/deferred-minors`): menu button tap target 44px, nav stays listed on phones without JavaScript, deploy runs typecheck.
 
 ## Open issues / blockers
 - The password gate is not security: the hash ships in public JavaScript and the repo is public.
 - The comment Worker accepts direct (non-browser) requests; no delete/moderation except the Cloudflare dashboard.
 - The logo reads "Kennedy McCullough" (no hyphen); logo files are marked as a working draft.
-- Deferred minor items from final review: the not-connected notice sits below the fields; phones without JavaScript can't open the menu; the menu button tap target is about 34px; deploy skips the typecheck.
+- Deferred minor: the not-connected notice sits below the fields (moot while the form is connected).
 - No end-to-end browser tests; Playwright is not installed (plan in `docs/setup-plan.md`).
 
 ## Next up
@@ -51,6 +52,6 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - 2026-11-12: Astro static site on GitHub Pages with Formspree, no backend. Why: mirrors the sibling sites.
 
 ## Needs Jimmy
-- Review and merge the playbook PR #1. After merging, run `git checkout -- MASTER-PORTS.md` in your checkout before pulling (it has a local edit that would block the pull).
+- Review and merge the fixes PR (`fix/deferred-minors`).
 - Get Donyell's review and her answer on the name spelling and logo.
 - Deploy-type commands (`wrangler deploy`, `gh repo create`) must be run by Jimmy; auto mode blocks them.

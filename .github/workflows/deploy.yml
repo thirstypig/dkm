@@ -26,11 +26,12 @@ jobs:
         with:
           node-version: 22
 
-      # Gate the deploy on the tests, including the built-site checks
+      # Gate the deploy on typecheck and the tests, including the built-site checks
       # (noindex everywhere, robots disallow, no pricing).
       - name: Test, build, test the build
         run: |
           npm ci
+          npm run typecheck
           npm run test
           npm run build
           npm run test
