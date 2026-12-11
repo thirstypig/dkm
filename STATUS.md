@@ -18,6 +18,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-11: LinkedIn icon beside Instagram in the header (desktop top right; phone menu).
 - 2026-12-11: Per-page SEO: typed WebPage node (AboutPage, ContactPage, FAQPage) with breadcrumbs on every page, a WebSite node, no canonical on the 404.
 - 2026-12-11: Went live: PRs #2, #3, #4 merged and deployed; review Worker and KV namespace deleted.
 - 2026-12-11: Launch PR: review gate, overlay and Worker code removed; indexable (404 stays noindex); SEO head, share card, sitemap; keyword page titles; "Former" dropped from her title.
