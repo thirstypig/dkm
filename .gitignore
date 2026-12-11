@@ -2,6 +2,11 @@ node_modules/
 dist/
 .astro/
 .DS_Store
-.claude/
+.claude/*
+!.claude/commands/
 .superpowers/
 .playwright-mcp/
+
+# Secrets
+.env
+.env.*
