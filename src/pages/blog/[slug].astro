@@ -25,7 +25,7 @@ const ld = [{
   publisher: { '@id': `${origin.href}#business` },
 }];
 ---
-<Base title={title} description={description} ogType="article" ld={ld} noindex={draft}>
+<Base title={title} description={description} ogType="article" ld={ld} trail={[{ name: 'Blog', path: '/blog/' }, { name: title, path: `/blog/${post.slug}/` }]} noindex={draft}>
   <article class="wrap ph post">
     <p class="eyebrow"><a href="/blog/">Blog</a> · <time datetime={date}>{pretty}</time>{draft && ' · Draft'}</p>
     <h1 class="h-display h1">{title}</h1>

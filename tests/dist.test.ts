@@ -94,6 +94,28 @@ describe.skipIf(!existsSync(DIST))('built site', () => {
     expect(title('contact/index.html')).toContain('Donyell Kennedy-McCullough');
   });
 
+  it('each page declares itself: one H1, a typed WebPage node, breadcrumbs below home', () => {
+    const types: Record<string, string> = { '/about/': 'AboutPage', '/contact/': 'ContactPage', '/faq/': 'FAQPage' };
+    for (const p of live) {
+      const html = readFileSync(p, 'utf8');
+      const path = pathOf(p);
+      expect((html.match(/<h1[\s>]/g) ?? []).length, p).toBe(1);
+      const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])['@graph'];
+      const page = graph.find((n: { '@id'?: string }) => n['@id'] === `${ORIGIN}${path}#webpage`);
+      expect(page, p).toBeTruthy();
+      expect(page['@type'], p).toBe(types[path] ?? 'WebPage');
+      expect(page.isPartOf?.['@id'], p).toBe(`${ORIGIN}/#website`);
+      if (path === '/') continue;
+      const items = page.breadcrumb.itemListElement;
+      expect(items[0].item, p).toBe(`${ORIGIN}/`);
+      expect(items.at(-1).item, p).toBe(`${ORIGIN}${path}`);
+    }
+  });
+
+  it('the 404 has no canonical URL', () => {
+    expect(readFileSync(join(DIST, '404.html'), 'utf8')).not.toContain('rel="canonical"');
+  });
+
   it('robots.txt allows everything and points at the sitemap', () => {
     expect(readFileSync(join(DIST, 'robots.txt'), 'utf8')).toBe(
       `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`,

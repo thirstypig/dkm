@@ -1,13 +1,13 @@
 # STATUS — DKM
 Last updated: 2026-12-11
-TL;DR: The five-page site goes public when the launch PR merges: review gate removed, indexable, full SEO head (canonical, social cards, structured data, sitemap). Contact form verified with a live test submission. PR B adds an FAQ page (live) plus a blog, Credits and Press that stay unbuilt until Donyell approves them.
+TL;DR: LIVE and public since 2026-12-11 (PRs #2–#4 merged): indexable, full SEO head, FAQ page, contact form verified. Blog drafts, Credits and Press wait for Donyell's approval. Search Console verified, sitemap submitted. Next: Donyell's review.
 
 ## What it is
 Marketing site for Donyell Kennedy-McCullough's talent producing and booking business, for producers, networks, brands, agencies and creator-led shows that need Black guests and talent. It presents her as "SVP, Artist & Talent Relations Strategy and Casting" (REVOLT, TV One, BET, Telepictures), without "Former" by Jimmy's call; "fractional" lives in the services copy, not her title. It is NOT a pricing page (no pricing anywhere) or a CMS. Built by James on her behalf.
 
 ## Stack & hosting
 - Astro 7 static site, TypeScript strict, fonts self-hosted via @fontsource.
-- Tests: Vitest (76) with the Astro Container API and happy-dom.
+- Tests: Vitest (78) with the Astro Container API and happy-dom.
 - GitHub Pages via Actions (deploys on push to `main`, gated on typecheck and tests), custom domain with enforced HTTPS (certificate auto-renews).
 - DNS: Squarespace Domains, `dkm` subdomain points at GitHub Pages.
 - Contact form: Formspree (connected; submissions emailed by Formspree).
@@ -18,6 +18,8 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-11: Per-page SEO: typed WebPage node (AboutPage, ContactPage, FAQPage) with breadcrumbs on every page, a WebSite node, no canonical on the 404.
+- 2026-12-11: Went live: PRs #2, #3, #4 merged and deployed; review Worker and KV namespace deleted.
 - 2026-12-11: Launch PR: review gate, overlay and Worker code removed; indexable (404 stays noindex); SEO head, share card, sitemap; keyword page titles; "Former" dropped from her title.
 - 2026-12-11: Contact form verified end to end on the live site: a test inquiry was delivered by email. Formspree's spam filter caught two earlier test submissions that used a dummy address.
 - 2026-12-11: Fixes PR: menu button tap target 44px, nav stays listed on phones without JavaScript, deploy runs typecheck.
@@ -29,20 +31,19 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - To publish: a post → set `draft: false` in its file; Credits/Press → set `published: true` in `src/data/credits.ts` / `src/data/press.ts`. Sitemap, footer and RSS follow automatically. Drafts and hidden pages render under `npm run dev` for preview.
 
 ## Open issues / blockers
-- Launched before Donyell's formal sign-off on copy and photos (Jimmy's call).
+- Live before Donyell's formal sign-off on copy and photos (Jimmy's call).
 - The title line without "Former" reads as a current role; her REVOLT tenure may have ended.
 - The logo reads "Kennedy McCullough" (no hyphen); the site text and share card use the hyphen.
-- The `dkm-review` Worker and its KV namespace are still deployed on Cloudflare until Jimmy deletes them.
 - No end-to-end browser tests; Playwright is not installed (plan in `docs/setup-plan.md`).
 
 ## Next up
 ### P1 — launch (Jimmy)
-1. Tell Donyell before merging: the site goes public without her sign-off, and the title reads as a current SVP role (her own concept doc says "Former Senior Vice President").
-2. Merge PR #2 → #3 → #4, in order (each deploys).
-3. Verify live: `robots.txt` allows crawling, `/sitemap.xml` and `/faq/` load, share card shows in LinkedIn Post Inspector, Google Rich Results Test passes on home and `/faq/`.
+1. Tell Donyell the site is public: it launched without her sign-off, and the title reads as a current SVP role (her own concept doc says "Former Senior Vice President").
+2. ~~Merge PR #2 → #3 → #4~~ Done 2026-12-11; live checks passed (robots, sitemap, titles, canonical, no gate).
+3. Check the share card in LinkedIn Post Inspector and run Google's Rich Results Test on home and `/faq/`.
 4. Form verified 2026-12-11: inquiries reach Jimmy's Formspree account inbox. Decide whether to also forward them to Jimmy's main inbox and/or Donyell (Gmail filter on `from:formspree.io`, or a paid Formspree plan for multiple To addresses). Check Formspree's Spam tab regularly: it caught the first two test submissions.
-5. Delete the review Worker (`npx wrangler@4 delete --name dkm-review`) and the `dkm-review-COMMENTS` KV namespace.
-6. Google Search Console: verify the domain (TXT record in Squarespace DNS), submit `/sitemap.xml`.
+5. ~~Delete the review Worker and its KV namespace~~ Done 2026-12-11.
+6. ~~Google Search Console~~ Verified and `sitemap.xml` submitted 2026-12-11; verification meta tag kept in `Base.astro`. Still worth doing: URL Inspection → Request indexing on the home page.
 
 ### P2 — content and approvals (Donyell)
 1. Review the live site copy, photos and FAQ.
