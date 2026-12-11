@@ -19,7 +19,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 
 ## Shipped recently
 - 2026-12-11: Per-page SEO: typed WebPage node (AboutPage, ContactPage, FAQPage) with breadcrumbs on every page, a WebSite node, no canonical on the 404.
-- 2026-12-11: Went live: PRs #2, #3, #4 merged and deployed; review Worker deleted.
+- 2026-12-11: Went live: PRs #2, #3, #4 merged and deployed; review Worker and KV namespace deleted.
 - 2026-12-11: Launch PR: review gate, overlay and Worker code removed; indexable (404 stays noindex); SEO head, share card, sitemap; keyword page titles; "Former" dropped from her title.
 - 2026-12-11: Contact form verified end to end on the live site: a test inquiry was delivered by email. Formspree's spam filter caught two earlier test submissions that used a dummy address.
 - 2026-12-11: Fixes PR: menu button tap target 44px, nav stays listed on phones without JavaScript, deploy runs typecheck.
@@ -42,7 +42,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 2. ~~Merge PR #2 → #3 → #4~~ Done 2026-12-11; live checks passed (robots, sitemap, titles, canonical, no gate).
 3. Check the share card in LinkedIn Post Inspector and run Google's Rich Results Test on home and `/faq/`.
 4. Form verified 2026-12-11: inquiries reach Jimmy's Formspree account inbox. Decide whether to also forward them to Jimmy's main inbox and/or Donyell (Gmail filter on `from:formspree.io`, or a paid Formspree plan for multiple To addresses). Check Formspree's Spam tab regularly: it caught the first two test submissions.
-5. ~~Delete the review Worker~~ Done 2026-12-11. Still to do: delete the `dkm-review-COMMENTS` KV namespace.
+5. ~~Delete the review Worker and its KV namespace~~ Done 2026-12-11.
 6. Google Search Console: URL-prefix property for https://dkm.pasadenaworks.com/, verified by HTML meta tag; then submit `sitemap.xml` and request indexing of the home page.
 
 ### P2 — content and approvals (Donyell)
