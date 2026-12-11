@@ -19,7 +19,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 
 ## Shipped recently
 - 2026-12-11: Launch PR: review gate, overlay and Worker code removed; indexable (404 stays noindex); SEO head, share card, sitemap; keyword page titles; "Former" dropped from her title.
-- 2026-12-11: Contact form verified end to end on the live site (Formspree accepted a marked TEST submission; inbox delivery to be confirmed by Jimmy).
+- 2026-12-11: Contact form verified end to end on the live site: a test inquiry was delivered by email. Formspree's spam filter caught two earlier test submissions that used a dummy address.
 - 2026-12-11: Fixes PR: menu button tap target 44px, nav stays listed on phones without JavaScript, deploy runs typecheck.
 - 2026-12-11: Playbook PR #1 merged (rules in CLAUDE.md, docs/decisions.md, setup plan, spec template).
 - 2026-11-12: Formspree inquiry form, DKM monogram logo and favicon, five-page site (Home, Services, How She Works, About, Contact) plus 404.
@@ -40,7 +40,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 1. Tell Donyell before merging: the site goes public without her sign-off, and the title reads as a current SVP role (her own concept doc says "Former Senior Vice President").
 2. Merge PR #2 → #3 → #4, in order (each deploys).
 3. Verify live: `robots.txt` allows crawling, `/sitemap.xml` and `/faq/` load, share card shows in LinkedIn Post Inspector, Google Rich Results Test passes on home and `/faq/`.
-4. Confirm the TEST inquiry email arrived ("TEST — ignore (James)").
+4. Form verified 2026-12-11: inquiries reach Jimmy's Formspree account inbox. Decide whether to also forward them to Jimmy's main inbox and/or Donyell (Gmail filter on `from:formspree.io`, or a paid Formspree plan for multiple To addresses). Check Formspree's Spam tab regularly: it caught the first two test submissions.
 5. Delete the review Worker (`npx wrangler@4 delete --name dkm-review`) and the `dkm-review-COMMENTS` KV namespace.
 6. Google Search Console: verify the domain (TXT record in Squarespace DNS), submit `/sitemap.xml`.
 
