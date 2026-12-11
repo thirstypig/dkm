@@ -17,10 +17,4 @@ describe('astro config', () => {
   it('CNAME file names the subdomain', () => {
     expect(readFileSync('public/CNAME', 'utf8').trim()).toBe('dkm.pasadenaworks.com');
   });
-
-  it('no sitemap integration', () => {
-    // Site is hidden from search engines until Donyell approves it.
-    const names = (config.integrations ?? []).flat().map((i) => (i && typeof i === 'object' && 'name' in i ? i.name : ''));
-    expect(names.some((n) => n.includes('sitemap'))).toBe(false);
-  });
 });

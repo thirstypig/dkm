@@ -9,8 +9,9 @@ export interface Social {
 }
 
 export const site = {
+  url: 'https://dkm.pasadenaworks.com',
   name: 'Donyell Kennedy-McCullough',
-  titleLine: 'Former SVP, Artist & Talent Relations Strategy and Casting',
+  titleLine: 'SVP, Artist & Talent Relations Strategy and Casting',
   location: 'Los Angeles',
 
   /* Formspree form ID (the part after https://formspree.io/f/). James creates
