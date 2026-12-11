@@ -26,7 +26,11 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
 - **Public and indexable** since launch (2026-12-11, James's call, before
   Donyell's formal sign-off). Only the 404 is noindex. `robots.txt` allows all
   and names `/sitemap.xml`, which is hand-rolled in `src/pages/sitemap.xml.ts`:
-  **add every new public page to its `paths` list** (dist tests fail if not).
+  **add every new public page to `sitemapPaths()`** (dist tests fail if not).
+- **Blog, Credits, Press publish flags:** posts in `src/content/blog/*.md`
+  (`draft: true` = never built); `published` in `src/data/credits.ts` and
+  `src/data/press.ts`. Donyell approves before any flag flips. Credits/Press
+  come from public research and are unverified.
 - **SEO head** lives in `src/layouts/Base.astro`: canonical, Open Graph,
   Twitter card, JSON-LD (Person + ProfessionalService). Share image is
   `public/og.png`, rendered from `brand/og-card.html` (serve repo root, screenshot

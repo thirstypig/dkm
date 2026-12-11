@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { visiblePosts, type Post } from '../../data/blog';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return visiblePosts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props as { post: Post };
+const { title, description, date, draft } = post.frontmatter;
+const { Content } = post;
+const origin = Astro.site ?? new URL(site.url);
+const url = new URL(`/blog/${post.slug}/`, origin).href;
+const pretty = new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const ld = [{
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date,
+  url,
+  mainEntityOfPage: url,
+  image: new URL('/og.png', origin).href,
+  author: { '@type': 'Person', '@id': `${origin.href}#person`, name: site.name },
+  publisher: { '@id': `${origin.href}#business` },
+}];
+---
+<Base title={title} description={description} ogType="article" ld={ld} noindex={draft}>
+  <article class="wrap ph post">
+    <p class="eyebrow"><a href="/blog/">Blog</a> · <time datetime={date}>{pretty}</time>{draft && ' · Draft'}</p>
+    <h1 class="h-display h1">{title}</h1>
+    <p class="byline">By {site.name}</p>
+    <div class="prose"><Content /></div>
+  </article>
+  <CtaBand heading="Tell her about your project" />
+</Base>

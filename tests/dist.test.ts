@@ -18,11 +18,12 @@ function htmlFiles(dir: string): string[] {
 describe.skipIf(!existsSync(DIST))('built site', () => {
   const pages = existsSync(DIST) ? htmlFiles(DIST) : [];
 
-  it('builds all six pages', () => {
-    expect(pages.map((p) => p.slice(DIST.length + 1)).sort()).toEqual([
-      '404.html', 'about/index.html', 'approach/index.html', 'contact/index.html',
-      'index.html', 'services/index.html',
-    ]);
+  it('builds every core page', () => {
+    // Blog posts, Credits and Press come and go with their publish flags
+    // (tests/content.test.ts); the core pages must always be there.
+    const built = pages.map((p) => p.slice(DIST.length + 1));
+    for (const f of ['404.html', 'about/index.html', 'approach/index.html', 'contact/index.html',
+      'faq/index.html', 'index.html', 'services/index.html']) expect(built, f).toContain(f);
   });
 
   const ORIGIN = 'https://dkm.pasadenaworks.com';
@@ -61,7 +62,8 @@ describe.skipIf(!existsSync(DIST))('built site', () => {
       const url = ORIGIN + pathOf(p);
       expect(html, p).toContain(`<link rel="canonical" href="${url}">`);
       expect(meta(html, 'property', 'og:url'), p).toBe(url);
-      expect(meta(html, 'property', 'og:type'), p).toBe('website');
+      const isPost = /^\/blog\/[^/]+\/$/.test(pathOf(p));
+      expect(meta(html, 'property', 'og:type'), p).toBe(isPost ? 'article' : 'website');
       expect(meta(html, 'property', 'og:title'), p).toBeTruthy();
       expect(meta(html, 'property', 'og:description'), p).toBeTruthy();
       expect(meta(html, 'property', 'og:image'), p).toBe(`${ORIGIN}/og.png`);

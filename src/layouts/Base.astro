@@ -17,8 +17,12 @@ interface Props {
   current?: NavKey;
   /** Keep this page out of search results (the 404). */
   noindex?: boolean;
+  /** 'article' for blog posts. */
+  ogType?: 'website' | 'article';
+  /** Extra schema.org nodes for this page (BlogPosting, FAQPage, ...). */
+  ld?: Record<string, unknown>[];
 }
-const { title, description, current, noindex = false } = Astro.props;
+const { title, description, current, noindex = false, ogType = 'website', ld: pageLd = [] } = Astro.props;
 const fullTitle = current === 'home' ? title : `${title} · DKM`;
 const origin = Astro.site ?? new URL(site.url);
 const canonical = new URL(Astro.url.pathname, origin).href;
@@ -47,6 +51,7 @@ const ld = {
       areaServed: 'US',
       address: { '@type': 'PostalAddress', addressLocality: 'Los Angeles', addressRegion: 'CA', addressCountry: 'US' },
     },
+    ...pageLd,
   ],
 };
 ---
@@ -63,7 +68,7 @@ const ld = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta name="theme-color" content="#FAF8F3" />
-    <meta property="og:type" content="website">
+    <meta property="og:type" content={ogType}>
     <meta property="og:site_name" content="DKM">
     <meta property="og:title" content={fullTitle}>
     <meta property="og:description" content={description}>

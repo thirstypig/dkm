@@ -1,13 +1,13 @@
 # STATUS — DKM
 Last updated: 2026-12-11
-TL;DR: The five-page site goes public when the launch PR merges: review gate removed, indexable, full SEO head (canonical, social cards, structured data, sitemap). Contact form verified with a live test submission. Next: blog, FAQ, Credits and Press pages.
+TL;DR: The five-page site goes public when the launch PR merges: review gate removed, indexable, full SEO head (canonical, social cards, structured data, sitemap). Contact form verified with a live test submission. PR B adds an FAQ page (live) plus a blog, Credits and Press that stay unbuilt until Donyell approves them.
 
 ## What it is
 Marketing site for Donyell Kennedy-McCullough's talent producing and booking business, for producers, networks, brands, agencies and creator-led shows that need Black guests and talent. It presents her as "SVP, Artist & Talent Relations Strategy and Casting" (REVOLT, TV One, BET, Telepictures), without "Former" by Jimmy's call; "fractional" lives in the services copy, not her title. It is NOT a pricing page (no pricing anywhere) or a CMS. Built by James on her behalf.
 
 ## Stack & hosting
 - Astro 7 static site, TypeScript strict, fonts self-hosted via @fontsource.
-- Tests: Vitest (64) with the Astro Container API and happy-dom.
+- Tests: Vitest (76) with the Astro Container API and happy-dom.
 - GitHub Pages via Actions (deploys on push to `main`, gated on typecheck and tests), custom domain with enforced HTTPS (certificate auto-renews).
 - DNS: Squarespace Domains, `dkm` subdomain points at GitHub Pages.
 - Contact form: Formspree (connected; submissions emailed by Formspree).
@@ -19,14 +19,14 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 
 ## Shipped recently
 - 2026-12-11: Launch PR: review gate, overlay and Worker code removed; indexable (404 stays noindex); SEO head, share card, sitemap; keyword page titles; "Former" dropped from her title.
-- 2026-12-11: Contact form verified end to end on the live site (Formspree accepted a marked TEST submission; inbox delivery to be confirmed by Jimmy).
+- 2026-12-11: Contact form verified end to end on the live site: a test inquiry was delivered by email. Formspree's spam filter caught two earlier test submissions that used a dummy address.
 - 2026-12-11: Fixes PR: menu button tap target 44px, nav stays listed on phones without JavaScript, deploy runs typecheck.
 - 2026-12-11: Playbook PR #1 merged (rules in CLAUDE.md, docs/decisions.md, setup plan, spec template).
 - 2026-11-12: Formspree inquiry form, DKM monogram logo and favicon, five-page site (Home, Services, How She Works, About, Contact) plus 404.
 
 ## In progress
-- Blog system with 2–3 draft posts for Donyell's approval (drafts stay unpublished until she approves).
-- FAQ page; Credits and Press pages from public-source research (`docs/research/2026-12-11-public-credits.md`), unpublished until she confirms the list.
+- PR B (`content/blog-faq`): FAQ page (public, FAQPage structured data); blog system (Markdown in `src/content/blog/`, RSS at `/blog/rss.xml`, BlogPosting data) with 3 drafts for Donyell; Credits (20 items) and Press (5 items) from public-source research, not built until she confirms. Footer "More" links appear per section as each goes public.
+- To publish: a post → set `draft: false` in its file; Credits/Press → set `published: true` in `src/data/credits.ts` / `src/data/press.ts`. Sitemap, footer and RSS follow automatically. Drafts and hidden pages render under `npm run dev` for preview.
 
 ## Open issues / blockers
 - Launched before Donyell's formal sign-off on copy and photos (Jimmy's call).
@@ -36,9 +36,28 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - No end-to-end browser tests; Playwright is not installed (plan in `docs/setup-plan.md`).
 
 ## Next up
-1. Blog, FAQ, Credits and Press (PR B).
-2. Submit the sitemap in Google Search Console once live.
-3. Confirm name spelling and final logo with Donyell.
+### P1 — launch (Jimmy)
+1. Tell Donyell before merging: the site goes public without her sign-off, and the title reads as a current SVP role (her own concept doc says "Former Senior Vice President").
+2. Merge PR #2 → #3 → #4, in order (each deploys).
+3. Verify live: `robots.txt` allows crawling, `/sitemap.xml` and `/faq/` load, share card shows in LinkedIn Post Inspector, Google Rich Results Test passes on home and `/faq/`.
+4. Form verified 2026-12-11: inquiries reach Jimmy's Formspree account inbox. Decide whether to also forward them to Jimmy's main inbox and/or Donyell (Gmail filter on `from:formspree.io`, or a paid Formspree plan for multiple To addresses). Check Formspree's Spam tab regularly: it caught the first two test submissions.
+5. Delete the review Worker (`npx wrangler@4 delete --name dkm-review`) and the `dkm-review-COMMENTS` KV namespace.
+6. Google Search Console: verify the domain (TXT record in Squarespace DNS), submit `/sitemap.xml`.
+
+### P2 — content and approvals (Donyell)
+1. Review the live site copy, photos and FAQ.
+2. Name spelling and logo hyphen; if it changes, re-render `public/og.png` from `brand/og-card.html`.
+3. Approve or edit the 3 blog drafts in `src/content/blog/`; publish with `draft: false`.
+4. Confirm Credits (20) and Press (5) from `docs/research/2026-12-11-public-credits.md`; fill BET, Telepictures and REVOLT gaps and her REVOLT end date; pick the TV One title wording; then `published: true`.
+5. Decide on analytics (e.g. Cloudflare Web Analytics, cookieless); none is installed.
+
+### P3 — later
+1. Playwright end-to-end tests for the contact form and mobile nav (`docs/setup-plan.md`).
+2. Google Business Profile for local search, if she wants it.
+3. Regular posts: turn her newsletter and LinkedIn posts into blog posts.
+4. Check the Formspree plan's monthly submission cap before inquiries grow.
+5. Optional designer pass on the logo (still a working draft).
+6. Per-post share images once posts are published.
 
 ## Recent decisions
 - 2026-12-11: Launched publicly before Donyell's sign-off. Why: Jimmy's call.
@@ -48,7 +67,5 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - 2026-11-12: Muted text darkened from #8A8780 to #6F6C65. Why: WCAG AA contrast.
 
 ## Needs Jimmy
-- Merge PR #2 (fixes), then the launch PR. Merging the launch PR is what makes the site public.
-- Confirm the TEST inquiry email arrived (name "TEST — ignore (James)").
-- Delete the Cloudflare Worker: `npx wrangler@4 delete --name dkm-review`, then the `dkm-review-COMMENTS` KV namespace in the dashboard.
-- Add the site to Google Search Console and submit `/sitemap.xml`.
+- Everything under P1 above, starting with telling Donyell.
+- Send Donyell the P2 items to approve.

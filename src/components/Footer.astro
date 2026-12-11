@@ -1,10 +1,23 @@
 ---
 import { site } from '../data/site';
 import Logo from './Logo.astro';
+import { publishedPosts } from '../data/blog';
+import { credits } from '../data/credits';
+import { press } from '../data/press';
+// Sections join the footer only once they are public.
+const more = [
+  publishedPosts.length > 0 && { href: '/blog/', label: 'Blog' },
+  { href: '/faq/', label: 'FAQ' },
+  credits.published && { href: '/credits/', label: 'Credits' },
+  press.published && { href: '/press/', label: 'Press' },
+].filter((l): l is { href: string; label: string } => Boolean(l));
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
   <span class="ftr-id"><a class="logo" href="/" aria-label="DKM — home"><Logo class="logo-mark" /></a>{site.name} · {site.location}</span>
+  <ul class="so" aria-label="More">
+    {more.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+  </ul>
   <ul class="so">
     {site.socials.map((s) => (
       <li><a href={s.href} target="_blank" rel="me noopener">{s.label}</a></li>

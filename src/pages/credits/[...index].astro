@@ -1,0 +1,30 @@
+---
+/* Not built until Donyell confirms the list (credits.published), except in dev. */
+import Base from '../../layouts/Base.astro';
+import { credits } from '../../data/credits';
+
+export function getStaticPaths() {
+  return credits.published || import.meta.env.DEV ? [{ params: { index: undefined } }] : [];
+}
+---
+<Base title="Credits" description="Selected television credits from Donyell Kennedy-McCullough's career in talent relations and casting at TV One, CLEO TV and more." noindex={!credits.published}>
+  <div class="wrap ph">
+    <p class="eyebrow">Credits</p>
+    <h1 class="h-display h1">Selected credits</h1>
+  </div>
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <ul class="tl">
+        {credits.items.map((c) => (
+          <li>
+            <span class="yr">{c.year ?? ''}</span>
+            <div>
+              <div class="co">{c.title}</div>
+              <div class="role">{[c.kind, c.network, c.role].filter(Boolean).join(' · ')}</div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
