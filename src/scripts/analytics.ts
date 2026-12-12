@@ -37,12 +37,15 @@ export function initConsent({ id, liveHost, host = location.hostname }: Options)
     window.dataLayer = window.dataLayer ?? [];
     // gtag.js reads the arguments object itself, not an array.
     window.gtag = function gtag() { window.dataLayer!.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', id, {
+    // Must be `set`: the live tag ignored these as `config` options (2026-12-12),
+    // which put cookies on the parent domain, out of reach of the delete below.
+    window.gtag('set', {
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_domain: liveHost, // not the parent domain, which is another site
     });
+    window.gtag('js', new Date());
+    window.gtag('config', id);
     const tag = document.createElement('script');
     tag.async = true;
     tag.dataset.ga = '';
