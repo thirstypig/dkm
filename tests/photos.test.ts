@@ -28,7 +28,8 @@ beforeAll(async () => {
   }
 });
 
-const imgs = (h: string) => h.match(/<img[^>]*>/g) ?? [];
+// Employer logos in the Home strip are not photos (tests/pages.test.ts covers them).
+const imgs = (h: string) => h.replace(/<ul class="strip"[\s\S]*?<\/ul>/, '').match(/<img[^>]*>/g) ?? [];
 
 describe('photos', () => {
   it('every photo file has a look', () => {

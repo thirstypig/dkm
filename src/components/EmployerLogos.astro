@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import revolt from '../assets/employers/revolt.png';
+import tvOne from '../assets/employers/tv-one.png';
+import bet from '../assets/employers/bet.png';
+import telepictures from '../assets/employers/telepictures.png';
+
+/* Past employers, as logos in the site's ink color. Trademarks of their owners,
+   shown as work history only: keep the "Previously" label beside them.
+   Widths are matched by eye, because the shapes differ too much for one height. */
+const employers = [
+  { name: 'REVOLT', src: revolt, width: 155 },
+  { name: 'TV One', src: tvOne, width: 107 },
+  { name: 'BET', src: bet, width: 104 },
+  { name: 'Telepictures', src: telepictures, width: 88 },
+];
+---
+<ul class="strip" aria-label="Previously at">
+  <li class="lbl" aria-hidden="true">Previously</li>
+  {employers.map(({ name, src, width }) => (
+    <li><Image src={src} alt={name} width={width} densities={[1, 2, 3]} /></li>
+  ))}
+</ul>
