@@ -21,6 +21,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - 2026-12-11: LinkedIn icon beside Instagram in the header (desktop top right; phone menu).
 - 2026-12-11: Two Ebony Power 100 portraits from her LinkedIn: curtain portrait opens the Approach page, step-and-repeat replaces the selfie on Contact. 800px web copies; originals from Donyell would be sharper.
 - 2026-12-11: About opens with a three-photo collage (bookshelf, floral blazer, striped scarf); Services uses the rainbow-scarf portrait. No unused solo photos remain, so new pages need new photos from Donyell.
+- 2026-12-11: YouTube link removed from the footer, Contact page and search profile data (videos not relevant).
 - 2026-12-11: Per-page SEO: typed WebPage node (AboutPage, ContactPage, FAQPage) with breadcrumbs on every page, a WebSite node, no canonical on the 404.
 - 2026-12-11: Went live: PRs #2, #3, #4 merged and deployed; review Worker and KV namespace deleted.
 - 2026-12-11: Launch PR: review gate, overlay and Worker code removed; indexable (404 stays noindex); SEO head, share card, sitemap; keyword page titles; "Former" dropped from her title.

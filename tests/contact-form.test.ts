@@ -60,7 +60,7 @@ describe('ContactForm', () => {
 });
 
 describe('Contact page', () => {
-  it('lists the four socials and has no mailto', async () => {
+  it('lists the three socials and has no mailto', async () => {
     const html = await container.renderToString(Contact);
     for (const s of site.socials) expect(html).toContain(`href="${s.href}"`);
     expect(html).not.toContain('mailto:');
