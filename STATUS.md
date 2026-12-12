@@ -55,6 +55,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 3. Approve or edit the 3 blog drafts in `src/content/blog/`; publish with `draft: false`.
 4. Confirm Credits (20) and Press (5) from `docs/research/2026-12-11-public-credits.md`; fill BET, Telepictures and REVOLT gaps and her REVOLT end date; pick the TV One title wording; then `published: true`.
 5. Decide on analytics (e.g. Cloudflare Web Analytics, cookieless); none is installed.
+6. Approve three new pages: Talent Producing, Talent Booking, and Who She Works With. Written but hidden; each goes live with `published: true` in `src/data/landing.ts`.
 
 ### P3 — later
 1. Playwright end-to-end tests for the contact form and mobile nav (`docs/setup-plan.md`).

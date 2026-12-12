@@ -35,6 +35,9 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
   Twitter card, JSON-LD (Person + ProfessionalService). Share image is
   `public/og.png`, rendered from `brand/og-card.html` (serve repo root, screenshot
   the `.card` at 1200x630). Re-render it if her name or title line changes.
+- **Landing pages** (two service pages, Who She Works With): copy and a
+  `published` flag per page in `src/data/landing.ts`. Sitemap and links follow
+  the flag. Donyell approves first.
 - The pre-launch review gate, feedback overlay and `worker/` are gone. The
   deployed `dkm-review` Worker and KV namespace must be deleted by James
   (`npx wrangler@4 delete --name dkm-review`, then the KV namespace in the

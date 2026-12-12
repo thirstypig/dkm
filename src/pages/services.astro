@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { livePage } from '../data/landing';
 import photo from '../assets/photos/05-selfie-rainbow-scarf.jpg';
 ---
 <Base
@@ -39,6 +40,7 @@ import photo from '../assets/photos/05-selfie-rainbow-scarf.jpg';
             <li>A weekly status call</li>
           </ul>
           <p class="fit">Best for: podcasts, interview shows, recurring and creator-led series.</p>
+          {livePage('/services/talent-producing/') && <a class="link" href="/services/talent-producing/">More about talent producing →</a>}
         </div>
         <div class="svc" id="booking">
           <div class="num">02</div>
@@ -46,6 +48,7 @@ import photo from '../assets/photos/05-selfie-rainbow-scarf.jpg';
           <p class="eyebrow accent">Per project</p>
           <p>Sourcing, vetting, and booking talent for a defined project, campaign, or event — drawing on direct relationships with talent, managers, and publicists built over a career in network television.</p>
           <p class="fit">Best for: specials, campaigns, brand activations, festivals, summits, and casting teams that need overflow capacity.</p>
+          {livePage('/services/talent-booking/') && <a class="link" href="/services/talent-booking/">More about talent booking →</a>}
         </div>
       </div>
     </div>

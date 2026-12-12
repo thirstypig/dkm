@@ -3,12 +3,14 @@ import { site } from '../data/site';
 import { publishedPosts } from '../data/blog';
 import { credits } from '../data/credits';
 import { press } from '../data/press';
+import { publishedLanding } from '../data/landing';
 
 /* Hand-rolled. Every public page must be listed here; tests/dist.test.ts
    compares this against every built page and fails if one is missing. */
 export function sitemapPaths(): string[] {
   return [
     '/', '/services/', '/approach/', '/about/', '/contact/', '/faq/',
+    ...publishedLanding.map((p) => p.path),
     ...(publishedPosts.length ? ['/blog/', ...publishedPosts.map((p) => `/blog/${p.slug}/`)] : []),
     ...(credits.published ? ['/credits/'] : []),
     ...(press.published ? ['/press/'] : []),

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { livePage } from '../data/landing';
 import Logo from '../components/Logo.astro';
 import { site } from '../data/site';
 import hero from '../assets/photos/01-ebony-power100.jpg';
@@ -78,6 +79,7 @@ import hero from '../assets/photos/01-ebony-power100.jpg';
         <div class="who"><h3 class="h3">Creator-led series</h3><p>Podcasts, interview shows, YouTube and subscription series with a regular guest slot to fill.</p></div>
         <div class="who"><h3 class="h3">Casting shops</h3><p>Overflow capacity when your team is at its limit.</p></div>
       </div>
+      {livePage('/who-she-works-with/') && <p style="margin:var(--s5) 0 0"><a class="link" href="/who-she-works-with/">More about who she works with →</a></p>}
     </div>
   </section>
 
