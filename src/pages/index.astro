@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import EmployerLogos from '../components/EmployerLogos.astro';
 import { livePage } from '../data/landing';
 import Logo from '../components/Logo.astro';
 import { site } from '../data/site';
@@ -60,13 +61,7 @@ import hero from '../assets/photos/01-ebony-power100.jpg';
 
   <hr class="rule" />
   <div class="wrap">
-    <ul class="strip" aria-label="Previously at">
-      <li class="lbl" aria-hidden="true">Previously</li>
-      <li>REVOLT</li>
-      <li>TV One</li>
-      <li>BET</li>
-      <li>Telepictures</li>
-    </ul>
+    <EmployerLogos />
   </div>
   <hr class="rule" />
 

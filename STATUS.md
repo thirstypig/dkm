@@ -18,6 +18,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-12: Home "Previously" strip shows REVOLT, TV One, BET and Telepictures as one-color logos instead of text (James's call). No permission from the companies; Donyell still to confirm she is fine with it.
 - 2026-12-12: One look per page, no repeated photos or outfits: Home Ebony, Services rainbow scarf, Approach floral blazer, About bookshelf (collage removed), Contact striped scarf. A test enforces it. The other two Ebony portraits are kept in the repo, unused. About now names four of the PSA participants from her LinkedIn post.
 - 2026-12-11: LinkedIn icon beside Instagram in the header (desktop top right; phone menu).
 - 2026-12-11: Two Ebony Power 100 portraits from her LinkedIn: curtain portrait opens the Approach page, step-and-repeat replaces the selfie on Contact. 800px web copies; originals from Donyell would be sharper.

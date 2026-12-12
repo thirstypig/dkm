@@ -96,7 +96,7 @@ Full tokens are in the style sheet in `review/index.html`. Summary:
 2. Hero split: left — oversized **DKM**, name, title line "Former SVP, Artist & Talent Relations Strategy and Casting", one-sentence positioning, CTA. Right — photo 01.
 3. Pitch band (dark): the two-failure-modes quote, attributed.
 4. Two services side by side, 2–3 lines each, link to Services.
-5. Career strip: REVOLT · TV One · BET · Telepictures (text, not logos).
+5. Career strip: REVOLT · TV One · BET · Telepictures (text, not logos; logos since 2026-12-12, see `docs/decisions.md`).
 6. Closing CTA band → Contact.
 7. Footer: name, socials (Instagram, Threads, YouTube, LinkedIn), © year.
 
@@ -140,7 +140,7 @@ Full tokens are in the style sheet in `review/index.html`. Summary:
 - Title line: "Former SVP, Artist & Talent Relations Strategy and Casting" — LinkedIn headline, minus "(NOT HR)", plus "Former" since the REVOLT role ended Feb 2025.
 - Five pages incl. a separate "How She Works" page (could fold into Services).
 - Fonts Bebas Neue / Archivo / Newsreader; oxblood accent; warm paper background.
-- Career strip as text, not employer logos (logo use needs permission).
+- Career strip as text, not employer logos (logo use needs permission). Reversed by James 2026-12-12.
 - Stack: Astro 7 + GitHub Pages + Formspree, mirroring sibling sites.
 - Bio written in third person.
 

@@ -39,8 +39,12 @@ describe('Home', () => {
     expect(text(html.home)).toContain(site.titleLine);
   });
 
-  it('names her former networks', () => {
-    for (const n of ['REVOLT', 'TV One', 'BET', 'Telepictures']) expect(text(html.home)).toContain(n);
+  it('shows her former networks as labeled logos', () => {
+    const strip = html.home.match(/<ul class="strip"[\s\S]*?<\/ul>/)![0];
+    expect(strip).toContain('aria-label="Previously at"');
+    expect(text(strip)).toContain('Previously');
+    const alts = [...strip.matchAll(/<img[^>]*\balt="([^"]*)"/g)].map((m) => m[1]);
+    expect(alts).toEqual(['REVOLT', 'TV One', 'BET', 'Telepictures']);
   });
 });
 
