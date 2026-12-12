@@ -26,6 +26,10 @@ describe('landing pages', () => {
     ]);
   });
 
+  it('are all public (James, 2026-12-12)', () => {
+    expect(landingPages.every((p) => p.published)).toBe(true);
+  });
+
   it('each targets its own phrase, with search-length title and description', () => {
     expect(new Set(landingPages.map((p) => p.keyword)).size).toBe(3);
     for (const p of landingPages) {
