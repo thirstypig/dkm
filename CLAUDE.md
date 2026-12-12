@@ -44,7 +44,8 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
   (`npx wrangler@4 delete --name dkm-review`, then the KV namespace in the
   Cloudflare dashboard).
 - Photos: only Donyell, only from `src/assets/photos/`. No children, other
-  talent, or third-party images.
+  talent, or third-party images. **Never repeat a photo or an outfit** across the
+  site: `tests/photos.test.ts` maps each file to its look. No spare looks remain.
 - Copy in American English.
 - **Reading level:** prose on every page and post scores grade 10 to 12
   (`tests/reading-level.test.ts`). Start from Donyell's LinkedIn wording; claim

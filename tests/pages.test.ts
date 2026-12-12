@@ -108,6 +108,10 @@ describe('About', () => {
     expect(html.about).not.toMatch(/karenbass|<iframe|<video/i);
   });
 
+  it('names PSA talent only from her LinkedIn post', () => {
+    expect(text(html.about)).toContain('featuring Jane Fonda, Samuel L. Jackson, George Lopez, Cedric the Entertainer, and others');
+  });
+
   it('includes the extras the owner approved', () => {
     expect(text(html.about)).toContain(
       'She is also a published author and photographer, and a board member of Black Girls Film Camp.',
