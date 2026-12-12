@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
-import photo from '../assets/photos/03-floral-blazer-portrait.jpg';
+import photo from '../assets/photos/05-selfie-rainbow-scarf.jpg';
 ---
 <Base
   title="Talent Producing & Talent Booking Services"
@@ -16,7 +16,7 @@ import photo from '../assets/photos/03-floral-blazer-portrait.jpg';
       <p class="lede" style="margin-top:var(--s4)">Ongoing talent producing for a series, or focused booking for a single project. Either way, the goal is the same: the right guest, ready to deliver.</p>
     </div>
     <div class="img">
-      <Image src={photo} widths={[480, 800, 1179]} sizes="(max-width: 820px) 100vw, 50vw" alt="Donyell Kennedy-McCullough in a floral blazer" style="object-position:center 30%" />
+      <Image src={photo} widths={[480, 800, 1440]} sizes="(max-width: 820px) 100vw, 50vw" alt="Donyell Kennedy-McCullough in a leather jacket and rainbow scarf" style="object-position:center 30%" loading="eager" />
     </div>
   </section>
 
