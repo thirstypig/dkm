@@ -7,34 +7,34 @@ date: "2027-04-06"
 draft: true
 ---
 
-The two jobs get mixed up because both involve finding people to put on camera. Hire the wrong one and you'll feel it quickly: either the roles are filled and nobody is working on next month's guests, or you have a strong guest pipeline and no one running auditions.
+People confuse these two jobs because both involve finding the right person to put on camera. Hiring the wrong one becomes obvious quickly: either the roles are filled and nobody is working on next month's guests, or the guest pipeline is strong and nobody is running auditions.
 
 ## What a casting director does
 
-A casting director fills defined parts. There's a script, a format or a breakdown that says who is needed: a lead, a host, eight contestants, a family with a certain story. The casting director runs the search, sees candidates, presents choices, and helps the production reach a decision. When the parts are filled, most of the work is done.
+A casting director fills defined parts. A script, a format, or a breakdown specifies who is needed, whether that is a lead, a host, or eight contestants. The casting director then runs the search, meets candidates, presents choices, and guides the production toward a decision. Once the parts are filled, most of the work is complete.
 
-Casting is about a person in a role. The question is, "Who can play this?" or "Who belongs in this ensemble?"
+Casting is therefore about matching a person to a role, and the central question is who can play this part, or who belongs in this ensemble.
 
 ## What a talent producer does
 
-A talent producer looks after the people who come through a show as themselves: guests, panelists, performers, experts. Nobody hands over a breakdown. The talent producer helps decide who should be in the chair, makes the approach, gets the date on the calendar, and prepares the guest to deliver.
+A talent producer is responsible for the people who appear on a show as themselves, including guests, panelists, performers, and experts. Because nobody supplies a breakdown, the talent producer helps decide who should be in the chair, makes the approach, secures the date, and prepares the guest to deliver.
 
-That work doesn't end. Every episode needs someone new, so strategy, pitching, scheduling and prep are all happening at once for different dates.
+That work continues for as long as the show does, and because every episode needs someone new, strategy, pitching, scheduling, and preparation are all happening at once for different dates.
 
 ## Where they overlap
 
-Both depend on relationships with talent and their representation. Both call for judgment about how someone will come across on camera. Some productions need both, such as a series with a permanent cast and a rotating guest chair. In that case, agree early on who speaks to which agents and managers. Two people from one show calling the same office with different requests looks disorganized.
+Both jobs depend on relationships with talent and their representatives, and both require judgment about how someone will come across on camera. Some productions need both, such as a series with a permanent cast and a rotating guest chair. In that situation, agree early on who will speak to which agents and managers, because two people from one show making different requests of the same office will look disorganized.
 
 ## Three questions that settle it
 
-**Is the need fixed or ongoing?** A set number of roles points to casting. A chair that has to be filled for every taping points to talent producing.
+**Is the need fixed or ongoing?** A set number of roles points to casting, while a chair that must be filled for every taping points to talent producing.
 
-**Will people appear as themselves?** If so, the job includes shaping the conversation and preparing the guest, which is producing work.
+**Will people appear as themselves?** If so, someone has to shape the conversation and prepare the guest, and that is producing work.
 
-**What happens after the yes?** If someone has to manage travel, talking points, the host's briefing and the publicist's questions, you need a producer who owns that.
+**What happens after the yes?** If travel, talking points, the host's briefing, and the publicist's questions all need attention, you need a producer who owns them.
 
 ## If it's a single project
 
-There's a third case: one special, one campaign or one event that needs a handful of the right people. That isn't a series, and it isn't a cast. It's a defined booking job, and it can be handled as one. The [services page](/services/) explains how ongoing producing and single-project booking differ.
+There is also a third possibility: one special, campaign, or event that needs a handful of the right people. That is neither a series nor a cast, and it can be handled as a defined booking project. The [services page](/services/) explains how ongoing producing differs from single-project booking.
 
-Naming the job correctly is the first step. Once you know whether you're filling roles or filling a calendar, it's much clearer who to call.
+Naming the job correctly is the first step. Once you know whether you are filling roles or filling a calendar, it becomes much clearer whom to call.

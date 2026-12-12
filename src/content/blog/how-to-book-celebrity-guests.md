@@ -6,41 +6,41 @@ date: "2028-02-01"
 draft: true
 ---
 
-A famous name can bring attention your show hasn't had before. It can also use up weeks of effort and leave you with a polite, forgettable interview. Before you chase celebrity guests, be clear about what you want from one.
+A famous name can bring your show attention it has never had before, but it can also consume weeks of effort and leave you with a polite, forgettable interview. Before you pursue celebrity guests, be clear about what you want from one.
 
 ## Start with why
 
-"They're famous" isn't a reason that will persuade their team, and it isn't a plan for the episode. What can this person talk about on your show that they wouldn't on a bigger one? If you have a good answer, you have the beginning of a pitch.
+Fame alone won't persuade a celebrity's team, and it isn't a plan for the episode. Ask yourself what this person could discuss on your show that they wouldn't discuss on a bigger one. If you have a good answer, you already have the beginning of a pitch.
 
 ## Find the moment
 
-Well-known people do interviews when they have something to support: a release, a tour, a cause, a business. Outside those windows they're usually working or resting. Learn the calendar and make your approach before the publicity plans are set, not after the campaign has started.
+Well-known people give interviews when they have something to support, such as a release, a tour, a cause, or a business. Outside those periods they are usually working or resting, so learn the calendar and make your approach before the publicity plans are finalized, not after the campaign has started.
 
-A cause or a personal interest can be just as strong as a release. Someone who turns down most requests may say yes to a conversation about their hometown, their faith or a charity they believe in.
+A cause or a personal interest can be just as persuasive as a release. Someone who declines most requests may still agree to a conversation about their hometown, their faith, or a charity they believe in.
 
-## Make a credible ask
+## Make a credible request
 
-The people around a well-known guest are asking themselves one thing: is this worth the time? Help them answer it.
+The people around a celebrity are all asking the same question, which is whether the interview is worth the time, and your request should help them answer it.
 
 - Say who your audience is and why they matter to this person.
 - Link to your best work, especially with guests of a similar profile.
 - Be exact about time. Forty minutes should mean forty minutes.
 - Explain how the conversation will be handled, including anything sensitive.
 
-Go through the right representative. A message sent to five people at once can slow things down, because each assumes another is dealing with it.
+Direct the request to the right representative. A message sent to five people at once can actually slow the process, because each of them assumes that another is dealing with it. This is also where personal relationships matter most, and they are how I have reached hard-to-reach talent throughout my career.
 
 ## Prepare for the conditions
 
-You may be asked about topics to avoid, approval of images, travel, or who will be in the room. Decide what you can accept before the conversation begins. Some requests are reasonable. If a condition would make the interview pointless, it's better to say so than to tape something you can't use.
+You may be asked about topics to avoid, approval of photographs, travel, or who will be allowed in the room. Decide what you can accept before that conversation begins. Many of these requests are reasonable, but if a condition would make the interview pointless, it is better to say so than to tape something you can't use.
 
 ## When not to
 
-If the audience wouldn't miss the name, don't book it. If the person has told the same stories everywhere for a month, ask what's left. If the booking would take the time you need to secure the next six episodes, think carefully.
+If your audience wouldn't miss the name, don't book it. If the person has been telling the same stories everywhere for a month, ask yourself what is left to discover. Think carefully, too, if one booking would take the time you need to secure the next six episodes.
 
-Often the stronger choice is the person next to the famous one: the writer, the choreographer, the coach, the business partner. They've seen everything, and they're asked far less often.
+The stronger choice is often the person standing next to the famous one, such as the writer, the choreographer, the coach, or the business partner, all of whom have seen everything and are interviewed far less often.
 
 ## Treat it like any other booking
 
-Fame doesn't remove the need for preparation. It raises the cost of skipping it. Vet, prep and brief as you would for anyone else.
+Fame doesn't eliminate the need for preparation; it only raises the cost of neglecting it. Vet, prepare, and brief a celebrity as thoroughly as you would anyone else.
 
-For a special, campaign or event that depends on a particular name, see how [project booking](/services/) works.
+If your special, campaign, or event depends on a particular name, the [services page](/services/) explains how project booking works.

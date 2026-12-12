@@ -6,42 +6,42 @@ date: "2028-10-03"
 draft: true
 ---
 
-A fractional talent producer is an experienced person who works for you part of the time, on an ongoing basis. They're a regular part of the team, with a credit and a responsibility, and they aren't a full-time employee. For the guest side of a show, it's often the right size. Here's how to tell.
+A fractional talent producer is an experienced professional who works for you part of the time, on an ongoing basis, as a regular member of the team with a credit and clear responsibilities, but not as a full-time employee. For the guest side of a show, that is often the right size, and these are the signs that you need one.
 
 ## 1. Booking is everyone's job, so it's no one's
 
-The host knows someone, the producer sends a few emails, an assistant follows up. Ask where things stand with a particular guest and you get three answers, or none.
+The host knows someone, the producer sends a few emails, and an assistant follows up. When you ask where things stand with a particular guest, you receive three different answers, or none at all.
 
 ## 2. You're always booking the next episode
 
-If this week's guest was confirmed this week, you don't have a pipeline. You have luck. It holds until the first cancellation.
+If this week's guest was confirmed this week, you don't have a pipeline. You have luck, and it will last only until the first cancellation.
 
 ## 3. Your guests are starting to look alike
 
-A team with one circle of contacts will keep returning to it. The audience notices before you do.
+A team with a single circle of contacts will keep returning to it, and the audience will notice the repetition before you do.
 
 ## 4. Good people aren't answering
 
-Sometimes the pitch is the trouble. Sometimes it's that no one on the team is known to the person receiving it. Relationships with representation take years to build, and they can't be rushed for one season.
+Sometimes the pitch itself is the problem, and in other cases nobody on the team is familiar to the person receiving it. Relationships with representatives take years to develop, and they can't be rushed for the sake of one season.
 
 ## 5. The host arrives unprepared
 
-When booking runs late, prep is the first thing to go. The interview stays on the surface, and everyone can hear it.
+When booking runs late, preparation is the first thing to be sacrificed, so the interview stays on the surface, and everyone who is listening can tell.
 
 ## What to expect if you hire one
 
-They should own the whole guest process: strategy, pipeline, pitching, scheduling, preparation and tracking. You should have a regular meeting and one place to see the status of every guest.
+A talent producer should own the entire guest process, including strategy, pipeline, pitching, scheduling, preparation, and tracking. You should have a regular meeting and one place where you can see the status of every guest.
 
-You keep the creative decisions. The talent producer brings recommendations and reasons, you say yes or no, and they make it happen.
+You keep the creative decisions. The talent producer brings you recommendations along with the reasons for them, and once you approve a name, they make the booking happen.
 
-You'll get more from the first month if you can share your production calendar, the guests who worked best, the people you've already approached, and who makes the final decision.
+The first month will be more productive if you can share your production calendar, the guests who have worked best, and the people you have already approached, and if you establish early who makes the final decision.
 
 ## When you don't need one
 
-If you're making a single special or event, project booking is a better fit. If your show rarely has guests, you can probably manage with a good tracker and a little discipline. If you tape every day with several guests on each show, you may need a full-time department.
+If you are making a single special or event, project booking is a better fit. If your show rarely has guests, you can probably manage with a good tracker and a little discipline. At the other extreme, a daily show with several guests in every episode may require a full-time department.
 
 ## How to judge whether it's working
 
-After a couple of months, ask some simple questions. Are guests confirmed further ahead than before? Is the host better prepared? Has the range of guests widened? Is the rest of the team getting its time back?
+After a couple of months, evaluate the results. Guests should be confirmed further in advance than before, the host should be better prepared, and the range of guests should be wider. The rest of the team should also be getting some of its time back.
 
-The [services page](/services/) lists what's included in fractional talent producing, and the [FAQ](/faq/) covers what isn't.
+The [services page](/services/) lists what is included in fractional talent producing, and the [FAQ](/faq/) explains what isn't.

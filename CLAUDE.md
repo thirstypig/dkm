@@ -46,6 +46,9 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
 - Photos: only Donyell, only from `src/assets/photos/`. No children, other
   talent, or third-party images.
 - Copy in American English.
+- **Reading level:** prose on every page and post scores grade 10 to 12
+  (`tests/reading-level.test.ts`). Start from Donyell's LinkedIn wording; claim
+  nothing it doesn't support. Posts are in her first person, pages in third.
 
 ## Current status (2026-12-11)
 Launching publicly at https://dkm.pasadenaworks.com (HTTPS enforced, indexable,

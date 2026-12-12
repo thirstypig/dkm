@@ -101,6 +101,13 @@ describe('About', () => {
     }
   });
 
+  it('links the PSA credit to her own LinkedIn post, not to campaign pages', () => {
+    const link = html.about.match(/<a [^>]*href="([^"]+)"[^>]*>Watch[^<]*<\/a>/);
+    expect(link?.[1]).toMatch(/^https:\/\/www\.linkedin\.com\/posts\/donyellkennedymccullough_.*7524242507539451904/);
+    expect(link?.[0]).toContain('rel="noopener"');
+    expect(html.about).not.toMatch(/karenbass|<iframe|<video/i);
+  });
+
   it('includes the extras the owner approved', () => {
     expect(text(html.about)).toContain(
       'She is also a published author and photographer, and a board member of Black Girls Film Camp.',

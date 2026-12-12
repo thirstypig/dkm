@@ -7,28 +7,28 @@ date: "2027-01-05"
 draft: true
 ---
 
-Every guest booking can fail in one of two ways. Either the audience doesn't care, or the guest doesn't deliver. I'm hired to prevent both.
+Every guest booking can fail in one of two ways: either the audience doesn't care, or the guest doesn't deliver. I'm hired to prevent both.
 
 ## The first failure is the one everyone plans for
 
-When a producer asks whether a guest is right for the show, they're usually asking about the audience. Does this person matter to the people watching? Will the name pull a click, a tune-in, a share?
+When a producer asks whether a guest is right for the show, the question is usually about the audience: whether this person matters to the people watching, and whether the name will earn a click, a tune-in, or a share.
 
-That question matters, and most teams can make a reasonable guess at it. They look at recent press, at what people are talking about, at who their competitors have booked. They won't always get it right, but they're working with information they can see.
+That question matters, and most teams can make a reasonable guess at the answer, because they study recent press, follow what people are talking about, and notice who their competitors have booked. They won't always be right, but at least they're working with information they can see.
 
 ## The second failure is the one nobody sees coming
 
-The harder question is whether the guest will deliver once they're in the chair. That's the failure that costs you the episode.
+The harder question is whether the guest will deliver once the cameras are rolling, because that is the failure that costs you the episode.
 
-It looks like this: the guest shows up unprepared. They freeze the moment the conversation leaves the script. They're difficult with the crew. Or they talk for thirty minutes and give you nothing you can use.
+It takes several forms: a guest who arrives unprepared, who freezes the moment the conversation leaves the script, who is difficult with the crew, or who talks for thirty minutes without saying anything usable.
 
-None of that shows up on a one-sheet. It doesn't show up in a follower count. By the time you find out, you've already spent the studio day.
+None of those problems will appear on a one-sheet or in a follower count, and by the time you discover them, you have already spent the studio day.
 
 ## What prevents it
 
-Preventing the second failure comes down to two things.
+Preventing the second failure depends on two things.
 
-**Knowing the talent before you book them.** Direct relationships with talent, managers and publicists mean I can find out how someone actually works: how they prepare, how they handle a live conversation, how they treat the people around them. That's information you only get from people who return your calls.
+**Knowing the talent before you book them.** Because I have personal relationships with talent, managers, and publicists, I can find out how someone actually works: how they prepare, how they handle a live conversation, and how they treat the people around them, which is information that comes only from people who return your calls.
 
-**Preparing every guest.** Every guest I book gets a prep document built for your show: the format, the angle, the questions they should expect, and what a great segment looks like. A prepared guest is a better guest, even a seasoned one.
+**Preparing every guest.** At BET, I interviewed talent in advance and prepared them for their on-camera appearances, and I still consider that work essential. Every guest I book receives a prep document built for your show, covering the format, the angle, the questions to expect, and what a great segment looks like, because even a seasoned guest performs better with preparation.
 
-The audience question gets you a name. The delivery question gets you an episode. Plan for both. The [approach page](/approach/) shows how that works from one week to the next.
+The audience question gets you a name, and the delivery question gets you an episode, so a good plan has to answer both. The [approach page](/approach/) explains how that works from one week to the next.

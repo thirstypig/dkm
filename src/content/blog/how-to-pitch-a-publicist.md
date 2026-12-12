@@ -6,38 +6,38 @@ date: "2027-06-01"
 draft: true
 ---
 
-A publicist's job is to protect a client's time and reputation while finding the right opportunities. When you pitch a publicist, your request is one of many on their desk. The ones that get answered make that job easier.
+A publicist's job is to protect a client's time and reputation while finding the right opportunities. When you pitch a publicist, your request is one of many on the desk, and the ones that receive an answer are the ones that make that job easier.
 
 ## Understand what they're weighing
 
-Before a publicist takes your request to the client, they need to be able to answer some questions. Who is the audience? Does this help what the client is promoting or building right now? Is the host fair? What could go wrong? If your pitch leaves those open, the publicist has to come back to you, and busy people put that off.
+Before a publicist takes your request to a client, several questions need answers: who the audience is, whether the interview supports what the client is promoting right now, whether the host is fair, and what could go wrong. If your pitch leaves those questions open, the publicist has to write back to you, and busy people tend to postpone that.
 
 ## What to include
 
-Keep it short enough to read on a phone.
+Keep the message short enough to read comfortably on a phone.
 
 - **The show and the audience.** One or two sentences, with a link to an episode that represents you well.
-- **Why this client.** Something specific, tied to their work. If you could swap in another name without changing the sentence, rewrite it.
+- **Why this client.** Something specific, tied to their work. If another name would fit the same sentence, rewrite it.
 - **The conversation.** The topic and the angle, stated plainly.
-- **The logistics.** Format, length, location or remote, and your date range.
+- **The logistics.** Format, length, location, and your range of dates.
 - **Your deadline.** A real one, with a reason.
 
 ## What to leave out
 
-Skip the flattery and the long history of your show. Don't hide the awkward part, either. If you plan to raise a sensitive subject, say so. A publicist who is surprised during the taping won't send you another client.
+Leave out the flattery and the long history of your show, but don't conceal the awkward part. If you plan to raise a sensitive subject, say so in advance, because a publicist who is surprised during the taping is unlikely to send you another client.
 
-Don't exaggerate your numbers. They can be checked, and being caught costs more than a small audience does.
+Don't exaggerate your numbers, either, because they are easy to check, and being caught will cost you more than a small audience ever would.
 
 ## Follow up once, and add something
 
-If you don't hear back, one follow-up after several days is reasonable. Make it useful: a new date, a timely reason, or a clip that shows the tone. "Just checking in" gives them nothing new to act on.
+If you don't hear back, a single follow-up after several days is reasonable, provided that it contains something useful. Offer a new date, a timely reason, or a clip that demonstrates the tone of the show. A message that says you are "just checking in" gives the publicist nothing new to consider.
 
-If the answer is no, thank them and ask whether another time of year would suit. Schedules change, and people remember who was easy to deal with.
+If the answer is no, thank them and ask whether another time of year would be better, because schedules change and people remember who was pleasant to deal with.
 
 ## After the yes
 
-The pitch is the start of the relationship. Send the prep when you said you would. Keep to the topics you agreed on. Tell the publicist when the episode is out and send the link, so they don't have to ask.
+The pitch is only the beginning of the relationship, so send the preparation materials when you promised them, and keep to the topics you agreed on. When the episode is released, tell the publicist and include the link so that nobody has to ask for it.
 
-Do this a few times and your next message is read as a note from someone they know. That's the real advantage of direct relationships with representation, and it can't be rushed.
+After you have done this a few times, your next message will be read as a note from someone familiar, which is the real advantage of direct relationships with representatives and one that takes years to develop.
 
-If you'd rather have someone who already has those relationships make the approach, [start an inquiry](/contact/).
+If you would prefer to have someone with those relationships make the approach for you, [start an inquiry](/contact/).
