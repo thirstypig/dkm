@@ -28,7 +28,8 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
   and names `/sitemap.xml`, which is hand-rolled in `src/pages/sitemap.xml.ts`:
   **add every new public page to `sitemapPaths()`** (dist tests fail if not).
 - **Blog, Credits, Press publish flags:** posts in `src/content/blog/*.md`
-  (`draft: true` = never built); `published` in `src/data/credits.ts` and
+  (`draft: true` = never built; `draft: false` = built from its `date` on, Los
+  Angeles time, published by `publish-posts.yml`); `published` in `src/data/credits.ts` and
   `src/data/press.ts`. Donyell approves before any flag flips. Credits/Press
   come from public research and are unverified.
 - **SEO head** lives in `src/layouts/Base.astro`: canonical, Open Graph,

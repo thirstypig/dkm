@@ -1,7 +1,9 @@
 ---
 title: "What a Talent Producer Actually Does, Week by Week"
-description: "The guest side of a show never stops. Here is what running it looks like each week, and why it rarely fits a full-time hire on a lean production."
-date: "2026-12-11"
+seoTitle: "What Does a Talent Producer Do, Week by Week?"
+keyword: "talent producer"
+description: "The guest side of a show never stops. What a talent producer does each week, and why the job rarely fits a full-time hire on a lean production."
+date: "2027-02-02"
 draft: true
 ---
 
@@ -35,4 +37,4 @@ A shared booking tracker means anyone on the team can see where every guest stan
 
 ## Why fractional
 
-This work is continuous, but on most productions it isn't a full-time job. A fractional talent producer gives you the whole function, credited on the show as Talent Producer, without adding a full-time hire.
+This work is continuous, but on most productions it isn't a full-time job. A fractional talent producer gives you the whole function, credited on the show as Talent Producer, without adding a full-time hire. The [services page](/services/) lists everything that's included.

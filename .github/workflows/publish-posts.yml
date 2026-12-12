@@ -1,0 +1,75 @@
+name: Publish scheduled posts
+
+# Daily, so a delayed or dropped run is caught the next day. Does nothing unless
+# an approved post (draft: false) is due and not yet in docs/publish-log.md.
+#
+# Separate from deploy.yml on purpose: GitHub disables scheduled workflows in
+# public repos after 60 days without repository activity. The log commit below is
+# that activity, about once a month. If posts stay unapproved for 60 days, turn
+# this back on with: gh workflow enable publish-posts.yml
+on:
+  schedule:
+    - cron: '17 17 * * *' # 9:17 AM in Los Angeles in winter, 10:17 AM in summer
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish-posts
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # commit the log
+      actions: write # start the deploy
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Find due posts
+        id: due
+        run: |
+          slugs=$(node scripts/due-posts.ts | tr '\n' ' ')
+          echo "Due: ${slugs:-none}"
+          echo "slugs=$slugs" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy the site
+        if: steps.due.outputs.slugs != ''
+        run: gh workflow run deploy.yml --ref main
+
+      # Fails the job (GitHub emails the owner) if a post never appears; it is
+      # not logged then, so tomorrow's run tries again.
+      - name: Confirm each post is live
+        if: steps.due.outputs.slugs != ''
+        env:
+          SLUGS: ${{ steps.due.outputs.slugs }}
+        run: |
+          for slug in $SLUGS; do
+            url="https://dkm.pasadenaworks.com/blog/$slug/"
+            for try in $(seq 1 40); do
+              if curl -fsS -o /dev/null "$url?cb=$try" 2>/dev/null; then echo "Live: $url"; continue 2; fi
+              sleep 30
+            done
+            echo "::error::$url did not go live"; exit 1
+          done
+
+      - name: Log it
+        if: steps.due.outputs.slugs != ''
+        env:
+          SLUGS: ${{ steps.due.outputs.slugs }}
+        run: |
+          today=$(TZ=America/Los_Angeles date +%F)
+          for slug in $SLUGS; do echo "- $today $slug" >> docs/publish-log.md; done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am "chore: log published posts"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import Footer from '../src/components/Footer.astro';
 import { allPosts, publishedPosts } from '../src/data/blog';
+import { isLive } from '../src/data/schedule';
 import { faq } from '../src/data/faq';
 import { credits } from '../src/data/credits';
 import { press } from '../src/data/press';
@@ -17,12 +18,6 @@ const findLd = (html: string, type: string) =>
   ldOf(html).flatMap((g) => g['@graph'] ?? [g]).find((n: { '@type': string }) => n['@type'] === type);
 
 describe('blog posts (source)', () => {
-  it('has the 2–3 drafts written for Donyell, all still drafts', () => {
-    const drafts = allPosts.filter((p) => p.frontmatter.draft);
-    expect(drafts.length).toBeGreaterThanOrEqual(2);
-    expect(drafts.length).toBeLessThanOrEqual(3);
-  });
-
   it('every post has a title, a snippet-length description, a real date and a draft flag', () => {
     for (const p of allPosts) {
       const f = p.frontmatter;
@@ -67,9 +62,9 @@ describe('footer', () => {
 });
 
 describe.skipIf(!existsSync(DIST))('built content', () => {
-  it('builds a post only when it is not a draft', () => {
+  it('builds a post only once it is approved and its date has come', () => {
     for (const p of allPosts) {
-      expect(existsSync(join(DIST, 'blog', p.slug, 'index.html')), p.slug).toBe(!p.frontmatter.draft);
+      expect(existsSync(join(DIST, 'blog', p.slug, 'index.html')), p.slug).toBe(isLive(p.frontmatter));
     }
   });
 

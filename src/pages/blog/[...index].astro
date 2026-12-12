@@ -2,7 +2,7 @@
 /* Blog index. Built only once a post is published (or in dev, where drafts
    show), so the live site never has an empty blog page. */
 import Base from '../../layouts/Base.astro';
-import { visiblePosts } from '../../data/blog';
+import { statusOf, visiblePosts } from '../../data/blog';
 
 export function getStaticPaths() {
   return visiblePosts.length ? [{ params: { index: undefined } }] : [];
@@ -19,7 +19,7 @@ const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US'
       <ul class="posts">
         {visiblePosts.map((p) => (
           <li>
-            <p class="eyebrow">{fmt(p.frontmatter.date)}{p.frontmatter.draft && ' · Draft'}</p>
+            <p class="eyebrow">{fmt(p.frontmatter.date)}{statusOf(p) && ` · ${statusOf(p)}`}</p>
             <h2><a href={`/blog/${p.slug}/`}>{p.frontmatter.title}</a></h2>
             <p>{p.frontmatter.description}</p>
           </li>
