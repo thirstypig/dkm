@@ -138,13 +138,8 @@ describe.skipIf(!existsSync(DIST))('built site', () => {
     expect(readFileSync(join(DIST, 'CNAME'), 'utf8').trim()).toBe('dkm.pasadenaworks.com');
   });
 
-});
-
-describe('YouTube', () => {
-  // Removed 2026-12-11 (James): the channel's videos aren't relevant to the business.
-  it('is not linked from any built page', () => {
-    const files = (readdirSync('dist', { recursive: true }) as string[]).filter((f) => f.endsWith('.html'));
-    expect(files.length).toBeGreaterThan(0);
-    for (const f of files) expect(readFileSync(`dist/${f}`, 'utf8'), f).not.toMatch(/youtube\.com/i);
+  it('never links YouTube', () => {
+    // Removed 2026-12-11 (James): the channel's videos aren't relevant to the business.
+    for (const p of pages) expect(readFileSync(p, 'utf8'), p).not.toMatch(/youtube\.com/i);
   });
 });
