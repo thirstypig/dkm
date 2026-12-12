@@ -1,5 +1,5 @@
 # STATUS — DKM
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 TL;DR: LIVE and public since 2026-12-11 (PRs #2–#4 merged): indexable, full SEO head, FAQ page, contact form verified. Blog drafts, Credits and Press wait for Donyell's approval. Search Console verified, sitemap submitted. Next: Donyell's review.
 
 ## What it is
@@ -7,7 +7,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 
 ## Stack & hosting
 - Astro 7 static site, TypeScript strict, fonts self-hosted via @fontsource.
-- Tests: Vitest (78) with the Astro Container API and happy-dom.
+- Tests: Vitest (141) with the Astro Container API and happy-dom.
 - GitHub Pages via Actions (deploys on push to `main`, gated on typecheck and tests), custom domain with enforced HTTPS (certificate auto-renews).
 - DNS: Squarespace Domains, `dkm` subdomain points at GitHub Pages.
 - Contact form: Formspree (connected; submissions emailed by Formspree).
@@ -18,6 +18,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-12: One look per page, no repeated photos or outfits: Home Ebony, Services rainbow scarf, Approach floral blazer, About bookshelf (collage removed), Contact striped scarf. A test enforces it. The other two Ebony portraits are kept in the repo, unused. About now names four of the PSA participants from her LinkedIn post.
 - 2026-12-11: LinkedIn icon beside Instagram in the header (desktop top right; phone menu).
 - 2026-12-11: Two Ebony Power 100 portraits from her LinkedIn: curtain portrait opens the Approach page, step-and-repeat replaces the selfie on Contact. 800px web copies; originals from Donyell would be sharper.
 - 2026-12-11: About opens with a three-photo collage (bookshelf, floral blazer, striped scarf); Services uses the rainbow-scarf portrait. No unused solo photos remain, so new pages need new photos from Donyell.
@@ -43,6 +44,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - The title line without "Former" reads as a current role; her REVOLT tenure may have ended.
 - The logo reads "Kennedy McCullough" (no hyphen); the site text and share card use the hyphen.
 - No end-to-end browser tests; Playwright is not installed (plan in `docs/setup-plan.md`).
+- All five distinct looks are in use; any new page or photo slot needs a new solo photo from Donyell.
 
 ## Next up
 ### P1 — launch (Jimmy)
