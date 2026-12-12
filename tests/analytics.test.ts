@@ -30,11 +30,12 @@ describe('analytics consent', () => {
     expect(tags()).toHaveLength(1);
     expect(el('#consent').hidden).toBe(true);
     expect(localStorage.getItem(CONSENT_KEY)).toBe('accepted');
-    const config = window.dataLayer!.map((a) => Array.from(a as ArrayLike<unknown>)).find((a) => a[0] === 'config')!;
-    expect(config[1]).toBe(ID);
-    expect(config[2]).toMatchObject({
+    // `set`, not `config` options: the live tag ignores these in `config` (checked 2026-12-12).
+    const calls = window.dataLayer!.map((a) => Array.from(a as ArrayLike<unknown>));
+    expect(calls[0]).toEqual(['set', {
       allow_google_signals: false, allow_ad_personalization_signals: false, cookie_domain: 'dkm.pasadenaworks.com',
-    });
+    }]);
+    expect(calls.at(-1)).toEqual(['config', ID]);
   });
 
   it('decline loads nothing and does not ask again', () => {
