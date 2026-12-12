@@ -9,7 +9,7 @@ import { publishedLanding } from '../data/landing';
    compares this against every built page and fails if one is missing. */
 export function sitemapPaths(): string[] {
   return [
-    '/', '/services/', '/approach/', '/about/', '/contact/', '/faq/',
+    '/', '/services/', '/approach/', '/about/', '/contact/', '/faq/', '/privacy/',
     ...publishedLanding.map((p) => p.path),
     ...(publishedPosts.length ? ['/blog/', ...publishedPosts.map((p) => `/blog/${p.slug}/`)] : []),
     ...(credits.published ? ['/credits/'] : []),

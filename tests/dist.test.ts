@@ -23,7 +23,8 @@ describe.skipIf(!existsSync(DIST))('built site', () => {
     // (tests/content.test.ts); the core pages must always be there.
     const built = pages.map((p) => p.slice(DIST.length + 1));
     for (const f of ['404.html', 'about/index.html', 'approach/index.html', 'contact/index.html',
-      'faq/index.html', 'index.html', 'services/index.html']) expect(built, f).toContain(f);
+      'faq/index.html', 'index.html', 'privacy/index.html', 'services/index.html',
+      'services/talent-booking/index.html', 'services/talent-producing/index.html', 'who-she-works-with/index.html']) expect(built, f).toContain(f);
   });
 
   const ORIGIN = 'https://dkm.pasadenaworks.com';
@@ -109,6 +110,16 @@ describe.skipIf(!existsSync(DIST))('built site', () => {
       const items = page.breadcrumb.itemListElement;
       expect(items[0].item, p).toBe(`${ORIGIN}/`);
       expect(items.at(-1).item, p).toBe(`${ORIGIN}${path}`);
+    }
+  });
+
+  it('every page asks about analytics, links the privacy page, and ships no Google tag in its HTML', () => {
+    for (const p of pages) {
+      const html = readFileSync(p, 'utf8');
+      expect(html, p).toMatch(/<div[^>]*id="consent"[^>]*\bhidden\b/);
+      expect(html, p).toContain('data-consent-reopen');
+      expect(html, p).toContain('href="/privacy/"');
+      expect(html, p).not.toMatch(/<script[^>]*googletagmanager/);
     }
   });
 

@@ -20,6 +20,10 @@ export const site = {
      pretending to send. */
   formspreeId: 'mrpqboyz',
 
+  /* GA4 measurement ID (property "DKM - Donyell Kennedy-McCullough", in the
+     Thirsty Pig Analytics account). Public by design; loads only on consent. */
+  gaMeasurementId: 'G-FDQC78PS0V',
+
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/donyellkennedymccullough/', handle: '@donyellkennedymccullough' },
     { label: 'Threads', href: 'https://www.threads.com/@donyellkennedymccullough', handle: '@donyellkennedymccullough' },

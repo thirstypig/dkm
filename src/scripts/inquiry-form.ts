@@ -1,6 +1,8 @@
 /* Inquiry form submit handler (Formspree). Kept in a module so tests can run
    it against a stubbed fetch. */
 
+import { trackLead } from './analytics';
+
 export const MESSAGES = {
   sending: 'Sending…',
   success: 'Thank you — your inquiry is on its way. Donyell will reply personally.',
@@ -38,6 +40,7 @@ export function initInquiryForm(form: HTMLFormElement, fetchImpl: typeof fetch =
         // Reset ONLY on success: a failed send must keep what they typed.
         form.reset();
         status.textContent = MESSAGES.success;
+        trackLead();
       } else {
         status.textContent = MESSAGES.error;
         status.classList.add('form-status--error');

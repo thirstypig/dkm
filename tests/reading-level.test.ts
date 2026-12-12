@@ -30,7 +30,7 @@ describe('copy reads at grade 10 to 12', () => {
     expectGrade(faq.map((f) => f.answer), 'faq');
   });
 
-  it.each(['index', 'services', 'approach', 'about'])('page: %s', (name) => {
+  it.each(['index', 'services', 'approach', 'about', 'privacy'])('page: %s', (name) => {
     const html = readFileSync(`src/pages/${name}.astro`, 'utf8').split('\n---\n')[1];
     const paragraphs = [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)]
       .map((m) => m[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\{[^}]*\}/g, '').replace(/\s+/g, ' ').trim())

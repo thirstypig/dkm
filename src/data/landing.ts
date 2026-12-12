@@ -1,7 +1,7 @@
 /* Longer pages for one search each: the two services, and who she works with.
    Copy extends what is already on the site; no new facts about Donyell.
-   UNAPPROVED: each page's `published` stays false, and the page is not built,
-   linked or in the sitemap, until Donyell approves it. */
+   Public since 2026-12-12 (James's call, before Donyell's approval). Setting
+   `published: false` unbuilds a page and drops its links and sitemap entry. */
 export interface LandingSection {
   heading: string;
   paragraphs?: string[];
@@ -32,7 +32,7 @@ const services = { name: 'Services', path: '/services/' };
 export const landingPages: LandingPage[] = [
   {
     path: '/services/talent-producing/',
-    published: false,
+    published: true,
     keyword: 'fractional talent producer',
     title: 'Fractional Talent Producer for Shows and Podcasts',
     description: 'Donyell Kennedy-McCullough works as a fractional talent producer for podcasts, interview shows, and series, running the guest side week over week.',
@@ -93,7 +93,7 @@ export const landingPages: LandingPage[] = [
   },
   {
     path: '/services/talent-booking/',
-    published: false,
+    published: true,
     keyword: 'talent booking',
     title: 'Talent Booking for Campaigns, Specials, and Events',
     description: 'Talent booking for a single project: Donyell Kennedy-McCullough sources, vets, and books the right people for specials, campaigns, festivals, and summits.',
@@ -154,7 +154,7 @@ export const landingPages: LandingPage[] = [
   },
   {
     path: '/who-she-works-with/',
-    published: false,
+    published: true,
     keyword: 'Black talent',
     title: 'Booking Black Talent for Shows, Brands, and Events',
     description: 'Donyell Kennedy-McCullough helps media companies, networks, brands, creators, and casting teams find and book Black talent who fit and deliver.',

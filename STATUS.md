@@ -7,7 +7,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 
 ## Stack & hosting
 - Astro 7 static site, TypeScript strict, fonts self-hosted via @fontsource.
-- Tests: Vitest (141) with the Astro Container API and happy-dom.
+- Tests: Vitest (151) with the Astro Container API and happy-dom.
 - GitHub Pages via Actions (deploys on push to `main`, gated on typecheck and tests), custom domain with enforced HTTPS (certificate auto-renews).
 - DNS: Squarespace Domains, `dkm` subdomain points at GitHub Pages.
 - Contact form: Formspree (connected; submissions emailed by Formspree).
@@ -18,6 +18,8 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-12: Talent Producing, Talent Booking and Who She Works With are public, in the sitemap and linked from Services and Home (Jimmy's call, so Donyell can review them on the site).
+- 2026-12-12: Google Analytics 4 (property "DKM - Donyell Kennedy-McCullough" in the Thirsty Pig account), loaded only after a visitor accepts a small banner. Advertising features off; sent inquiries count as `generate_lead`. New `/privacy/` page and a "Cookie settings" link in the footer.
 - 2026-12-12: Home "Previously" strip shows REVOLT, TV One, BET and Telepictures as one-color logos instead of text (James's call). No permission from the companies; Donyell still to confirm she is fine with it.
 - 2026-12-12: One look per page, no repeated photos or outfits: Home Ebony, Services rainbow scarf, Approach floral blazer, About bookshelf (collage removed), Contact striped scarf. A test enforces it. The other two Ebony portraits are kept in the repo, unused. About now names four of the PSA participants from her LinkedIn post.
 - 2026-12-11: LinkedIn icon beside Instagram in the header (desktop top right; phone menu).
@@ -61,8 +63,8 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 2. Name spelling and logo hyphen; if it changes, re-render `public/og.png` from `brand/og-card.html`.
 3. Approve or edit the 24 blog drafts in `src/content/blog/` (first one due January 5, 2027). `draft: false` schedules a post for its date; one approved after its date goes live right away. If nothing is approved for 60 days, GitHub may pause the job: `gh workflow enable publish-posts.yml`.
 4. Confirm Credits (20) and Press (5) from `docs/research/2026-12-11-public-credits.md`; fill BET, Telepictures and REVOLT gaps and her REVOLT end date; pick the TV One title wording; then `published: true`.
-5. Decide on analytics (e.g. Cloudflare Web Analytics, cookieless); none is installed.
-6. Approve three new pages: Talent Producing, Talent Booking, and Who She Works With. Written but hidden; each goes live with `published: true` in `src/data/landing.ts`.
+5. ~~Decide on analytics~~ GA4 added 2026-12-12 with consent. Review the `/privacy/` wording.
+6. Review the three new pages, now live: Talent Producing, Talent Booking, Who She Works With. To hide one, set `published: false` in `src/data/landing.ts`.
 
 ### P3 — later
 1. Playwright end-to-end tests for the contact form and mobile nav (`docs/setup-plan.md`).

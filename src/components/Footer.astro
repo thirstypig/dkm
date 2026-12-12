@@ -10,6 +10,7 @@ const more = [
   { href: '/faq/', label: 'FAQ' },
   credits.published && { href: '/credits/', label: 'Credits' },
   press.published && { href: '/press/', label: 'Press' },
+  { href: '/privacy/', label: 'Privacy' },
 ].filter((l): l is { href: string; label: string } => Boolean(l));
 const year = new Date().getFullYear();
 ---
@@ -17,6 +18,7 @@ const year = new Date().getFullYear();
   <span class="ftr-id"><a class="logo" href="/" aria-label="DKM — home"><Logo class="logo-mark" /></a>{site.name} · {site.location}</span>
   <ul class="so" aria-label="More">
     {more.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    <li><button type="button" class="ftr-btn" data-consent-reopen>Cookie settings</button></li>
   </ul>
   <ul class="so">
     {site.socials.map((s) => (

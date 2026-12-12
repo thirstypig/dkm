@@ -1,0 +1,20 @@
+---
+/* Asks before any analytics load. Logic in src/scripts/analytics.ts. */
+import { site } from '../data/site';
+---
+<div
+  id="consent" class="consent" role="region" aria-label="Analytics cookies" hidden
+  data-ga-id={site.gaMeasurementId} data-live-host={new URL(site.url).hostname}
+>
+  <p>May we use Google Analytics cookies to count visits? <a href="/privacy/">Privacy</a></p>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-ghost" data-consent="decline">No thanks</button>
+    <button type="button" class="btn btn-ghost" data-consent="accept">Accept</button>
+  </div>
+</div>
+
+<script>
+  import { initConsent } from '../scripts/analytics';
+  const el = document.getElementById('consent');
+  if (el?.dataset.gaId && el.dataset.liveHost) initConsent({ id: el.dataset.gaId, liveHost: el.dataset.liveHost });
+</script>
