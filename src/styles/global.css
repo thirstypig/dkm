@@ -72,7 +72,8 @@ a.logo:hover { color: var(--accent); }
 
 /* sections */
 .sec { padding: var(--s7) 0; }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); }
+/* A page sets --cols inline for uneven columns; the phone rule below still wins. */
+.two { display: grid; grid-template-columns: var(--cols, 1fr 1fr); gap: var(--s6); }
 .four { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); }
 .svc { border-top: 1px solid var(--ink); padding-top: var(--s4); scroll-margin-top: var(--s4); }
 .svc .num { font-family: var(--font-display); font-size: 28px; color: var(--accent); letter-spacing: .04em; }
