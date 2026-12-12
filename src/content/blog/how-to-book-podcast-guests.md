@@ -7,42 +7,42 @@ date: "2027-05-04"
 draft: true
 ---
 
-Most shows start by booking friends, then friends of friends, and then the list runs out. That's usually when booking podcast guests starts to feel like a second job. These seven habits fix most of it.
+Most shows begin by booking friends, then friends of friends, until eventually the list runs out, which is usually the point at which finding podcast guests starts to feel like a second job. These seven habits solve most of the problem.
 
 ## 1. Start with the episode, not the name
 
-Before you write down a single name, finish this sentence: "After this episode, the listener will..." Maybe they'll understand how a deal gets made, or feel less alone in a career change. The end of that sentence tells you what kind of person you need.
+Before you write down a single name, decide what the listener should understand or feel by the end of the episode, whether that is how a deal is made or the comfort of feeling less alone during a career change. Once you know that, you know what kind of person you need.
 
-It also widens the field. If you need someone who can explain how a tour is financed, there are many possible guests. If you need one particular star, there's one, and they're busy.
+This approach also widens the field. Many people can explain how a tour is financed, but if you insist on one particular star, you have a single candidate with a very full schedule.
 
 ## 2. Listen to the middle of an old interview
 
-Podcasts are long. Someone who is wonderful in a four-minute TV segment may have nothing left at minute twenty. Find a long conversation they've already done and skip the highlights.
+Podcasts are long, and someone who is wonderful in a four-minute television segment may have nothing left to say by minute twenty, so find a long conversation the person has already recorded and skip past the highlights.
 
-Notice whether they answer the question that was asked, whether they tell stories or recite talking points, and whether they're curious about the other person. Those habits will show up on your show too.
+Notice whether they answer the question that was asked, whether they tell stories or recite talking points, and whether they seem curious about the other person, because those habits will appear on your show as well.
 
 ## 3. Send a pitch that could only go to them
 
-Say what the show is, who listens, why this guest, and why now. Name the conversation you want to have. If you could swap in another name without changing a word, it isn't ready.
+Explain what the show is, who listens, why you want this guest, and why the timing makes sense, and describe the conversation you hope to have. If you could substitute another name without changing a word, the pitch isn't ready.
 
-If the guest has a publicist or manager, write to that person. Going around them rarely saves time.
+When the guest has a publicist or a manager, write to that person first, because going around a representative rarely saves any time.
 
 ## 4. Make it easy to say yes
 
-Put the practical details in the first message: the length, whether it's remote or in person, whether there's video, and two or three possible dates. Every question you answer now is an email you won't have to send later.
+Include the practical details in your first message: the length, the location, whether there will be video, and two or three possible dates. Every question you answer now is an email you won't have to send later.
 
-## 5. Keep several asks moving at once
+## 5. Keep several requests moving at once
 
-Guests reschedule. If you pitch one person at a time, a single cancellation leaves a hole in your feed. Keep conversations going at different stages, and record far enough ahead that a lost date is an annoyance and not an emergency.
+Guests reschedule, so pitching one person at a time means that a single cancellation can leave a hole in your schedule. Keep several conversations going at different stages, and record far enough ahead that losing a date is an annoyance instead of an emergency.
 
 ## 6. Prepare the guest, not only the host
 
-Hosts research guests all the time. Fewer shows prepare the guest. Send a short document with the format, the audience, the themes you want to cover, and the technical setup. Tell them what a great episode sounds like, and they can help you get there.
+Hosts routinely research their guests, but fewer shows take the time to prepare the guest. Send a short document describing the format, the audience, the themes you want to explore, and the technical setup, since guests who understand what a great episode sounds like can help you create one.
 
 ## 7. End every recording by asking who's next
 
-"Who should I be talking to?" is the most productive question in booking. Your guest knows people you don't, and an introduction from them is warmer than any pitch.
+"Who should I be talking to?" may be the most productive question in booking. Your guest knows people you don't, and a personal introduction is far warmer than any pitch.
 
 ## When the list isn't enough
 
-Booking is continuous work, and it competes with making the show. If guest outreach is the reason episodes come out late, it may be time for help. The [approach page](/approach/) shows what a working rhythm looks like when one person owns the guest side.
+Booking is continuous work, and it competes for time with making the show itself, so if guest outreach is the reason your episodes come out late, it may be time to bring in help. The [approach page](/approach/) describes what a working rhythm looks like when one person is responsible for the guest side.

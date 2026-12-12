@@ -6,56 +6,56 @@ date: "2027-07-06"
 draft: true
 ---
 
-Guests rarely fail because they have nothing to say. More often, they didn't know what the show wanted from them. A guest prep document closes that gap before anyone sits down. Aim for a page or two; if it's longer, it won't be read on the way to the studio.
+Guests rarely fail because they have nothing to say. More often, nobody explained what the show wanted from them, and a guest prep document closes that gap before anyone sits down. Aim for a page or two, since anything longer is unlikely to be read on the way to the studio.
 
 ## For the guest
 
 ### 1. The show
 
-What it is, who watches or listens, and the tone. Link to one segment that went well.
+Describe what the show is, who watches or listens, and what the tone is like, and include a link to one segment that went especially well.
 
 ### 2. The segment
 
-How long it runs, who else is on, and where it falls in the show.
+Explain how long the segment runs, who else will be on, and where it falls within the show.
 
 ### 3. The angle
 
-The point of the conversation, in one or two sentences. If you can't write it that briefly, the segment may not be ready.
+Summarize the purpose of the conversation in one or two sentences, because a segment that can't be expressed that briefly may not be ready.
 
 ### 4. The themes
 
-The main areas the host will explore, in rough order, with a few sample questions. Avoid sending a full script. It tends to produce rehearsed answers, and it makes it awkward for the host to follow something interesting.
+List the main areas the host will explore, in approximate order, along with a few sample questions. Avoid sending a complete script, because it encourages rehearsed answers and makes it awkward for the host to pursue something interesting.
 
 ### 5. What great looks like
 
-Short answers or long stories? Debate or warmth? Most guests will happily give you what you want if you tell them what it is.
+Tell the guest whether you are hoping for short answers or long stories, and for debate or warmth, because most people will gladly give you what you want once they know what it is.
 
 ### 6. The practical details
 
-Arrival time, address, parking, a contact on the day, wardrobe notes, and whether hair and makeup are provided.
+Include the arrival time, the address, parking, a contact for the day, wardrobe notes, and whether hair and makeup will be provided.
 
 ## For the host
 
 ### 7. The name, said correctly
 
-Write out the pronunciation, and how the guest likes to be introduced. It's the first thing the guest will hear.
+Write out the pronunciation and note how the guest prefers to be introduced, since the introduction is the first thing the guest will hear.
 
 ### 8. What they've been asked too often
 
-List what they're promoting and the questions they've answered everywhere else. The host can then skip them, or ask them in a new way.
+List what the guest is promoting and the questions they have already answered everywhere else, so that the host can avoid those questions, or find an original way to ask them.
 
 ### 9. The stories they tell well
 
-Two or three, each with a question that leads to it, so the host knows which doors to open.
+Identify two or three strong stories, and pair each one with a question that leads naturally to it.
 
 ### 10. What's off the table
 
-Any topic you agreed to avoid, stated plainly. This protects the guest, the host, and your relationship with the guest's team.
+State plainly any topic you have agreed to avoid, which protects the guest, the host, and your relationship with the guest's representatives.
 
 ## When to send it
 
-Send it early enough for questions and late enough that details won't change. A few days ahead suits most bookings. Follow with a call or a message and ask what the guest most wants to get across. Their answer often improves the segment, and it tells you whether they've read the document.
+Send the document early enough to allow for questions, but late enough that the details won't change, which for most bookings means a few days ahead. Follow it with a call or a message asking what the guest most wants to communicate, since the answer often improves the segment and also tells you whether the document has been read.
 
-Do it for experienced guests as well. They're the ones most likely to run on autopilot, and good guest prep gives them a reason to do something different with you.
+Prepare experienced guests as carefully as you would beginners, because they are the most likely to rely on familiar answers, and good guest prep gives them a reason to do something different with you.
 
-Prep is one of the pieces that happens for every booking in the [weekly process](/approach/). It takes time, and it's the part that shows on screen.
+Preparation is part of every booking in the [weekly process](/approach/). It takes time, but the results are visible on screen.

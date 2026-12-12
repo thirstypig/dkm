@@ -7,44 +7,44 @@ date: "2028-03-07"
 draft: true
 ---
 
-On many shows, the state of the guest calendar lives in one person's head and inbox. That works until they're on a plane. A booking tracker moves it somewhere everyone can see.
+On many shows, the only complete record of the guest calendar exists in one person's memory and email, an arrangement that works until the person is on an airplane. A booking tracker moves the information to a place where everyone can see it.
 
-It doesn't need special software. A shared spreadsheet is enough if it has these seven columns and people keep it current.
+You don't need specialized software. A shared spreadsheet is sufficient, provided that it contains these seven columns and that people keep it current.
 
 ## 1. Guest
 
-The name, and one line on why they're right for the show. That line matters in three months, when nobody remembers whose idea it was.
+Record the name, along with one line explaining why this person is right for the show, which becomes valuable in three months, when nobody remembers whose idea it was.
 
 ## 2. Representation
 
-Who speaks for them, and how to reach that person. Note whether it's an agent, a manager or a publicist, because each handles different requests.
+Record who speaks for the guest and how to reach them, and specify whether that person is an agent, a manager, or a publicist, because each of them handles different kinds of requests.
 
 ## 3. Status
 
-Where things stand, using the same few words every time. For example: idea, pitched, in conversation, hold, confirmed, prepped, taped.
+Describe where things stand, using the same few terms every time. One useful sequence is idea, pitched, in conversation, hold, confirmed, prepped, and taped.
 
-The line between hold and confirmed matters most. If one person writes "confirmed" when they mean "sounds interested," the whole calendar becomes unreliable.
+The distinction between a hold and a confirmation matters most. If one person writes "confirmed" when they really mean "sounds interested," the entire calendar becomes unreliable.
 
 ## 4. Last contact
 
-The date, and what was said. It stops two people from following up on the same morning, and it shows which conversations have gone quiet.
+Enter the date and a brief summary of what was said. This column prevents two people from following up on the same morning, and it reveals which conversations have gone quiet.
 
 ## 5. Next step, and who owns it
 
-What happens next, and whose job it is. A row with no owner is a row nobody is working on.
+State what happens next and who is responsible for it, because a row without an owner is a row that nobody is working on.
 
 ## 6. Target date
 
-The episode or taping you have in mind. Sort by this column and the gaps appear on their own.
+Enter the episode or taping you have in mind, so that when you sort the tracker by this column, the gaps in your schedule become obvious.
 
 ## 7. Notes
 
-Agreed topics, sensitivities, and anything the host should know. Keep personal phone numbers, home addresses and health information out of a shared file. Guests and their teams are trusting you with those details.
+Include agreed topics, sensitivities, and anything else the host should know. Keep personal phone numbers, home addresses, and health information out of a shared file, because guests and their representatives are trusting you with those details.
 
 ## Keep it alive
 
-Update the tracker when something happens, not at the end of the month. Go through it together at a regular meeting. Read down the next-step column and ask about anything that hasn't moved.
+Update the tracker whenever something happens, not at the end of the month, and review it together at a regular meeting. Read down the column of next steps, and ask about anything that hasn't moved since the previous review.
 
-Don't delete people who said no. Note the reason and when it might make sense to return. "Not this spring, filming until June" is a future booking. Over time that history becomes one of the most valuable things a show owns.
+Don't delete the people who declined. Instead, record the reason and when it might make sense to return to them. A guest who is filming until June is simply a future booking, and over time that history becomes one of the most valuable things a show owns. I learned this at BET, where I built a database of more than 500 camera-ready celebrities, performers, and professionals.
 
-With a good tracker, no guest is pitched twice by two people, no hold is forgotten, and the host is never the last to know. A shared tracker and a weekly status call are both part of how [Donyell runs the guest side](/approach/) of a series.
+With a reliable tracker, nobody pitches the same guest twice, no hold is forgotten, and the host is never the last to know. A shared tracker and a weekly status call are both part of how I [run the guest side](/approach/) of a series.
