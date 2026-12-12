@@ -3,7 +3,7 @@
 export type NavKey = 'home' | 'services' | 'approach' | 'about' | 'contact';
 
 export interface Social {
-  label: 'Instagram' | 'Threads' | 'LinkedIn';
+  label: 'Instagram' | 'Threads' | 'LinkedIn' | 'IMDb';
   href: string;
   handle: string;
 }
@@ -26,6 +26,7 @@ export const site = {
     /* Clean channel URL — the copy on her Instagram is wrapped in an
        l.instagram.com redirect carrying fbclid tracking. */
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/donyellkennedymccullough/', handle: 'Donyell Kennedy-McCullough' },
+    { label: 'IMDb', href: 'https://www.imdb.com/name/nm0448002/', handle: 'Donyell Kennedy McCullough' },
   ] satisfies Social[],
 
   nav: [

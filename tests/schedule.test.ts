@@ -94,6 +94,17 @@ describe('post SEO', () => {
     }
   });
 
+  it('list posts deliver the number in the title, counted in order', () => {
+    const lists = allPosts.filter((p) => /^\d+ /.test(p.frontmatter.title));
+    expect(lists.length).toBeGreaterThanOrEqual(5);
+    for (const p of lists) {
+      const n = Number(p.frontmatter.title.match(/^\d+/)![0]);
+      const items = [...body(p.slug).matchAll(/^#{2,3} (\d+)\. /gm)].map((m) => Number(m[1]));
+      expect(items, p.slug).toEqual(Array.from({ length: n }, (_, i) => i + 1));
+      expect(p.frontmatter.seoTitle ?? p.frontmatter.title, p.slug).toMatch(new RegExp(`^${n} `));
+    }
+  });
+
   it('follows the site rules: no pricing, no "former"', () => {
     for (const p of allPosts) {
       expect(body(p.slug), p.slug).not.toMatch(/\$\s?\d|per week|installment|34,000|2,000|\bformer\b|NOT HR/i);

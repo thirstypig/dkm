@@ -33,7 +33,7 @@ const ld = [{
   <article class="wrap ph post">
     <p class="eyebrow"><a href="/blog/">Blog</a> · <time datetime={date}>{pretty}</time>{status && ` · ${status}`}</p>
     <h1 class="h-display h1">{title}</h1>
-    <p class="byline">By {site.name}</p>
+    <p class="byline">By <a href="/about/" rel="author">{site.name}</a></p>
     <div class="prose"><Content /></div>
     {more.length > 0 && (
       <nav class="post-more" aria-labelledby="more-posts">
