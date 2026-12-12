@@ -56,7 +56,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 3. Check the share card in LinkedIn Post Inspector and run Google's Rich Results Test on home and `/faq/`.
 4. Form verified 2026-12-11: inquiries reach Jimmy's Formspree account inbox. Decide whether to also forward them to Jimmy's main inbox and/or Donyell (Gmail filter on `from:formspree.io`, or a paid Formspree plan for multiple To addresses). Check Formspree's Spam tab regularly: it caught the first two test submissions.
 5. ~~Delete the review Worker and its KV namespace~~ Done 2026-12-11.
-6. ~~Google Search Console~~ Verified and `sitemap.xml` submitted 2026-12-11; verification meta tag kept in `Base.astro`. Still worth doing: URL Inspection → Request indexing on the home page.
+6. ~~Google Search Console~~ Verified and `sitemap.xml` submitted 2026-12-11; verification meta tag kept in `Base.astro`. Home is on Google. Indexing requested 2026-12-12 for all nine main pages (not `/privacy/`); recheck the Pages report in about a week.
 
 ### P2 — content and approvals (Donyell)
 1. Review the live site copy, photos and FAQ.
