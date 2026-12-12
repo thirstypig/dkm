@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import portrait from '../assets/photos/06-ebony-curtain.jpg';
 
 const steps = [
   ['Guest strategy', 'Who the show needs next, and why.'],
@@ -17,13 +19,18 @@ const steps = [
   description="Bookings fail in two ways: the audience doesn’t care, or the guest doesn’t deliver. How Donyell prevents both, week over week."
   current="approach"
 >
-  <div class="wrap ph">
-    <p class="eyebrow">How she works</p>
-    <h1 class="h-display h1">Bookings fail<br />in two ways</h1>
-    <p class="lede">She’s hired to prevent both.</p>
-  </div>
+  <section class="split" style="min-height:560px">
+    <div class="txt">
+      <p class="eyebrow">How she works</p>
+      <h1 class="h-display h1">Bookings fail<br />in two ways</h1>
+      <p class="lede" style="margin-top:var(--s4)">She’s hired to prevent both.</p>
+    </div>
+    <div class="img">
+      <Image src={portrait} widths={[480, 800]} sizes="(max-width: 820px) 100vw, 50vw" alt="Donyell Kennedy-McCullough in a velvet suit and polka-dot scarf" style="object-position:center 20%" loading="eager" />
+    </div>
+  </section>
 
-  <div class="wrap">
+  <div class="wrap" style="padding-top:var(--s6)">
     <div class="two" style="gap:var(--s4)">
       <div class="fail">
         <div class="big" aria-hidden="true">01</div>
