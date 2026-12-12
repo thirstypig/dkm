@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+// First photo is the large one: on top of the other two on desktop, beside them on phones.
+interface Photo { src: ImageMetadata; alt: string; position?: string }
+interface Props { photos: [Photo, Photo, Photo] }
+const { photos } = Astro.props;
+---
+<div class="img collage">
+  {photos.map((p, i) => (
+    <Image
+      src={p.src}
+      widths={i === 0 ? [480, 800, 1200] : [320, 640]}
+      sizes={i === 0 ? '(max-width: 820px) 62vw, 50vw' : '(max-width: 820px) 38vw, 25vw'}
+      alt={p.alt}
+      style={`object-position:${p.position ?? 'center'}`}
+      loading="eager"
+    />
+  ))}
+</div>

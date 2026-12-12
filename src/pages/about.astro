@@ -1,9 +1,11 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CtaBand from '../components/CtaBand.astro';
+import PhotoCollage from '../components/PhotoCollage.astro';
 import { site } from '../data/site';
-import portrait from '../assets/photos/02-bookshelf-portrait.jpg';
+import bookshelf from '../assets/photos/02-bookshelf-portrait.jpg';
+import blazer from '../assets/photos/03-floral-blazer-portrait.jpg';
+import scarf from '../assets/photos/04-selfie-striped-scarf.jpg';
 
 const career = [
   { yr: '2022 – 2025', co: 'REVOLT Media & TV', role: 'SVP, Talent Relations and Casting' },
@@ -19,9 +21,11 @@ const career = [
   pageType="AboutPage"
 >
   <section class="split">
-    <div class="img">
-      <Image src={portrait} widths={[480, 800, 1200]} sizes="(max-width: 820px) 100vw, 50vw" alt="Donyell Kennedy-McCullough in front of a bookshelf" style="object-position:center 25%" loading="eager" />
-    </div>
+    <PhotoCollage photos={[
+      { src: bookshelf, alt: 'Donyell Kennedy-McCullough in front of a bookshelf', position: 'center 25%' },
+      { src: blazer, alt: 'Donyell Kennedy-McCullough in a floral blazer', position: 'center 8%' },
+      { src: scarf, alt: 'Donyell Kennedy-McCullough outdoors in a denim jacket and striped scarf', position: 'center 30%' },
+    ]} />
     <div class="txt">
       <p class="eyebrow">About</p>
       <h1 class="h-display h1">{site.name}</h1>
