@@ -1,0 +1,20 @@
+---
+import type { LandingPage } from '../data/landing';
+interface Props { page: LandingPage }
+const { page } = Astro.props;
+---
+<div class="wrap ph">
+  <p class="eyebrow">{page.eyebrow}</p>
+  <h1 class="h-display h1">{page.heading}</h1>
+  <p class="lede">{page.lede}</p>
+  <div class="prose">
+    {page.sections.map((s) => (
+      <section>
+        <h2>{s.heading}</h2>
+        {s.paragraphs?.map((p) => <p>{p}</p>)}
+        {s.list && <ul>{s.list.map((l) => <li>{l}</li>)}</ul>}
+        {s.after && <p>{s.after}</p>}
+      </section>
+    ))}
+  </div>
+</div>

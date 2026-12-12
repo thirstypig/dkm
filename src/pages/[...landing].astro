@@ -1,0 +1,41 @@
+---
+/* The pages in src/data/landing.ts. Built only once published, or in dev. */
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import LandingBody from '../components/LandingBody.astro';
+import { landingPages, publishedLanding, type LandingPage } from '../data/landing';
+import { site } from '../data/site';
+
+export function getStaticPaths() {
+  return (import.meta.env.DEV ? landingPages : publishedLanding).map((page) => ({
+    params: { landing: page.path.replace(/^\/|\/$/g, '') },
+    props: { page },
+  }));
+}
+const { page } = Astro.props as { page: LandingPage };
+const origin = Astro.site ?? new URL(site.url);
+const url = new URL(page.path, origin).href;
+const ld = page.serviceType
+  ? [{
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: page.title,
+      serviceType: page.serviceType,
+      description: page.description,
+      url,
+      areaServed: 'US',
+      provider: { '@id': `${origin.href}#business` },
+    }]
+  : [];
+---
+<Base
+  title={page.title}
+  description={page.description}
+  current={page.parent ? 'services' : undefined}
+  ld={ld}
+  trail={[...(page.parent ? [page.parent] : []), { name: page.eyebrow.split(' · ').at(-1)!, path: page.path }]}
+  noindex={!page.published}
+>
+  <LandingBody page={page} />
+  <CtaBand heading={page.cta} />
+</Base>
