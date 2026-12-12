@@ -3,7 +3,7 @@
 export type NavKey = 'home' | 'services' | 'approach' | 'about' | 'contact';
 
 export interface Social {
-  label: 'Instagram' | 'Threads' | 'YouTube' | 'LinkedIn';
+  label: 'Instagram' | 'Threads' | 'LinkedIn';
   href: string;
   handle: string;
 }
@@ -25,7 +25,6 @@ export const site = {
     { label: 'Threads', href: 'https://www.threads.com/@donyellkennedymccullough', handle: '@donyellkennedymccullough' },
     /* Clean channel URL — the copy on her Instagram is wrapped in an
        l.instagram.com redirect carrying fbclid tracking. */
-    { label: 'YouTube', href: 'https://www.youtube.com/channel/UCKr3zXboSlu9wY_KjiIr4dA', handle: 'Channel' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/donyellkennedymccullough/', handle: 'Donyell Kennedy-McCullough' },
   ] satisfies Social[],
 

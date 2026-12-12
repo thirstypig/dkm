@@ -139,3 +139,12 @@ describe.skipIf(!existsSync(DIST))('built site', () => {
   });
 
 });
+
+describe('YouTube', () => {
+  // Removed 2026-12-11 (James): the channel's videos aren't relevant to the business.
+  it('is not linked from any built page', () => {
+    const files = (readdirSync('dist', { recursive: true }) as string[]).filter((f) => f.endsWith('.html'));
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) expect(readFileSync(`dist/${f}`, 'utf8'), f).not.toMatch(/youtube\.com/i);
+  });
+});
