@@ -22,6 +22,8 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - 2026-12-11: Two Ebony Power 100 portraits from her LinkedIn: curtain portrait opens the Approach page, step-and-repeat replaces the selfie on Contact. 800px web copies; originals from Donyell would be sharper.
 - 2026-12-11: About opens with a three-photo collage (bookshelf, floral blazer, striped scarf); Services uses the rainbow-scarf portrait. No unused solo photos remain, so new pages need new photos from Donyell.
 - 2026-12-11: Blog schedule: 24 posts written, one dated on each first Tuesday from January 5, 2027 to December 5, 2028. All are still drafts. An approved post publishes itself on its date (`publish-posts.yml`, daily check, log in `docs/publish-log.md`).
+- 2026-12-11: Fixed phone layout on Contact, About and Approach: they stayed two narrow columns instead of stacking.
+- 2026-12-11: IMDb added to the profile links (footer, Contact, search profile data). Seven of the 24 scheduled posts are now numbered lists.
 - 2026-12-11: YouTube link removed from the footer, Contact page and search profile data (videos not relevant).
 - 2026-12-11: Per-page SEO: typed WebPage node (AboutPage, ContactPage, FAQPage) with breadcrumbs on every page, a WebSite node, no canonical on the 404.
 - 2026-12-11: Went live: PRs #2, #3, #4 merged and deployed; review Worker and KV namespace deleted.

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import Base from '../src/layouts/Base.astro';
 
@@ -44,5 +44,15 @@ describe('deploy workflow', () => {
     const yml = readFileSync('.github/workflows/deploy.yml', 'utf8');
     expect(yml).toContain('npm run typecheck');
     expect(yml.indexOf('npm run typecheck')).toBeLessThan(yml.indexOf('npm run build'));
+  });
+});
+
+describe('phone layout', () => {
+  it('no page sets grid columns inline, which would override the one-column phone layout', () => {
+    // 2026-12-11: Contact, About and Approach stayed two columns at 390px this way.
+    const dirs = ['src/pages', 'src/components', 'src/layouts'];
+    const files = dirs.flatMap((d) => (readdirSync(d, { recursive: true }) as string[]).filter((f) => f.endsWith('.astro')).map((f) => `${d}/${f}`));
+    expect(files.length).toBeGreaterThan(5);
+    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toContain('grid-template-columns');
   });
 });

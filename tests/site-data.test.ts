@@ -7,12 +7,13 @@ describe('site data', () => {
     expect(site.titleLine).not.toContain('NOT HR');
   });
 
-  it('social links are the three exact URLs, in order', () => {
-    expect(site.socials.map((s) => s.label)).toEqual(['Instagram', 'Threads', 'LinkedIn']);
+  it('social links are the four exact URLs, in order', () => {
+    expect(site.socials.map((s) => s.label)).toEqual(['Instagram', 'Threads', 'LinkedIn', 'IMDb']);
     expect(site.socials.map((s) => s.href)).toEqual([
       'https://www.instagram.com/donyellkennedymccullough/',
       'https://www.threads.com/@donyellkennedymccullough',
       'https://www.linkedin.com/in/donyellkennedymccullough/',
+      'https://www.imdb.com/name/nm0448002/',
     ]);
   });
 

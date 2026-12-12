@@ -1,50 +1,50 @@
 ---
-title: "The Booking Tracker Every Show Should Have"
-seoTitle: "Booking Tracker: What to Track for Every Guest"
+title: "7 Columns Every Booking Tracker Needs"
+seoTitle: "7 Columns Every Guest Booking Tracker Needs"
 keyword: "booking tracker"
-description: "A shared booking tracker answers one question at a glance: where does every guest stand? The columns to include and the habits that keep it useful."
+description: "A shared booking tracker shows where every guest stands at a glance. The seven columns to include, and the habits that keep it useful."
 date: "2028-03-07"
 draft: true
 ---
 
 On many shows, the state of the guest calendar lives in one person's head and inbox. That works until they're on a plane. A booking tracker moves it somewhere everyone can see.
 
-It doesn't need special software. A shared spreadsheet is enough if the columns are right and people keep it current.
+It doesn't need special software. A shared spreadsheet is enough if it has these seven columns and people keep it current.
 
-## The columns that matter
+## 1. Guest
 
-- **Guest.** Name, and one line on why they're right for the show.
-- **Representation.** Who speaks for them, and how to reach that person.
-- **Status.** Where things stand, using the same few words every time.
-- **Last contact.** The date and what was said.
-- **Next step.** What happens next, and who is doing it.
-- **Target date.** The episode or taping you have in mind.
-- **Notes.** Agreed topics, sensitivities and anything the host should know.
+The name, and one line on why they're right for the show. That line matters in three months, when nobody remembers whose idea it was.
 
-If you keep only three, keep status, next step and who owns it. Most things go wrong when one of those is missing.
+## 2. Representation
 
-## Agree on what the words mean
+Who speaks for them, and how to reach that person. Note whether it's an agent, a manager or a publicist, because each handles different requests.
 
-Pick a short set of stages and define them. For example: idea, pitched, in conversation, hold, confirmed, prepped, taped. The line between hold and confirmed matters most. If one person writes "confirmed" when they mean "sounds interested," the whole calendar becomes unreliable.
+## 3. Status
 
-## Make it a habit
+Where things stand, using the same few words every time. For example: idea, pitched, in conversation, hold, confirmed, prepped, taped.
 
-Update it when something happens, not at the end of the month. Go through it together at a regular meeting. Read down the next-step column and ask about anything that hasn't moved since the last time.
+The line between hold and confirmed matters most. If one person writes "confirmed" when they mean "sounds interested," the whole calendar becomes unreliable.
 
-Keep the meeting brief. The tracker holds the information, so the conversation can be about decisions: who to pursue, who to let go, and where the gaps are.
+## 4. Last contact
 
-## Keep the history
+The date, and what was said. It stops two people from following up on the same morning, and it shows which conversations have gone quiet.
 
-Don't delete people who said no. Note the reason and when it might make sense to return. "Not this spring, filming until June" is a future booking. So is a guest who was wonderful and could come back with something new.
+## 5. Next step, and who owns it
 
-Over time this becomes one of the most valuable things a show owns. It records relationships, not only requests.
+What happens next, and whose job it is. A row with no owner is a row nobody is working on.
 
-## Be careful with private details
+## 6. Target date
 
-A shared file should hold what the team needs and nothing more. Keep personal phone numbers, home addresses and health information out of it, or restrict who can see them. Guests and their teams are trusting you with those details.
+The episode or taping you have in mind. Sort by this column and the gaps appear on their own.
 
-## What it changes
+## 7. Notes
 
-A good tracker means no guest is pitched twice by two people, no hold is forgotten, and the host is never the last to know. It also lets someone step in when the usual person is away.
+Agreed topics, sensitivities, and anything the host should know. Keep personal phone numbers, home addresses and health information out of a shared file. Guests and their teams are trusting you with those details.
 
-A shared tracker and a weekly status call are both part of how [Donyell runs the guest side](/approach/) of a series.
+## Keep it alive
+
+Update the tracker when something happens, not at the end of the month. Go through it together at a regular meeting. Read down the next-step column and ask about anything that hasn't moved.
+
+Don't delete people who said no. Note the reason and when it might make sense to return. "Not this spring, filming until June" is a future booking. Over time that history becomes one of the most valuable things a show owns.
+
+With a good tracker, no guest is pitched twice by two people, no hold is forgotten, and the host is never the last to know. A shared tracker and a weekly status call are both part of how [Donyell runs the guest side](/approach/) of a series.
