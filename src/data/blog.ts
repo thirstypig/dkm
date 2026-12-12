@@ -1,12 +1,19 @@
-/* Blog posts are Markdown files in src/content/blog/. A post with
-   `draft: true` is never built; it renders only under `npm run dev` so James
-   can preview it. Donyell approves every post before `draft` flips to false. */
+/* Blog posts are Markdown files in src/content/blog/. A post is built only once
+   it is approved (`draft: false`) AND its date has come (src/data/schedule.ts);
+   until then it renders only under `npm run dev` for preview. Donyell approves
+   every post before `draft` flips to false. */
 import type { MarkdownInstance } from 'astro';
+import { isLive } from './schedule';
 
 export interface PostFrontmatter {
+  /** Headline on the page. */
   title: string;
+  /** Shorter title for search results; defaults to `title`. */
+  seoTitle?: string;
+  /** The search phrase this post targets. Unique per post (tests/schedule.test.ts). */
+  keyword: string;
   description: string;
-  /** Publication date, YYYY-MM-DD. */
+  /** Publication date, YYYY-MM-DD, Los Angeles time. The first Tuesday of a month. */
   date: string;
   draft: boolean;
 }
@@ -27,7 +34,13 @@ export const allPosts: Post[] = Object.entries(modules)
   }))
   .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
 
-export const publishedPosts = allPosts.filter((p) => !p.frontmatter.draft);
+export const publishedPosts = allPosts.filter((p) => isLive(p.frontmatter));
 
-/** What the blog pages render: drafts too in dev, published only in a build. */
+/** What the blog pages render: drafts and scheduled posts too in dev, live ones only in a build. */
 export const visiblePosts = import.meta.env.DEV ? allPosts : publishedPosts;
+
+/** 'Draft', 'Scheduled' or '' for a live post. Only ever visible in dev. */
+export const statusOf = (p: Post) => (p.frontmatter.draft ? 'Draft' : isLive(p.frontmatter) ? '' : 'Scheduled');
+
+/** The newest other posts, for "Keep reading". */
+export const morePosts = (slug: string, n = 3) => visiblePosts.filter((p) => p.slug !== slug).slice(0, n);

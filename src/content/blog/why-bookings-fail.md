@@ -1,11 +1,13 @@
 ---
 title: "Why Bookings Fail: The Audience, or the Guest"
-description: "Every booking can fail in two ways. Most productions can guess at the first. Almost none can see the second coming until the guest is in the room."
-date: "2026-12-11"
+seoTitle: "Why a Guest Booking Fails, and How to Prevent It"
+keyword: "guest booking"
+description: "A guest booking can fail in two ways. Most productions can guess at the first. Almost none see the second coming until the guest is in the room."
+date: "2027-01-05"
 draft: true
 ---
 
-Bookings fail in two ways. Either the audience doesn't care, or the guest doesn't deliver. I'm hired to prevent both.
+Every guest booking can fail in one of two ways. Either the audience doesn't care, or the guest doesn't deliver. I'm hired to prevent both.
 
 ## The first failure is the one everyone plans for
 
@@ -29,4 +31,4 @@ Preventing the second failure comes down to two things.
 
 **Preparing every guest.** Every guest I book gets a prep document built for your show: the format, the angle, the questions they should expect, and what a great segment looks like. A prepared guest is a better guest, even a seasoned one.
 
-The audience question gets you a name. The delivery question gets you an episode. Plan for both.
+The audience question gets you a name. The delivery question gets you an episode. Plan for both. The [approach page](/approach/) shows how that works from one week to the next.

@@ -21,6 +21,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - 2026-12-11: LinkedIn icon beside Instagram in the header (desktop top right; phone menu).
 - 2026-12-11: Two Ebony Power 100 portraits from her LinkedIn: curtain portrait opens the Approach page, step-and-repeat replaces the selfie on Contact. 800px web copies; originals from Donyell would be sharper.
 - 2026-12-11: About opens with a three-photo collage (bookshelf, floral blazer, striped scarf); Services uses the rainbow-scarf portrait. No unused solo photos remain, so new pages need new photos from Donyell.
+- 2026-12-11: Blog schedule: 24 posts written, one dated on each first Tuesday from January 5, 2027 to December 5, 2028. All are still drafts. An approved post publishes itself on its date (`publish-posts.yml`, daily check, log in `docs/publish-log.md`).
 - 2026-12-11: YouTube link removed from the footer, Contact page and search profile data (videos not relevant).
 - 2026-12-11: Per-page SEO: typed WebPage node (AboutPage, ContactPage, FAQPage) with breadcrumbs on every page, a WebSite node, no canonical on the 404.
 - 2026-12-11: Went live: PRs #2, #3, #4 merged and deployed; review Worker and KV namespace deleted.
@@ -31,8 +32,8 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - 2026-11-12: Formspree inquiry form, DKM monogram logo and favicon, five-page site (Home, Services, How She Works, About, Contact) plus 404.
 
 ## In progress
-- PR B (`content/blog-faq`): FAQ page (public, FAQPage structured data); blog system (Markdown in `src/content/blog/`, RSS at `/blog/rss.xml`, BlogPosting data) with 3 drafts for Donyell; Credits (20 items) and Press (5 items) from public-source research, not built until she confirms. Footer "More" links appear per section as each goes public.
-- To publish: a post → set `draft: false` in its file; Credits/Press → set `published: true` in `src/data/credits.ts` / `src/data/press.ts`. Sitemap, footer and RSS follow automatically. Drafts and hidden pages render under `npm run dev` for preview.
+- PR B (`content/blog-faq`): FAQ page (public, FAQPage structured data); blog system (Markdown in `src/content/blog/`, RSS at `/blog/rss.xml`, BlogPosting data) with drafts for Donyell; Credits (20 items) and Press (5 items) from public-source research, not built until she confirms. Footer "More" links appear per section as each goes public.
+- To publish: a post → set `draft: false` in its file (it waits for its date); Credits/Press → set `published: true` in `src/data/credits.ts` / `src/data/press.ts`. Sitemap, footer and RSS follow automatically. Drafts and hidden pages render under `npm run dev` for preview.
 
 ## Open issues / blockers
 - Live before Donyell's formal sign-off on copy and photos (Jimmy's call).
@@ -52,14 +53,14 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 ### P2 — content and approvals (Donyell)
 1. Review the live site copy, photos and FAQ.
 2. Name spelling and logo hyphen; if it changes, re-render `public/og.png` from `brand/og-card.html`.
-3. Approve or edit the 3 blog drafts in `src/content/blog/`; publish with `draft: false`.
+3. Approve or edit the 24 blog drafts in `src/content/blog/` (first one due January 5, 2027). `draft: false` schedules a post for its date; one approved after its date goes live right away. If nothing is approved for 60 days, GitHub may pause the job: `gh workflow enable publish-posts.yml`.
 4. Confirm Credits (20) and Press (5) from `docs/research/2026-12-11-public-credits.md`; fill BET, Telepictures and REVOLT gaps and her REVOLT end date; pick the TV One title wording; then `published: true`.
 5. Decide on analytics (e.g. Cloudflare Web Analytics, cookieless); none is installed.
 
 ### P3 — later
 1. Playwright end-to-end tests for the contact form and mobile nav (`docs/setup-plan.md`).
 2. Google Business Profile for local search, if she wants it.
-3. Regular posts: turn her newsletter and LinkedIn posts into blog posts.
+3. Work her own stories, newsletter and LinkedIn posts into the scheduled blog posts.
 4. Check the Formspree plan's monthly submission cap before inquiries grow.
 5. Optional designer pass on the logo (still a working draft).
 6. Per-post share images once posts are published.

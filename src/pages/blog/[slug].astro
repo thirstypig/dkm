@@ -1,14 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { visiblePosts, type Post } from '../../data/blog';
+import { morePosts, statusOf, visiblePosts, type Post } from '../../data/blog';
 import { site } from '../../data/site';
 
 export function getStaticPaths() {
   return visiblePosts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 const { post } = Astro.props as { post: Post };
-const { title, description, date, draft } = post.frontmatter;
+const { title, seoTitle = title, description, date, keyword } = post.frontmatter;
+const status = statusOf(post);
+const more = morePosts(post.slug);
 const { Content } = post;
 const origin = Astro.site ?? new URL(site.url);
 const url = new URL(`/blog/${post.slug}/`, origin).href;
@@ -18,6 +20,8 @@ const ld = [{
   headline: title,
   description,
   datePublished: date,
+  keywords: keyword,
+  inLanguage: 'en-US',
   url,
   mainEntityOfPage: url,
   image: new URL('/og.png', origin).href,
@@ -25,12 +29,18 @@ const ld = [{
   publisher: { '@id': `${origin.href}#business` },
 }];
 ---
-<Base title={title} description={description} ogType="article" ld={ld} trail={[{ name: 'Blog', path: '/blog/' }, { name: title, path: `/blog/${post.slug}/` }]} noindex={draft}>
+<Base title={seoTitle} description={description} ogType="article" ld={ld} trail={[{ name: 'Blog', path: '/blog/' }, { name: title, path: `/blog/${post.slug}/` }]} noindex={status !== ''}>
   <article class="wrap ph post">
-    <p class="eyebrow"><a href="/blog/">Blog</a> · <time datetime={date}>{pretty}</time>{draft && ' · Draft'}</p>
+    <p class="eyebrow"><a href="/blog/">Blog</a> · <time datetime={date}>{pretty}</time>{status && ` · ${status}`}</p>
     <h1 class="h-display h1">{title}</h1>
     <p class="byline">By {site.name}</p>
     <div class="prose"><Content /></div>
+    {more.length > 0 && (
+      <nav class="post-more" aria-labelledby="more-posts">
+        <h2 class="eyebrow" id="more-posts">Keep reading</h2>
+        <ul>{more.map((p) => <li><a class="link" href={`/blog/${p.slug}/`}>{p.frontmatter.title}</a></li>)}</ul>
+      </nav>
+    )}
   </article>
   <CtaBand heading="Tell her about your project" />
 </Base>
