@@ -1,0 +1,15 @@
+---
+import { psas } from '../data/psas';
+---
+<p id="psas-label" class="psas-label">Watch the videos on Instagram</p>
+<ul class="psas" aria-labelledby="psas-label">
+  {psas.map((p) => (
+    <li><a href={p.url} target="_blank" rel="noopener" aria-label={`${p.name} PSA on Instagram`}>{p.name}</a></li>
+  ))}
+</ul>
+
+<style>
+  .psas-label { margin: 0 0 var(--s1); font-weight: 600; }
+  .psas { list-style: none; margin: 0 0 var(--s3); padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+  .psas a { display: inline-block; padding: 6px 0; }
+</style>

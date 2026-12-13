@@ -56,3 +56,9 @@ describe('phone layout', () => {
     for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toContain('grid-template-columns');
   });
 });
+
+describe('About portrait on phones', () => {
+  it('is not pinned while scrolling, so it never covers the bio', () => {
+    expect(mobile).toMatch(/\.split \.img--portrait \{[^}]*position:\s*relative/);
+  });
+});
