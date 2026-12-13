@@ -27,6 +27,11 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
   Donyell's formal sign-off). Only the 404 is noindex. `robots.txt` allows all
   and names `/sitemap.xml`, which is hand-rolled in `src/pages/sitemap.xml.ts`:
   **add every new public page to `sitemapPaths()`** (dist tests fail if not).
+- **PSA videos on About** (`src/data/psas.ts`): plain Instagram links, no embeds,
+  only people named in Donyell's LinkedIn post. Copy says "for a political
+  campaign" and never names the candidate (James's call; a test enforces it).
+- **Blog:** one post is live (`why-bookings-fail`). `tests/schedule.test.ts` lists
+  the approved slugs: add the slug there when approving another.
 - **Blog, Credits, Press publish flags:** posts in `src/content/blog/*.md`
   (`draft: true` = never built; `draft: false` = built from its `date` on, Los
   Angeles time, published by `publish-posts.yml`); `published` in `src/data/credits.ts` and
@@ -42,10 +47,8 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
 - **Analytics:** GA4 (`gaMeasurementId` in `site.ts`) loads only after the
   visitor accepts, only on the live hostname (`src/scripts/analytics.ts`). Never
   send form contents to it. If collection changes, update `/privacy/`.
-- The pre-launch review gate, feedback overlay and `worker/` are gone. The
-  deployed `dkm-review` Worker and KV namespace must be deleted by James
-  (`npx wrangler@4 delete --name dkm-review`, then the KV namespace in the
-  Cloudflare dashboard).
+- The pre-launch review gate, feedback overlay and `dkm-review` Worker are gone
+  (code removed, Worker and KV namespace deleted 2026-12-11).
 - Photos: only Donyell, only from `src/assets/photos/`. No children, other
   talent, or third-party images. **Never repeat a photo or an outfit** across the
   site: `tests/photos.test.ts` maps each file to its look. No spare looks remain.
@@ -56,13 +59,21 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
   (`tests/reading-level.test.ts`). Start from Donyell's LinkedIn wording; claim
   nothing it doesn't support. Posts are in her first person, pages in third.
 
-## Current status (2026-12-11)
-Launching publicly at https://dkm.pasadenaworks.com (HTTPS enforced, indexable,
-Formspree verified with a live test). Blog, FAQ, Credits and Press pages are
-next. Name spelling on the logo (no hyphen) is still unconfirmed with Donyell.
-Full picture in `STATUS.md`.
+## Current status (2026-12-13)
+Live and public, ahead of Donyell's sign-off (James's call). Everything is merged through PR #20. Waiting on Donyell: the approval
+checklist (private claude.ai doc James has to share), 23 draft posts, Credits,
+Press, logo hyphen. Full picture in `STATUS.md`.
 
 ## Traps
+- **GA4 settings passed to `gtag('config')` were ignored** (cookie domain, ad
+  signals), so cookies landed on `pasadenaworks.com` and withdrawing consent could
+  not delete them. Set them with `gtag('set', …)` and check cookies on the live site.
+- **Check CSS at phone width while scrolled, and between 820 and 1200px.** A
+  pinned (`sticky`) portrait covered the About bio on phones, and `.ph` dropped the
+  side padding of `.wrap` at tablet widths. Both were live, and neither shows in a
+  top-of-page screenshot. Set only `padding-top`/`padding-bottom` on `.wrap` pages.
+- A failed-script error from `analytics.test.ts` (happy-dom, googletagmanager) is
+  expected noise; read the pass/fail counts.
 - **Pages HTTPS cert never issues** if the custom domain was saved before DNS
   resolved. Fix: `gh api -X PUT repos/thirstypig/dkm/pages -F cname=null`,
   then set `cname=dkm.pasadenaworks.com` again; approved within seconds.
@@ -90,10 +101,10 @@ install fails with EACCES / `edgesOut`, add `--cache .superpowers/npm-cache`.
 <!-- Vibe Coding Playbook sections, added 2026-11-30. Where a rule here conflicts with a rule above, the rule above wins and a note says so. -->
 
 ## Project
-- Stack: Astro 7 static site, TypeScript, Vitest (with happy-dom and the Astro Container API), fonts via `@fontsource`, deployed to GitHub Pages by `.github/workflows/deploy.yml`. Pre-launch review gate and comment overlay backed by the `dkm-review` Cloudflare Worker in `worker/`. Contact form posts to Formspree.
-- Layout: `src/pages/` (one thin route file per page), `src/components/`, `src/layouts/Base.astro`, `src/data/` (`site.ts` is the single source for names, links and the form id; `review.ts` configures the gate), `src/scripts/` (client scripts), `src/styles/`, `tests/`, `worker/`, `public/review/`.
+- Stack: Astro 7 static site, TypeScript, Vitest (with happy-dom and the Astro Container API), fonts via `@fontsource`, deployed to GitHub Pages by `.github/workflows/deploy.yml`. Contact form posts to Formspree.
+- Layout: `src/pages/` (one thin route file per page), `src/components/`, `src/layouts/Base.astro`, `src/data/` (`site.ts` is the single source for names, links and the form id), `src/scripts/` (client scripts), `src/styles/`, `tests/`.
 - Run the app: `npm run dev` (port 3200). Production check: `npm run build` then `npm run preview`.
-- Run the tests: `npm test` (Vitest, `tests/`), `npm run typecheck`, and `cd worker && npm test` for the Worker. CI (`.github/workflows/ci.yml`) runs test, typecheck and build.
+- Run the tests: `npm test` (Vitest, `tests/`), `npm run typecheck`. CI (`.github/workflows/ci.yml`) runs test, typecheck and build.
 - Playwright is NOT installed as a test dependency. (`.playwright-mcp/` is only screenshot output from the browser tool.) See `docs/setup-plan.md`.
 
 ## Communication rules
@@ -117,7 +128,7 @@ Adapted to Astro's file-based routing (see `docs/decisions.md`).
 - Feature logic lives in its own component, data module or script (for example `src/components/ContactForm.astro` with `src/scripts/inquiry-form.ts`), or in `src/features/<name>/` once a feature needs more than one file. Route files in `src/pages/` stay thin and stay where the router needs them. Never move a route file to satisfy this rule.
 - Never import from another feature's internals, only from its public component or exported functions.
 - Shared code lives in `src/layouts/`, `src/styles/` (tokens) and `src/data/site.ts`. There is no `/shared` folder; do not create one.
-- Ask me before changing anything outside the current feature, and always before touching the review gate, the Worker, or the noindex/robots setup.
+- Ask me before changing anything outside the current feature, and always before touching the noindex/robots setup.
 - New features get a new component or module, not more code added to an existing one.
 
 ## Workflow rules
@@ -125,7 +136,7 @@ Adapted to Astro's file-based routing (see `docs/decisions.md`).
   - Work on a branch and open a PR rather than committing to `main`, since a push to `main` deploys the live site.
 - Before finishing, list the files you touched and what else could be affected.
 - Never put secrets in code. Use `.env`, and make sure it's in `.gitignore`.
-  - The Formspree form id and the review gate's salted hash are public by design (both ship in the built site); they are not secrets, and the gate is not security (see "Hard rules").
+  - The Formspree form id and the GA4 measurement id are public by design (both ship in the built site); they are not secrets.
 - Add logging to new features.
   - This is a static site with no server of its own; see `docs/setup-plan.md` for what logging means here.
 - Read `docs/decisions.md` before changing architecture, and add a line for each new decision.
