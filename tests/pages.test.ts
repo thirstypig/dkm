@@ -112,6 +112,11 @@ describe('About', () => {
     expect(html.about).not.toMatch(/<iframe|<video/i);
   });
 
+  it('describes the PSAs as campaign work without naming the candidate', () => {
+    expect(text(html.about)).toContain('get-out-the-vote PSAs for a political campaign');
+    expect(html.about).not.toMatch(/karen|\bbass\b/i);
+  });
+
   it('links each PSA video on Instagram, labeled with the person in it', () => {
     const list = html.about.match(/<ul[^>]*class="psas"[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? '';
     const links = [...list.matchAll(/<a ([^>]*)>([\s\S]*?)<\/a>/g)];

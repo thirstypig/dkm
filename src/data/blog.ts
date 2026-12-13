@@ -13,7 +13,7 @@ export interface PostFrontmatter {
   /** The search phrase this post targets. Unique per post (tests/schedule.test.ts). */
   keyword: string;
   description: string;
-  /** Publication date, YYYY-MM-DD, Los Angeles time. The first Tuesday of a month. */
+  /** Publication date, YYYY-MM-DD, Los Angeles time. The first Tuesday of a month, except the launch post. */
   date: string;
   draft: boolean;
 }

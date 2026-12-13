@@ -1,13 +1,13 @@
 # STATUS — DKM
 Last updated: 2026-12-13
-TL;DR: LIVE and public since 2026-12-11 (PRs #2–#4 merged): indexable, full SEO head, FAQ page, contact form verified. Blog drafts, Credits and Press wait for Donyell's approval. Search Console verified, sitemap submitted. Next: Donyell's review.
+TL;DR: LIVE and public since 2026-12-11 (PRs #2–#4 merged): indexable, full SEO head, FAQ page, contact form verified. The first blog post is live; the other 23, Credits and Press wait for Donyell's approval. Search Console verified, sitemap submitted. Next: Donyell's review.
 
 ## What it is
 Marketing site for Donyell Kennedy-McCullough's talent producing and booking business, for producers, networks, brands, agencies and creator-led shows that need Black guests and talent. It presents her as "SVP, Artist & Talent Relations Strategy and Casting" (REVOLT, TV One, BET, Telepictures), without "Former" by Jimmy's call; "fractional" lives in the services copy, not her title. It is NOT a pricing page (no pricing anywhere) or a CMS. Built by James on her behalf.
 
 ## Stack & hosting
 - Astro 7 static site, TypeScript strict, fonts self-hosted via @fontsource.
-- Tests: Vitest (153) with the Astro Container API and happy-dom.
+- Tests: Vitest (156) with the Astro Container API and happy-dom.
 - GitHub Pages via Actions (deploys on push to `main`, gated on typecheck and tests), custom domain with enforced HTTPS (certificate auto-renews).
 - DNS: Squarespace Domains, `dkm` subdomain points at GitHub Pages.
 - Contact form: Formspree (connected; submissions emailed by Formspree).
@@ -18,6 +18,9 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-13: Blog is public with one post, "Why Bookings Fail" (moved up from January 5, James's call). Footer, sitemap and RSS link it. The other 23 stay drafts; the next slot is February 2, 2027.
+- 2026-12-13: Page headings line up with the content below them on desktop and tablet (side padding was being dropped).
+- 2026-12-13: About describes the PSAs as work "for a political campaign" and no longer names the candidate (James's call).
 - 2026-12-13: Fixed About on phones: the portrait stayed pinned while scrolling and covered the bio.
 - 2026-12-13: About links six of the get-out-the-vote PSAs on Instagram, labeled by name: Jane Fonda, Samuel L. Jackson, George Lopez, Cedric the Entertainer, D.L. Hughley, Kym Whitley (James's call; he is telling Donyell). Not linked: BreZ and Antonio Villaraigosa (no video found) and Yvette Nicole Brown (the video found may not be one of Donyell's).
 - 2026-12-12: Talent Producing, Talent Booking and Who She Works With are public, in the sitemap and linked from Services and Home (Jimmy's call, so Donyell can review them on the site).
@@ -63,7 +66,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 ### P2 — content and approvals (Donyell)
 1. Review the live site copy, photos and FAQ.
 2. Name spelling and logo hyphen; if it changes, re-render `public/og.png` from `brand/og-card.html`.
-3. Approve or edit the 24 blog drafts in `src/content/blog/` (first one due January 5, 2027). `draft: false` schedules a post for its date; one approved after its date goes live right away. If nothing is approved for 60 days, GitHub may pause the job: `gh workflow enable publish-posts.yml`.
+3. Approve or edit the 23 remaining blog drafts in `src/content/blog/` (next one due February 2, 2027). `draft: false` schedules a post for its date; one approved after its date goes live right away. If nothing is approved for 60 days, GitHub may pause the job: `gh workflow enable publish-posts.yml`.
 4. Confirm Credits (20) and Press (5) from `docs/research/2026-12-11-public-credits.md`; fill BET, Telepictures and REVOLT gaps and her REVOLT end date; pick the TV One title wording; then `published: true`.
 5. ~~Decide on analytics~~ GA4 added 2026-12-12 with consent. Review the `/privacy/` wording.
 6. Review the three new pages, now live: Talent Producing, Talent Booking, Who She Works With. To hide one, set `published: false` in `src/data/landing.ts`.

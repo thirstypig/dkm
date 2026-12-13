@@ -90,7 +90,7 @@ a.logo:hover { color: var(--accent); }
 .cta-band .h2 { margin-bottom: var(--s4); }
 
 /* page header */
-.ph { padding: var(--s7) 0 var(--s6); }
+.ph { padding-top: var(--s7); padding-bottom: var(--s6); } /* sides come from .wrap */
 .ph .lede { margin-top: var(--s4); }
 
 /* deliverables list */

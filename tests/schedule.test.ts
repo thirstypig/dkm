@@ -53,11 +53,17 @@ describe('monthly publishing job', () => {
 describe('editorial calendar', () => {
   const dates = allPosts.map((p) => p.frontmatter.date).sort();
 
-  it('has 24 posts, one on each first Tuesday from January 2027 to December 2028', () => {
+  it('has a launch post, then one on each first Tuesday from February 2027 to December 2028', () => {
     expect(allPosts).toHaveLength(24);
-    for (const d of dates) expect(isFirstTuesday(d), d).toBe(true);
-    const months = Array.from({ length: 24 }, (_, i) => `${2027 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, '0')}`);
-    expect(dates.map((d) => d.slice(0, 7))).toEqual(months);
+    const [launch, ...monthly] = dates;
+    expect(launch).toBe('2026-12-13');
+    for (const d of monthly) expect(isFirstTuesday(d), d).toBe(true);
+    const months = Array.from({ length: 23 }, (_, i) => `${2027 + Math.floor((i + 1) / 12)}-${String(((i + 1) % 12) + 1).padStart(2, '0')}`);
+    expect(monthly.map((d) => d.slice(0, 7))).toEqual(months);
+  });
+
+  it('only the launch post is public so far; the rest wait for approval', () => {
+    expect(allPosts.filter((p) => !p.frontmatter.draft).map((p) => p.slug)).toEqual(['why-bookings-fail']);
   });
 });
 
