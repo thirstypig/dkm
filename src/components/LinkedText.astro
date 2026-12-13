@@ -1,0 +1,7 @@
+---
+/* A paragraph's text with its links (src/data/landing.ts) filled in. */
+import { linkParts, type CopyLink } from '../data/landing';
+interface Props { text: string; links: CopyLink[] }
+const { text, links } = Astro.props;
+---
+{linkParts(text, links).map((part) => (typeof part === 'string' ? part : <a href={part.href}>{part.phrase}</a>))}

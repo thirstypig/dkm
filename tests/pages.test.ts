@@ -143,6 +143,15 @@ describe('About', () => {
   });
 });
 
+describe('inquiry button', () => {
+  it('sits near the top of Services and About, not only in the closing band', () => {
+    for (const k of ['services', 'about']) {
+      const hero = html[k].match(/<section class="split"[\s\S]*?<\/section>/)![0];
+      expect(hero, k).toContain('href="/contact/"');
+    }
+  });
+});
+
 describe('every page', () => {
   it('has no pricing', () => {
     for (const [k, h] of Object.entries(html)) expect(text(h), k).not.toMatch(PRICING);
