@@ -1,5 +1,5 @@
 # STATUS — DKM
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 TL;DR: LIVE and public since 2026-12-11 (PRs #2–#4 merged): indexable, full SEO head, FAQ page, contact form verified. Blog drafts, Credits and Press wait for Donyell's approval. Search Console verified, sitemap submitted. Next: Donyell's review.
 
 ## What it is
@@ -7,7 +7,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 
 ## Stack & hosting
 - Astro 7 static site, TypeScript strict, fonts self-hosted via @fontsource.
-- Tests: Vitest (151) with the Astro Container API and happy-dom.
+- Tests: Vitest (153) with the Astro Container API and happy-dom.
 - GitHub Pages via Actions (deploys on push to `main`, gated on typecheck and tests), custom domain with enforced HTTPS (certificate auto-renews).
 - DNS: Squarespace Domains, `dkm` subdomain points at GitHub Pages.
 - Contact form: Formspree (connected; submissions emailed by Formspree).
@@ -18,6 +18,8 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-13: Fixed About on phones: the portrait stayed pinned while scrolling and covered the bio.
+- 2026-12-13: About links six of the get-out-the-vote PSAs on Instagram, labeled by name: Jane Fonda, Samuel L. Jackson, George Lopez, Cedric the Entertainer, D.L. Hughley, Kym Whitley (James's call; he is telling Donyell). Not linked: BreZ and Antonio Villaraigosa (no video found) and Yvette Nicole Brown (the video found may not be one of Donyell's).
 - 2026-12-12: Talent Producing, Talent Booking and Who She Works With are public, in the sitemap and linked from Services and Home (Jimmy's call, so Donyell can review them on the site).
 - 2026-12-12: Google Analytics 4 (property "DKM - Donyell Kennedy-McCullough" in the Thirsty Pig account), loaded only after a visitor accepts a small banner. Advertising features off; sent inquiries count as `generate_lead`. New `/privacy/` page and a "Cookie settings" link in the footer.
 - 2026-12-12: Home "Previously" strip shows REVOLT, TV One, BET and Telepictures as one-color logos instead of text (James's call). No permission from the companies; Donyell still to confirm she is fine with it.

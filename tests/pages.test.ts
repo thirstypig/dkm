@@ -105,11 +105,26 @@ describe('About', () => {
     }
   });
 
-  it('links the PSA credit to her own LinkedIn post, not to campaign pages', () => {
+  it('links the PSA credit to her own LinkedIn post, and embeds no video', () => {
     const link = html.about.match(/<a [^>]*href="([^"]+)"[^>]*>Watch[^<]*<\/a>/);
     expect(link?.[1]).toMatch(/^https:\/\/www\.linkedin\.com\/posts\/donyellkennedymccullough_.*7524242507539451904/);
     expect(link?.[0]).toContain('rel="noopener"');
-    expect(html.about).not.toMatch(/karenbass|<iframe|<video/i);
+    expect(html.about).not.toMatch(/<iframe|<video/i);
+  });
+
+  it('links each PSA video on Instagram, labeled with the person in it', () => {
+    const list = html.about.match(/<ul[^>]*class="psas"[^>]*>([\s\S]*?)<\/ul>/)?.[1] ?? '';
+    const links = [...list.matchAll(/<a ([^>]*)>([\s\S]*?)<\/a>/g)];
+    expect(links.map((l) => text(l[2]).trim())).toEqual([
+      'Jane Fonda', 'Samuel L. Jackson', 'George Lopez', 'Cedric the Entertainer', 'D.L. Hughley', 'Kym Whitley',
+    ]);
+    for (const [, attrs] of links) {
+      expect(attrs).toMatch(/href="https:\/\/www\.instagram\.com\/reel\/[\w-]+\/"/);
+      expect(attrs).toContain('target="_blank"');
+      expect(attrs).toContain('rel="noopener"');
+      expect(attrs).toMatch(/aria-label="[^"]+ PSA on Instagram"/);
+    }
+    expect(new Set(links.map((l) => l[1])).size).toBe(links.length);
   });
 
   it('names PSA talent only from her LinkedIn post', () => {

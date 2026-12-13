@@ -150,6 +150,7 @@ a.logo:hover { color: var(--accent); }
   .split { grid-template-columns: 1fr; min-height: 0; }
   .split .txt { padding: var(--s5) var(--s3); order: 2; }
   .split .img { min-height: 460px; order: 1; }
+  .split .img--portrait { position: relative; } /* pinned, it would slide over the text below */
   .mega-logo { width: min(100%, 300px); margin-bottom: var(--s4); }
   .h1 { font-size: clamp(48px, 13vw, 72px); }
   .lede { font-size: 20px; }
