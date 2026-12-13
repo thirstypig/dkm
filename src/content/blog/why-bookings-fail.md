@@ -3,8 +3,8 @@ title: "Why Bookings Fail: The Audience, or the Guest"
 seoTitle: "Why a Guest Booking Fails, and How to Prevent It"
 keyword: "guest booking"
 description: "A guest booking can fail in two ways. Most productions can guess at the first. Almost none see the second coming until the guest is in the room."
-date: "2027-01-05"
-draft: true
+date: "2026-12-13"
+draft: false
 ---
 
 Every guest booking can fail in one of two ways: either the audience doesn't care, or the guest doesn't deliver. I'm hired to prevent both.

@@ -62,3 +62,11 @@ describe('About portrait on phones', () => {
     expect(mobile).toMatch(/\.split \.img--portrait \{[^}]*position:\s*relative/);
   });
 });
+
+describe('page headers', () => {
+  it('keep the side padding of .wrap, so headings line up with the content below', () => {
+    const rule = css.match(/^\.ph \{[^}]*\}/m)?.[0] ?? '';
+    expect(rule).toMatch(/padding-top:.*padding-bottom:/);
+    expect(rule).not.toMatch(/padding:/);
+  });
+});
