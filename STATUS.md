@@ -10,13 +10,14 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - GitHub Pages: a push to `main` deploys after typecheck and tests. HTTPS enforced.
 - DNS: Squarespace Domains. Contact form: Formspree.
 - Analytics: GA4, loaded only after a visitor accepts, so it undercounts.
-- Tests: Vitest (156).
+- Tests: Vitest (163).
 
 ## URLs
 - Site: https://dkm.pasadenaworks.com
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-13: Design review fixes: Home shows the pitch and inquiry button on the first phone screen; inquiry buttons near the top of Services, About and the three landing pages; landing copy links to the related pages; smaller cookie banner with 44px buttons.
 - 2026-12-13: First blog post, "Why Bookings Fail" (#20). Page headings line up on desktop and tablet (#20).
 - 2026-12-13: About links six PSA videos by name and describes them as work "for a political campaign", candidate not named (#19, #20). The portrait no longer covers the bio on phones (#19).
 - 2026-12-12: Talent Producing, Talent Booking and Who She Works With are public; GA4, consent banner and privacy page (#16, #17). Indexing requested for nine pages (#18).
@@ -39,7 +40,8 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 1. P1 (Jimmy): see "Needs Jimmy".
 2. P2 (Donyell): approve the 23 remaining posts (next date February 2, 2027), Credits (20) and Press (5); settle the hyphen, REVOLT end date and TV One title.
 3. P2: Playwright end-to-end tests for the form and phone menu (`docs/setup-plan.md`).
-4. P3: Google Business Profile, per-post share images, logo designer pass, Formspree monthly cap.
+4. P2, rest of the design review: PSA line on Home (needs Donyell); preselect the service on Contact; 44px tap areas for footer and arrow links; Home cards straight to the service pages, Who She Works With in the footer; "Read" link and inquiry band on the blog list.
+5. P3: Google Business Profile, per-post share images, logo designer pass, Formspree monthly cap.
 
 To publish a post, set `draft: false` and add its slug to `tests/schedule.test.ts`. Credits and Press use `published` in `src/data/`. If no post is approved for 60 days, GitHub may pause the job: `gh workflow enable publish-posts.yml`.
 

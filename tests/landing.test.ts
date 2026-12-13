@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
-import { landingPages, livePage } from '../src/data/landing';
+import { landingPages, linkParts, livePage } from '../src/data/landing';
 import LandingBody from '../src/components/LandingBody.astro';
 import { sitemapPaths } from '../src/pages/sitemap.xml';
 import Services from '../src/pages/services.astro';
@@ -59,6 +59,36 @@ describe('landing pages', () => {
       expect((services + home).includes(`href="${p.path}"`), p.path).toBe(p.published);
       expect(livePage(p.path) !== undefined, p.path).toBe(p.published);
     }
+  });
+});
+
+describe('landing page links', () => {
+  const hrefs = (h: string) => [...h.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+
+  it('offer an inquiry button right under the lede', () => {
+    for (const p of landingPages) {
+      const top = html[p.path].slice(0, html[p.path].indexOf('<h2'));
+      expect(top, p.path).toMatch(/<a [^>]*class="btn btn-primary"[^>]*href="\/contact\/"/);
+    }
+  });
+
+  it('link each other, About and the parent page from the copy', () => {
+    const [producing, booking, who] = landingPages.map((p) => hrefs(html[p.path]));
+    expect(producing).toEqual(expect.arrayContaining(['/services/', '/services/talent-booking/', '/about/']));
+    expect(booking).toEqual(expect.arrayContaining(['/services/', '/services/talent-producing/', '/about/']));
+    expect(who).toEqual(expect.arrayContaining(['/services/talent-producing/', '/services/talent-booking/', '/about/']));
+  });
+
+  it('every linked phrase appears exactly once in its page, so an edit cannot drop a link silently', () => {
+    for (const p of landingPages) {
+      const copy = p.sections.flatMap((s) => [...(s.paragraphs ?? []), ...(s.after ? [s.after] : [])]).join('\n');
+      for (const l of p.links) expect(copy.split(l.phrase).length - 1, `${p.path}: ${l.phrase}`).toBe(1);
+    }
+  });
+
+  it('never links a hidden landing page', () => {
+    const page = { ...landingPages[0], links: [{ phrase: 'booking', href: '/services/hidden/' }] };
+    expect(linkParts('talent booking here', page.links)).toEqual(['talent booking here']);
   });
 });
 

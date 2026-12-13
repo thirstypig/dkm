@@ -1,19 +1,22 @@
 ---
 import type { LandingPage } from '../data/landing';
+import LinkedText from './LinkedText.astro';
 interface Props { page: LandingPage }
 const { page } = Astro.props;
+const eyebrow = page.parent ? page.eyebrow.split(' · ').slice(1).join(' · ') : page.eyebrow;
 ---
 <div class="wrap ph">
-  <p class="eyebrow">{page.eyebrow}</p>
+  <p class="eyebrow">{page.parent && <><a href={page.parent.path}>{page.parent.name}</a> · </>}{eyebrow}</p>
   <h1 class="h-display h1">{page.heading}</h1>
   <p class="lede">{page.lede}</p>
+  <div class="actions"><a class="btn btn-primary" href="/contact/">Start an inquiry</a></div>
   <div class="prose">
     {page.sections.map((s) => (
       <section>
         <h2>{s.heading}</h2>
-        {s.paragraphs?.map((p) => <p>{p}</p>)}
+        {s.paragraphs?.map((p) => <p><LinkedText text={p} links={page.links} /></p>)}
         {s.list && <ul>{s.list.map((l) => <li>{l}</li>)}</ul>}
-        {s.after && <p>{s.after}</p>}
+        {s.after && <p><LinkedText text={s.after} links={page.links} /></p>}
       </section>
     ))}
   </div>

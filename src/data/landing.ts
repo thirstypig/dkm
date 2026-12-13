@@ -9,6 +9,12 @@ export interface LandingSection {
   after?: string;
 }
 
+/** Turns a phrase already in the copy into a link. */
+export interface CopyLink {
+  phrase: string;
+  href: string;
+}
+
 export interface LandingPage {
   path: string;
   published: boolean;
@@ -20,6 +26,8 @@ export interface LandingPage {
   heading: string;
   lede: string;
   sections: LandingSection[];
+  /** Each phrase must appear exactly once in the paragraphs (tests enforce it). */
+  links: CopyLink[];
   /** Breadcrumb parent, when not Home. */
   parent?: { name: string; path: string };
   /** schema.org serviceType, on service pages. */
@@ -89,6 +97,10 @@ export const landingPages: LandingPage[] = [
         paragraphs: ['Talent fees, travel, and production costs are the client’s responsibility, and deal negotiation and talent representation are outside the scope of the service.'],
       },
     ],
+    links: [
+      { phrase: 'REVOLT, TV One, BET, and Telepictures', href: '/about/' },
+      { phrase: 'talent booking is the more appropriate service', href: '/services/talent-booking/' },
+    ],
     cta: 'Tell her about your show',
   },
   {
@@ -150,6 +162,10 @@ export const landingPages: LandingPage[] = [
         ],
       },
     ],
+    links: [
+      { phrase: 'a career in network television', href: '/about/' },
+      { phrase: 'ongoing talent producing', href: '/services/talent-producing/' },
+    ],
     cta: 'Tell her about your project',
   },
   {
@@ -206,6 +222,12 @@ export const landingPages: LandingPage[] = [
         ],
       },
     ],
+    links: [
+      { phrase: 'most of her television career', href: '/about/' },
+      { phrase: 'A fractional talent producer', href: '/services/talent-producing/' },
+      { phrase: 'responsibility for part of a search', href: '/services/talent-booking/' },
+      { phrase: 'send an inquiry', href: '/contact/' },
+    ],
     cta: 'Tell her who you’re trying to reach',
   },
 ];
@@ -213,3 +235,18 @@ export const landingPages: LandingPage[] = [
 export const publishedLanding = landingPages.filter((p) => p.published);
 /** The page if it is public, else undefined: use it to decide whether to link. */
 export const livePage = (path: string) => publishedLanding.find((p) => p.path === path);
+
+const CORE_PATHS = ['/about/', '/contact/', '/services/', '/approach/', '/faq/'];
+const canLink = (href: string) => CORE_PATHS.includes(href) || livePage(href) !== undefined;
+
+/** Splits a paragraph into plain text and links. Links to unpublished pages stay plain text. */
+export function linkParts(text: string, links: CopyLink[]): (string | CopyLink)[] {
+  const link = links.find((l) => canLink(l.href) && text.includes(l.phrase));
+  if (!link) return text ? [text] : [];
+  const at = text.indexOf(link.phrase);
+  return [
+    ...linkParts(text.slice(0, at), links),
+    link,
+    ...linkParts(text.slice(at + link.phrase.length), links),
+  ];
+}

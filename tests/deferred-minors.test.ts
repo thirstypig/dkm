@@ -70,3 +70,16 @@ describe('page headers', () => {
     expect(rule).not.toMatch(/padding:/);
   });
 });
+
+describe('Home first screen on phones', () => {
+  it('drops the second logo and shortens the photo, so the pitch and button come up', () => {
+    expect(mobile).toMatch(/\.mega-logo \{[^}]*display:\s*none/);
+    expect(Number(mobile.match(/\.split \.img \{[^}]*min-height:\s*(\d+)px/)?.[1])).toBeLessThanOrEqual(340);
+  });
+});
+
+describe('consent banner', () => {
+  it('has buttons at least 44px tall', () => {
+    expect(Number(css.match(/\.consent \.btn \{[^}]*min-height:\s*(\d+)px/)?.[1])).toBeGreaterThanOrEqual(44);
+  });
+});
