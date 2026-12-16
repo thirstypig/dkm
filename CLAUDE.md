@@ -59,8 +59,8 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
   (`tests/reading-level.test.ts`). Start from Donyell's LinkedIn wording; claim
   nothing it doesn't support. Posts are in her first person, pages in third.
 
-## Current status (2026-12-13)
-Live and public, ahead of Donyell's sign-off (James's call). Everything is merged through PR #20. Waiting on Donyell: the approval
+## Current status (2026-12-16)
+Live and public, ahead of Donyell's sign-off (James's call). Everything is merged through PR #22 (design review items 1, 2, 3, 6); items 4, 5, 7, 8, 9 are listed in STATUS.md "Next up". Waiting on Donyell: the approval
 checklist (private claude.ai doc James has to share), 23 draft posts, Credits,
 Press, logo hyphen. Full picture in `STATUS.md`.
 

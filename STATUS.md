@@ -1,6 +1,6 @@
 # STATUS — DKM
-Last updated: 2026-12-13
-TL;DR: LIVE and public at https://dkm.pasadenaworks.com, ahead of Donyell's sign-off (Jimmy's call). Service pages, privacy page, GA4 with consent and the first blog post are up. Next: Jimmy shares the approval checklist with Donyell.
+Last updated: 2026-12-16
+TL;DR: LIVE and public at https://dkm.pasadenaworks.com, ahead of Donyell's sign-off (Jimmy's call). Service pages, privacy page, GA4 with consent and the first blog post (published 2026-12-14) are up; design review items 1, 2, 3 and 6 shipped (#22). Next: Jimmy shares the approval checklist with Donyell.
 
 ## What it is
 Marketing site for Donyell Kennedy-McCullough's talent producing and booking business, for producers, networks, brands, agencies and creator-led shows that need Black guests and talent. NOT a pricing page (no pricing anywhere) or a CMS. Built by James on Donyell's behalf.
@@ -17,7 +17,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
-- 2026-12-13: Design review fixes: Home shows the pitch and inquiry button on the first phone screen; inquiry buttons near the top of Services, About and the three landing pages; landing copy links to the related pages; smaller cookie banner with 44px buttons.
+- 2026-12-13: Design review fixes: Home shows the pitch and inquiry button on the first phone screen; inquiry buttons near the top of Services, About and the three landing pages; landing copy links to the related pages; smaller cookie banner with 44px buttons (#22).
 - 2026-12-13: First blog post, "Why Bookings Fail" (#20). Page headings line up on desktop and tablet (#20).
 - 2026-12-13: About links six PSA videos by name and describes them as work "for a political campaign", candidate not named (#19, #20). The portrait no longer covers the bio on phones (#19).
 - 2026-12-12: Talent Producing, Talent Booking and Who She Works With are public; GA4, consent banner and privacy page (#16, #17). Indexing requested for nine pages (#18).
