@@ -1,6 +1,6 @@
 # STATUS — DKM
-Last updated: 2026-12-16
-TL;DR: LIVE and public at https://dkm.pasadenaworks.com, ahead of Donyell's sign-off (Jimmy's call). Service pages, privacy page, GA4 with consent and the first blog post (published 2026-12-14) are up; design review items 1, 2, 3 and 6 shipped (#22). Next: Jimmy shares the approval checklist with Donyell.
+Last updated: 2026-12-19
+TL;DR: LIVE and public at https://dkm.pasadenaworks.com, ahead of Donyell's sign-off (Jimmy's call). Service pages, privacy page, GA4 with consent and the first blog post (published 2026-12-14) are up; design review items 1, 2, 3 and 6 shipped (#22). A reviewer-only feedback overlay (comments and pins, opened with `?review`) is built and waiting on Jimmy to deploy its Worker. Next: Jimmy deploys the Worker, merges, and shares the review link and the checklist with Donyell.
 
 ## What it is
 Marketing site for Donyell Kennedy-McCullough's talent producing and booking business, for producers, networks, brands, agencies and creator-led shows that need Black guests and talent. NOT a pricing page (no pricing anywhere) or a CMS. Built by James on Donyell's behalf.
@@ -10,7 +10,8 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - GitHub Pages: a push to `main` deploys after typecheck and tests. HTTPS enforced.
 - DNS: Squarespace Domains. Contact form: Formspree.
 - Analytics: GA4, loaded only after a visitor accepts, so it undercounts.
-- Tests: Vitest (163).
+- Tests: Vitest (192), including the review Worker.
+- Review comments: `dkm-review` Cloudflare Worker + KV, passphrase-protected; reviewers only.
 
 ## URLs
 - Site: https://dkm.pasadenaworks.com
@@ -26,7 +27,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - 2026-11-12: First version with the inquiry form.
 
 ## In progress
-- Nothing in code. Donyell's review is the open item.
+- Reviewer-only feedback overlay (branch `feat/review-overlay`): code and tests done; the Worker isn't deployed yet, so comments won't save on the live site until it is.
 
 ## Open issues / blockers
 - Donyell has not approved the live copy, photos, employer logos or first post.
@@ -46,11 +47,13 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 To publish a post, set `draft: false` and add its slug to `tests/schedule.test.ts`. Credits and Press use `published` in `src/data/`. If no post is approved for 60 days, GitHub may pause the job: `gh workflow enable publish-posts.yml`.
 
 ## Recent decisions
+- 2026-12-19: Reviewer-only feedback overlay on the live site; Worker needs a secret on every request.
 - 2026-12-13: PSA candidate not named; one post published early, so January has none.
 - 2026-12-12: GA4 with opt-in consent; landing pages public before approval.
 - Full log with reasons: `docs/decisions.md`.
 
 ## Needs Jimmy
+- Deploy the review Worker (in `worker/`): create the KV namespace and give Claude the id, set the `REVIEW_KEY` passphrase, deploy, then merge the PR. Send Donyell `https://dkm.pasadenaworks.com/?review` and the passphrase privately, not in the same message.
 - Share the approval checklist with Donyell; it is private to Jimmy.
 - Choose who receives form inquiries, and check Formspree's Spam tab.
 - Read the privacy page wording (no lawyer has).

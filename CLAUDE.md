@@ -47,8 +47,15 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
 - **Analytics:** GA4 (`gaMeasurementId` in `site.ts`) loads only after the
   visitor accepts, only on the live hostname (`src/scripts/analytics.ts`). Never
   send form contents to it. If collection changes, update `/privacy/`.
-- The pre-launch review gate, feedback overlay and `dkm-review` Worker are gone
-  (code removed, Worker and KV namespace deleted 2026-12-11).
+- **Reviewer-only feedback overlay** (since 2026-12-19; the pre-launch gate
+  stays gone): `src/features/review-overlay/`, loaded by one script in
+  `Base.astro`. Public visitors get a ~2.5 KB loader and nothing else; the
+  overlay chunk loads only after `?review` (remembered per browser, "Turn off
+  review" clears it). Comments live in the `dkm-review` Worker (`worker/`, KV
+  `dkm-review-COMMENTS`); every request needs the `REVIEW_KEY` Worker secret,
+  which **never goes in the repo, the site or chat**. Thread = page path; pins
+  carry a phone/tablet/desktop band. Worker tests run in `npm test`. Deploy:
+  `cd worker && npx wrangler@4 deploy` (James, with `!`).
 - Photos: only Donyell, only from `src/assets/photos/`. No children, other
   talent, or third-party images. **Never repeat a photo or an outfit** across the
   site: `tests/photos.test.ts` maps each file to its look. No spare looks remain.

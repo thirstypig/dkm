@@ -1,0 +1,18 @@
+name = "dkm-review"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Only the live DKM site may call this Worker from a browser.
+ALLOWED_ORIGINS = "https://dkm.pasadenaworks.com"
+
+# Secret, not a var: `npx wrangler@4 secret put REVIEW_KEY` (never commit it).
+
+[observability]
+enabled = true
+
+# Dedicated namespace for DKM review comments; never share it with another project.
+# Fill in the id from `npx wrangler@4 kv namespace create dkm-review-COMMENTS`.
+[[kv_namespaces]]
+binding = "COMMENTS"
+id = "REPLACE_WITH_NEW_KV_ID"

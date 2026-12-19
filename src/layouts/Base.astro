@@ -124,5 +124,10 @@ const ld = {
     </main>
     <Footer />
     <CookieConsent />
+    <script>
+      /* Reviewer-only feedback overlay: does nothing unless a reviewer opened ?review. */
+      import { initReview } from '../features/review-overlay/loader';
+      initReview();
+    </script>
   </body>
 </html>
