@@ -12,7 +12,6 @@ ALLOWED_ORIGINS = "https://dkm.pasadenaworks.com"
 enabled = true
 
 # Dedicated namespace for DKM review comments; never share it with another project.
-# Fill in the id from `npx wrangler@4 kv namespace create dkm-review-COMMENTS`.
 [[kv_namespaces]]
 binding = "COMMENTS"
-id = "REPLACE_WITH_NEW_KV_ID"
+id = "627eabf76edf415695e09b7a00a6bff7"  # dkm-review-COMMENTS, created 2026-12-19
