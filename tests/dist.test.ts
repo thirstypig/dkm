@@ -48,12 +48,23 @@ describe.skipIf(!existsSync(DIST))('built site', () => {
     expect(readFileSync(join(DIST, '404.html'), 'utf8')).toContain('<meta name="robots" content="noindex">');
   });
 
-  it('ships no review gate or overlay', () => {
+  // Launch guard, reworked 2026-12-19 for the reviewer-only overlay
+  // (docs/decisions.md): public pages may carry the tiny loader, never the
+  // overlay itself or anything secret.
+  it('loads the review overlay only on demand and ships no review secret', () => {
+    const js = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.js'));
+    const overlay = js.filter((f) => readFileSync(join(DIST, '_astro', f), 'utf8').includes('data-review-panel'));
+    expect(overlay, 'one lazily loaded overlay chunk').toHaveLength(1);
+    const importers = js.filter((f) => f !== overlay[0] && readFileSync(join(DIST, '_astro', f), 'utf8').includes(overlay[0]));
+    expect(importers.length, 'the loader imports the overlay chunk').toBeGreaterThan(0);
     for (const p of pages) {
       const html = readFileSync(p, 'utf8');
+      expect(html, p).not.toContain(overlay[0]);
+      expect(html, p).not.toContain('data-review-panel');
       expect(html, p).not.toContain('/review/');
-      expect(html, p).not.toContain('DKM_REVIEW');
+      expect(html, p).not.toContain('REVIEW_KEY');
     }
+    for (const f of js) expect(readFileSync(join(DIST, '_astro', f), 'utf8'), f).not.toContain('REVIEW_KEY');
     expect(existsSync(join(DIST, 'review'))).toBe(false);
   });
 

@@ -45,6 +45,6 @@ Astro's router needs the route files where they are, so this is about extracting
 - **Build time:** the GitHub Actions log already records test, typecheck and build output. Nothing to add beyond keeping failures loud.
 - **Client errors:** at most, a small `window.onerror` / `unhandledrejection` handler. There is nowhere to send reports without adding a third-party service or a Worker endpoint, and any third-party script is a privacy and approval question for Donyell. Recommend: none until launch, then decide.
 - **Contact form:** Formspree's own dashboard records submissions and failures. The site should keep showing a clear error to the visitor when a submission fails (already part of the form's behavior); that is the user-facing "log".
-- **Review Worker:** Cloudflare's Worker logs (`wrangler tail`) cover the comment API. It is removed at launch.
+- **Review Worker:** Cloudflare's Worker logs (`wrangler tail`, observability on) cover the comment API: refused keys and added comments, never comment text. The overlay logs `[dkm-review]` lines to the reviewer's console only.
 
 **Never log:** visitor names, emails or message text from the inquiry form anywhere outside Formspree.

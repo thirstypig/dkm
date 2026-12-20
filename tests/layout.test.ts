@@ -10,9 +10,10 @@ beforeAll(async () => {
 });
 
 describe('Base layout', () => {
-  it('ships no review gate or overlay', async () => {
+  it('renders no review gate or overlay UI for the public', async () => {
     const html = await container.renderToString(Base, { props: { title: 'T', description: 'D' } });
     expect(html).not.toContain('/review/');
+    expect(html).not.toContain('data-review-panel');
     expect(html).not.toContain('DKM_REVIEW');
   });
 
