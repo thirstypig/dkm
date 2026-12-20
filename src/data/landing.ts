@@ -32,6 +32,8 @@ export interface LandingPage {
   parent?: { name: string; path: string };
   /** schema.org serviceType, on service pages. */
   serviceType?: string;
+  /** Preselects this service on /contact/ from the page's inquiry button. */
+  service?: 'producing' | 'booking';
   cta: string;
 }
 
@@ -41,6 +43,7 @@ export const landingPages: LandingPage[] = [
   {
     path: '/services/talent-producing/',
     published: true,
+    service: 'producing',
     keyword: 'fractional talent producer',
     title: 'Fractional Talent Producer for Shows and Podcasts',
     description: 'Donyell Kennedy-McCullough works as a fractional talent producer for podcasts, interview shows, and series, running the guest side week over week.',
@@ -106,6 +109,7 @@ export const landingPages: LandingPage[] = [
   {
     path: '/services/talent-booking/',
     published: true,
+    service: 'booking',
     keyword: 'talent booking',
     title: 'Talent Booking for Campaigns, Specials, and Events',
     description: 'Talent booking for a single project: Donyell Kennedy-McCullough sources, vets, and books the right people for specials, campaigns, festivals, and summits.',
@@ -234,7 +238,8 @@ export const landingPages: LandingPage[] = [
 
 export const publishedLanding = landingPages.filter((p) => p.published);
 /** The page if it is public, else undefined: use it to decide whether to link. */
-export const livePage = (path: string) => publishedLanding.find((p) => p.path === path);
+// Reads `published` at call time (not the list above), so tests can toggle it.
+export const livePage = (path: string) => landingPages.find((p) => p.published && p.path === path);
 
 const CORE_PATHS = ['/about/', '/contact/', '/services/', '/approach/', '/faq/'];
 const canLink = (href: string) => CORE_PATHS.includes(href) || livePage(href) !== undefined;

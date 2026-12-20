@@ -43,9 +43,9 @@ const action = connected ? `https://formspree.io/f/${formspreeId.trim()}` : unde
   <div class="field">
     <label for="f-service">I’m interested in</label>
     <select id="f-service" name="service">
-      <option>Talent Producing (ongoing series)</option>
-      <option>Talent Booking (single project)</option>
-      <option>Not sure yet</option>
+      <option data-service="producing">Talent Producing (ongoing series)</option>
+      <option data-service="booking">Talent Booking (single project)</option>
+      <option data-service="unsure">Not sure yet</option>
     </select>
   </div>
   <div class="field">
@@ -64,6 +64,9 @@ const action = connected ? `https://formspree.io/f/${formspreeId.trim()}` : unde
 
 <script>
   import { initInquiryForm } from '../scripts/inquiry-form';
+  import { preselectService } from '../scripts/service-preselect';
+  const service = document.getElementById('f-service');
+  if (service instanceof HTMLSelectElement) preselectService(service, location.search);
   const form = document.getElementById('inquiry-form');
   // No action attribute = not connected yet; leave the disabled form alone.
   if (form instanceof HTMLFormElement && form.getAttribute('action')?.startsWith('https://formspree.io/f/')) {

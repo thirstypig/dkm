@@ -9,7 +9,7 @@ const eyebrow = page.parent ? page.eyebrow.split(' · ').slice(1).join(' · ') :
   <p class="eyebrow">{page.parent && <><a href={page.parent.path}>{page.parent.name}</a> · </>}{eyebrow}</p>
   <h1 class="h-display h1">{page.heading}</h1>
   <p class="lede">{page.lede}</p>
-  <div class="actions"><a class="btn btn-primary" href="/contact/">Start an inquiry</a></div>
+  <div class="actions"><a class="btn btn-primary" href={page.service ? `/contact/?service=${page.service}` : '/contact/'}>Start an inquiry</a></div>
   <div class="prose">
     {page.sections.map((s) => (
       <section>
