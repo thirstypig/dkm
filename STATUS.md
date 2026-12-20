@@ -10,7 +10,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - GitHub Pages: a push to `main` deploys after typecheck and tests. HTTPS enforced.
 - DNS: Squarespace Domains. Contact form: Formspree.
 - Analytics: GA4, loaded only after a visitor accepts, so it undercounts.
-- Tests: Vitest (192), including the review Worker.
+- Tests: Vitest (205), including the review Worker; Playwright end-to-end (17 checks on Chromium and WebKit phone).
 - Review comments: `dkm-review` Cloudflare Worker + KV, passphrase-protected; reviewers only.
 
 ## URLs
@@ -18,6 +18,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-19: Playwright end-to-end tests (`npm run e2e`, own CI job): contact form, phone menu and every page, tap areas, indexing, and the review overlay with a mocked Worker.
 - 2026-12-19: Rest of the design review: the service pages' inquiry buttons preselect that service on Contact; 44px tap areas on arrow and footer links; Home cards go straight to the service pages; Who She Works With in the footer; Read links and an inquiry band on the blog list.
 - 2026-12-19: Reviewer-only feedback overlay: comments and pins per page, opened with `?review`, stored in the `dkm-review` Worker behind a passphrase; public visitors load only a 2.6 KB loader (#24).
 - 2026-12-13: Design review fixes: Home shows the pitch and inquiry button on the first phone screen; inquiry buttons near the top of Services, About and the three landing pages; landing copy links to the related pages; smaller cookie banner with 44px buttons (#22).
@@ -36,15 +37,14 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - The title line has no "Former", so it reads as a current role.
 - The logo has no hyphen (Kennedy McCullough); the text does.
 - PSA links open the candidate's Instagram. No links yet for BreZ, Antonio Villaraigosa or Yvette Nicole Brown.
-- No end-to-end tests. A live inquiry has not been tried since GA4 was added.
+- A live inquiry has not been tried since GA4 was added (end-to-end tests cover the form with Formspree mocked).
 - No unused photos: any new photo slot needs a new solo photo.
 
 ## Next up
 1. P1 (Jimmy): see "Needs Jimmy".
 2. P2 (Donyell): approve the 23 remaining posts (next date February 2, 2027), Credits (20) and Press (5); settle the hyphen, REVOLT end date and TV One title.
-3. P2: Playwright end-to-end tests for the form and phone menu (`docs/setup-plan.md`).
-4. P2, last design review item: PSA line on Home (needs Donyell).
-5. P3: Google Business Profile, per-post share images, logo designer pass, Formspree monthly cap.
+3. P2, last design review item: PSA line on Home (needs Donyell).
+4. P3: Google Business Profile, per-post share images, logo designer pass, Formspree monthly cap.
 
 To publish a post, set `draft: false` and add its slug to `tests/schedule.test.ts`. Credits and Press use `published` in `src/data/`. If no post is approved for 60 days, GitHub may pause the job: `gh workflow enable publish-posts.yml`.
 

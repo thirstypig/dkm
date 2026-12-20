@@ -6,13 +6,13 @@ Plans only. Nothing here has been executed.
 
 **What exists:** Vitest with happy-dom and the Astro Container API, 10 test files in `tests/` (73 tests passing on 2026-11-30) (pages, layout, contact form, behavior, brand, contrast, config, built `dist/` output, site data, review overlay), plus the Worker's own tests in `worker/test/`. CI runs test, typecheck and build on every push and PR. **Playwright is not installed as a test dependency**; the Playwright browser tool has been used for screenshots only.
 
-**Install:** `@playwright/test` as a dev dependency, Chromium plus WebKit (WebKit stands in for iPhone Safari, likely common among visitors arriving from Instagram). Run against `npm run build && npm run preview` on port 3200, the same output GitHub Pages serves. Add it to `ci.yml` as a separate job after the build.
+**Done (2026-12-19):** `@playwright/test` with Chromium (desktop) and WebKit at iPhone 13 size, in `e2e/`, run by `npm run e2e` against `astro build` + `astro preview --ignore-lock` on port 3200 (the flag keeps preview in the foreground; Astro otherwise backgrounds it when it detects an agent). CI runs it as its own `e2e` job. Every outside request is intercepted in `e2e/fixtures.ts`: never a real Formspree submission, Worker call or Google request.
 
-**First flows to cover, in order:**
-1. **Contact inquiry:** fill in and submit the form on `/contact/` with the Formspree request intercepted (never a real submission), and confirm the success state; then the error state when the request fails.
-2. **Navigation, including the mobile menu:** at phone width, open the menu (`src/scripts/menu.ts`), visit every page, and confirm each loads with its heading and no console errors.
-3. **Search-engine hiding:** every built page carries the noindex meta and `/robots.txt` disallows all. (Already unit-tested against `dist/`; a browser check confirms what is actually served.)
-4. **Review gate (pre-launch only):** the gate blocks the page until the passphrase is entered, and the overlay can place a comment with the Worker call intercepted. Delete this test at launch along with the gate.
+**Flows covered:**
+1. **Contact:** success and error states with Formspree routed; the service pages' inquiry button preselects the service.
+2. **Navigation:** every sitemap page loads with one `h1` and no console errors; at phone width the menu opens and reaches every nav page; footer links are tappable 12px above and below their text.
+3. **Indexing:** `/robots.txt` allows all and names the sitemap; the 404 is noindex, Home is not.
+4. **Review overlay:** public pages never load it; with `?review` and a mocked Worker, a wrong passphrase errors, a comment posts to the page's thread, a pin on a link doesn't navigate, and "Turn off review" sticks after reload.
 
 ## 2. Module isolation plan
 
