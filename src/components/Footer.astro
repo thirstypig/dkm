@@ -4,9 +4,11 @@ import Logo from './Logo.astro';
 import { publishedPosts } from '../data/blog';
 import { credits } from '../data/credits';
 import { press } from '../data/press';
+import { livePage } from '../data/landing';
 // Sections join the footer only once they are public.
 const more = [
   publishedPosts.length > 0 && { href: '/blog/', label: 'Blog' },
+  livePage('/who-she-works-with/') && { href: '/who-she-works-with/', label: 'Who She Works With' },
   { href: '/faq/', label: 'FAQ' },
   credits.published && { href: '/credits/', label: 'Credits' },
   press.published && { href: '/press/', label: 'Press' },

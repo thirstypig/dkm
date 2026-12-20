@@ -49,6 +49,9 @@ a.logo:hover { color: var(--accent); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .link { font-family: var(--font-ui); font-weight: 500; font-size: 13px; letter-spacing: var(--track-ui); text-transform: uppercase; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
 .link:hover { color: var(--accent); border-color: var(--accent); }
+/* 44px tap area without moving anything: an invisible hit box around the link. */
+.link, .ftr a, .ftr-btn { position: relative; }
+.link::before { content: ''; position: absolute; inset: -14px -6px; }
 
 /* hero split */
 .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; }
@@ -129,6 +132,7 @@ a.logo:hover { color: var(--accent); }
 .ftr .so { display: flex; flex-wrap: wrap; gap: var(--s4); list-style: none; margin: 0; padding: 0; }
 .ftr a { text-decoration: none; }
 .ftr a:hover, .ftr-btn:hover { color: var(--accent); }
+.ftr a::before, .ftr-btn::before { content: ''; position: absolute; inset: -14px -6px; }
 .ftr-btn { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 .consent { position: fixed; left: var(--s3); bottom: var(--s3); z-index: 50; max-width: 360px; background: var(--paper); border: 1px solid var(--ink); border-radius: var(--radius); padding: var(--s3); }
 .consent[hidden] { display: none; }

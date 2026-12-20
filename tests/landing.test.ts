@@ -68,7 +68,7 @@ describe('landing page links', () => {
   it('offer an inquiry button right under the lede', () => {
     for (const p of landingPages) {
       const top = html[p.path].slice(0, html[p.path].indexOf('<h2'));
-      expect(top, p.path).toMatch(/<a [^>]*class="btn btn-primary"[^>]*href="\/contact\/"/);
+      expect(top, p.path).toMatch(/<a [^>]*class="btn btn-primary"[^>]*href="\/contact\/(\?service=(producing|booking))?"/);
     }
   });
 

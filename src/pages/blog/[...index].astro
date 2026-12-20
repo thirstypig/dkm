@@ -2,6 +2,7 @@
 /* Blog index. Built only once a post is published (or in dev, where drafts
    show), so the live site never has an empty blog page. */
 import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
 import { statusOf, visiblePosts } from '../../data/blog';
 
 export function getStaticPaths() {
@@ -22,9 +23,11 @@ const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US'
             <p class="eyebrow">{fmt(p.frontmatter.date)}{statusOf(p) && ` · ${statusOf(p)}`}</p>
             <h2><a href={`/blog/${p.slug}/`}>{p.frontmatter.title}</a></h2>
             <p>{p.frontmatter.description}</p>
+            <a class="link" href={`/blog/${p.slug}/`} aria-label={`Read: ${p.frontmatter.title}`}>Read →</a>
           </li>
         ))}
       </ul>
     </div>
   </section>
+  <CtaBand heading="Have a guest slot to fill?" />
 </Base>

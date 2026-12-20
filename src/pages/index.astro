@@ -7,6 +7,8 @@ import { livePage } from '../data/landing';
 import Logo from '../components/Logo.astro';
 import { site } from '../data/site';
 import hero from '../assets/photos/01-ebony-power100.jpg';
+const producingHref = livePage('/services/talent-producing/') ? '/services/talent-producing/' : '/services/#producing';
+const bookingHref = livePage('/services/talent-booking/') ? '/services/talent-booking/' : '/services/#booking';
 ---
 <Base
   title="Donyell Kennedy-McCullough · Talent Producing & Talent Booking · DKM"
@@ -47,13 +49,13 @@ import hero from '../assets/photos/01-ebony-power100.jpg';
           <div class="num">01</div>
           <h3>Talent Producing</h3>
           <p>Donyell serves as your fractional talent producer, running the guest side of your series week over week — strategy, pipeline, pitches, scheduling, and preparation — credited as Talent Producer.</p>
-          <a class="link" href="/services/#producing">Talent producing →</a>
+          <a class="link" href={producingHref}>Talent producing →</a>
         </div>
         <div class="svc">
           <div class="num">02</div>
           <h3>Talent Booking</h3>
           <p>Identifying, vetting, and booking the right talent for a defined project, campaign, or event, including celebrities who are hard to reach.</p>
-          <a class="link" href="/services/#booking">Talent booking →</a>
+          <a class="link" href={bookingHref}>Talent booking →</a>
         </div>
       </div>
     </div>

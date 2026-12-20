@@ -1,6 +1,6 @@
 # STATUS — DKM
 Last updated: 2026-12-19
-TL;DR: LIVE and public at https://dkm.pasadenaworks.com, ahead of Donyell's sign-off (Jimmy's call). Service pages, privacy page, GA4 with consent and the first blog post (published 2026-12-14) are up; design review items 1, 2, 3 and 6 shipped (#22). A reviewer-only feedback overlay (comments and pins, opened with `?review`) is live (#24). Next: Jimmy leaves a test comment, then shares the review link and the checklist with Donyell.
+TL;DR: LIVE and public at https://dkm.pasadenaworks.com, ahead of Donyell's sign-off (Jimmy's call). Service pages, privacy page, GA4 with consent and the first blog post (published 2026-12-14) are up; design review shipped except the PSA line on Home, which needs Donyell. A reviewer-only feedback overlay (comments and pins, opened with `?review`) is live (#24). Next: Jimmy leaves a test comment, then shares the review link and the checklist with Donyell.
 
 ## What it is
 Marketing site for Donyell Kennedy-McCullough's talent producing and booking business, for producers, networks, brands, agencies and creator-led shows that need Black guests and talent. NOT a pricing page (no pricing anywhere) or a CMS. Built by James on Donyell's behalf.
@@ -18,6 +18,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-19: Rest of the design review: the service pages' inquiry buttons preselect that service on Contact; 44px tap areas on arrow and footer links; Home cards go straight to the service pages; Who She Works With in the footer; Read links and an inquiry band on the blog list.
 - 2026-12-19: Reviewer-only feedback overlay: comments and pins per page, opened with `?review`, stored in the `dkm-review` Worker behind a passphrase; public visitors load only a 2.6 KB loader (#24).
 - 2026-12-13: Design review fixes: Home shows the pitch and inquiry button on the first phone screen; inquiry buttons near the top of Services, About and the three landing pages; landing copy links to the related pages; smaller cookie banner with 44px buttons (#22).
 - 2026-12-13: First blog post, "Why Bookings Fail" (#20). Page headings line up on desktop and tablet (#20).
@@ -42,7 +43,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 1. P1 (Jimmy): see "Needs Jimmy".
 2. P2 (Donyell): approve the 23 remaining posts (next date February 2, 2027), Credits (20) and Press (5); settle the hyphen, REVOLT end date and TV One title.
 3. P2: Playwright end-to-end tests for the form and phone menu (`docs/setup-plan.md`).
-4. P2, rest of the design review: PSA line on Home (needs Donyell); preselect the service on Contact; 44px tap areas for footer and arrow links; Home cards straight to the service pages, Who She Works With in the footer; "Read" link and inquiry band on the blog list.
+4. P2, last design review item: PSA line on Home (needs Donyell).
 5. P3: Google Business Profile, per-post share images, logo designer pass, Formspree monthly cap.
 
 To publish a post, set `draft: false` and add its slug to `tests/schedule.test.ts`. Credits and Press use `published` in `src/data/`. If no post is approved for 60 days, GitHub may pause the job: `gh workflow enable publish-posts.yml`.
