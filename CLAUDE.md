@@ -16,7 +16,8 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
 ## Commands
 `npm run dev` / `npm run preview` (port **3200**, strict — see
 `~/Projects/MASTER-PORTS.md`; `npm run preview:stop` clears a stale daemon) ·
-`npm test` · `npm run typecheck` · `npm run build`.
+`npm test` · `npm run typecheck` · `npm run build` · `npm run e2e`
+(Playwright, Chromium + WebKit phone, builds and serves the site itself).
 
 ## Hard rules
 - **No pricing anywhere** on the site (tests enforce it).
@@ -112,7 +113,7 @@ install fails with EACCES / `edgesOut`, add `--cache .superpowers/npm-cache`.
 - Layout: `src/pages/` (one thin route file per page), `src/components/`, `src/layouts/Base.astro`, `src/data/` (`site.ts` is the single source for names, links and the form id), `src/scripts/` (client scripts), `src/styles/`, `tests/`.
 - Run the app: `npm run dev` (port 3200). Production check: `npm run build` then `npm run preview`.
 - Run the tests: `npm test` (Vitest, `tests/`), `npm run typecheck`. CI (`.github/workflows/ci.yml`) runs test, typecheck and build.
-- Playwright is NOT installed as a test dependency. (`.playwright-mcp/` is only screenshot output from the browser tool.) See `docs/setup-plan.md`.
+- End-to-end: `npm run e2e` (Playwright, `e2e/`, outside requests intercepted in `e2e/fixtures.ts`). `.playwright-mcp/` is only screenshot output from the browser tool. See `docs/setup-plan.md`.
 
 ## Communication rules
 - End every task with a summary of 5 lines or fewer: what changed, what was tested and how, what is NOT tested, risks, and decisions needed from me.
@@ -127,7 +128,7 @@ install fails with EACCES / `edgesOut`, add `--cache .superpowers/npm-cache`.
 - Never edit a test just to make it pass without telling me why.
   - Exception already written into "Hard rules" above: launching (removing noindex, robots disallow, the gate and the overlay) is meant to break tests, and updating them is part of that deliberate change. Still say which tests changed and why.
 - Every user-facing feature or page change needs a Playwright check of its main flow.
-  - Playwright is not installed yet. Until it is, say "NOT tested end to end" in the summary rather than skipping the line.
+  - Add or extend a spec in `e2e/` and run `npm run e2e`. If a flow isn't covered, say "NOT tested end to end" in the summary rather than skipping the line.
 - Run the full test suite and show me the results before saying a task is done.
 
 ## Architecture rules

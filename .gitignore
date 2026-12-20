@@ -6,6 +6,8 @@ dist/
 !.claude/commands/
 .superpowers/
 .playwright-mcp/
+test-results/
+playwright-report/
 
 # Secrets
 .env
