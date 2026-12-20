@@ -2,6 +2,11 @@ name = "dkm-review"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
+# The site calls https://dkm-review.jimmyc316.workers.dev (src/data/site.ts),
+# so keep workers.dev on. No per-version preview URLs: nothing needs them.
+workers_dev = true
+preview_urls = false
+
 [vars]
 # Only the live DKM site may call this Worker from a browser.
 ALLOWED_ORIGINS = "https://dkm.pasadenaworks.com"
