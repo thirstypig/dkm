@@ -67,10 +67,13 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
   (`tests/reading-level.test.ts`). Start from Donyell's LinkedIn wording; claim
   nothing it doesn't support. Posts are in her first person, pages in third.
 
-## Current status (2026-12-16)
-Live and public, ahead of Donyell's sign-off (James's call). Everything is merged through PR #22 (design review items 1, 2, 3, 6); items 4, 5, 7, 8, 9 are listed in STATUS.md "Next up". Waiting on Donyell: the approval
-checklist (private claude.ai doc James has to share), 23 draft posts, Credits,
-Press, logo hyphen. Full picture in `STATUS.md`.
+## Current status (2026-12-19)
+Live and public, ahead of Donyell's sign-off (James's call). Merged through PR #27:
+reviewer-only feedback overlay (#24), the rest of the design review except the
+PSA line on Home (#26), Playwright end-to-end tests (#27). Waiting on James: a
+live test comment via `?review`, then sending Donyell the review link and the
+approval checklist. Waiting on Donyell: 23 draft posts, Credits, Press, logo
+hyphen, PSA line. Full picture in `STATUS.md`.
 
 ## Traps
 - **GA4 settings passed to `gtag('config')` were ignored** (cookie domain, ad
@@ -88,6 +91,13 @@ Press, logo hyphen. Full picture in `STATUS.md`.
 - Auto mode blocks publish-type commands (`gh repo create`, `wrangler
   deploy`); ask James to run them with `!`.
 - Screenshot/browser tools write into `.playwright-mcp/` (git-ignored).
+- **`astro preview` goes to the background when it detects an agent**, so
+  Playwright's `webServer` saw it "exit early". The e2e config runs it with
+  `--ignore-lock` (stays in the foreground). Stop a stray one with
+  `npm run preview:stop`.
+- **Stacked PRs + squash merge conflict.** After merging the lower PR, replay
+  the next one with `git rebase --onto origin/main <old-lower-commit> <branch>`
+  and force-push with `--force-with-lease`.
 
 ## Status file
 STATUS.md is read by Jimmy's claude.ai assistant as the source of truth.

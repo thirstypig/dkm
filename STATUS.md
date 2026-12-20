@@ -1,6 +1,6 @@
 # STATUS — DKM
 Last updated: 2026-12-19
-TL;DR: LIVE and public at https://dkm.pasadenaworks.com, ahead of Donyell's sign-off (Jimmy's call). Service pages, privacy page, GA4 with consent and the first blog post (published 2026-12-14) are up; design review shipped except the PSA line on Home, which needs Donyell. A reviewer-only feedback overlay (comments and pins, opened with `?review`) is live (#24). Next: Jimmy leaves a test comment, then shares the review link and the checklist with Donyell.
+TL;DR: LIVE and public at https://dkm.pasadenaworks.com, ahead of Donyell's sign-off (Jimmy's call). Service pages, privacy page, GA4 with consent and the first blog post (published 2026-12-14) are up; design review shipped except the PSA line on Home, which needs Donyell. A reviewer-only feedback overlay (comments and pins, opened with `?review`) is live (#24), and Playwright end-to-end tests run on every PR (#27). Next: Jimmy leaves a test comment, then shares the review link and the checklist with Donyell.
 
 ## What it is
 Marketing site for Donyell Kennedy-McCullough's talent producing and booking business, for producers, networks, brands, agencies and creator-led shows that need Black guests and talent. NOT a pricing page (no pricing anywhere) or a CMS. Built by James on Donyell's behalf.
@@ -55,6 +55,7 @@ To publish a post, set `draft: false` and add its slug to `tests/schedule.test.t
 - Full log with reasons: `docs/decisions.md`.
 
 ## Needs Jimmy
+- Make sure the review passphrase is long (the Worker has no limit on guesses); change it with `wrangler secret put REVIEW_KEY` if not.
 - Leave one test comment at `https://dkm.pasadenaworks.com/?review` (the live Worker path is untested). Then send Donyell `https://dkm.pasadenaworks.com/?review` and the passphrase privately, not in the same message.
 - Share the approval checklist with Donyell; it is private to Jimmy.
 - Choose who receives form inquiries, and check Formspree's Spam tab.
