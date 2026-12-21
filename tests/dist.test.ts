@@ -48,23 +48,23 @@ describe.skipIf(!existsSync(DIST))('built site', () => {
     expect(readFileSync(join(DIST, '404.html'), 'utf8')).toContain('<meta name="robots" content="noindex">');
   });
 
-  // Launch guard, reworked 2026-12-19 for the reviewer-only overlay
-  // (docs/decisions.md): public pages may carry the tiny loader, never the
-  // overlay itself or anything secret.
-  it('loads the review overlay only on demand and ships no review secret', () => {
+  // Launch guard, reworked 2026-12-21 for Nodding (docs/decisions.md): public pages carry
+  // only the tiny loader. Nodding's script is added at run time, in review mode only, so no
+  // page links to it and nothing from the old overlay or its Worker ships.
+  it('ships only the review loader: no Nodding tag in the pages, no old overlay', () => {
     const js = readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.js'));
-    const overlay = js.filter((f) => readFileSync(join(DIST, '_astro', f), 'utf8').includes('data-review-panel'));
-    expect(overlay, 'one lazily loaded overlay chunk').toHaveLength(1);
-    const importers = js.filter((f) => f !== overlay[0] && readFileSync(join(DIST, '_astro', f), 'utf8').includes(overlay[0]));
-    expect(importers.length, 'the loader imports the overlay chunk').toBeGreaterThan(0);
+    const all = js.map((f) => readFileSync(join(DIST, '_astro', f), 'utf8')).join('\n');
     for (const p of pages) {
       const html = readFileSync(p, 'utf8');
-      expect(html, p).not.toContain(overlay[0]);
+      // Astro inlines the small loader, so the address is in the page as text in its code;
+      // what must never be there is a tag that loads Nodding for everyone.
+      expect(html + all, p).toContain('nodding.pasadenaworks.com/v1/nodding.js');
+      expect(html, p).not.toMatch(/<script[^>]+src=["']https:\/\/nodding\./);
       expect(html, p).not.toContain('data-review-panel');
       expect(html, p).not.toContain('/review/');
-      expect(html, p).not.toContain('REVIEW_KEY');
     }
-    for (const f of js) expect(readFileSync(join(DIST, '_astro', f), 'utf8'), f).not.toContain('REVIEW_KEY');
+    for (const old of ['data-review-panel', 'dkm-review.jimmyc316', 'REVIEW_KEY'])
+      expect(all, old).not.toContain(old);
     expect(existsSync(join(DIST, 'review'))).toBe(false);
   });
 

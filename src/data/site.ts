@@ -23,10 +23,6 @@ export const site = {
   /* GA4 measurement ID (property "DKM - Donyell Kennedy-McCullough", in the
      Thirsty Pig Analytics account). Public by design; loads only on consent. */
   gaMeasurementId: 'G-FDQC78PS0V',
-  /* dkm-review Worker for the reviewer-only feedback overlay
-     (src/features/review-overlay, worker/). Public by design: every request
-     needs the REVIEW_KEY passphrase, which never ships in the site. */
-  reviewApi: 'https://dkm-review.jimmyc316.workers.dev',
 
   socials: [
     { label: 'Instagram', href: 'https://www.instagram.com/donyellkennedymccullough/', handle: '@donyellkennedymccullough' },

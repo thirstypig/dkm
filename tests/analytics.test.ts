@@ -34,8 +34,19 @@ describe('analytics consent', () => {
     const calls = window.dataLayer!.map((a) => Array.from(a as ArrayLike<unknown>));
     expect(calls[0]).toEqual(['set', {
       allow_google_signals: false, allow_ad_personalization_signals: false, cookie_domain: 'dkm.pasadenaworks.com',
+      page_location: location.origin + location.pathname + location.search,
     }]);
     expect(calls.at(-1)).toEqual(['config', ID]);
+  });
+
+  it('never sends the part after # (a Nodding sign-in token can be there)', () => {
+    history.replaceState(null, '', '/about/?x=1#nodding-login=' + 'T'.repeat(43));
+    start();
+    el('[data-consent="accept"]').click();
+    const calls = window.dataLayer!.map((a) => Array.from(a as ArrayLike<unknown>));
+    expect(JSON.stringify(calls)).not.toContain('nodding-login');
+    expect((calls[0][1] as { page_location: string }).page_location).toMatch(/\/about\/\?x=1$/);
+    history.replaceState(null, '', '/');
   });
 
   it('decline loads nothing and does not ask again', () => {
