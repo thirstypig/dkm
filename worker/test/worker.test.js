@@ -1,7 +1,7 @@
 // Review-comment Worker. Runs in the root Vitest suite so CI covers it.
 import { describe, it, expect } from "vitest";
 import worker from "../src/index.js";
-import { validThread, parseComment, newestFirst, MAX_TEXT, MAX_NAME, MAX_PER_THREAD } from "../src/lib.js";
+import { validThread, newestFirst } from "../src/lib.js";
 
 const ORIGIN = "https://dkm.pasadenaworks.com";
 const KEY = "test-review-key";
@@ -31,8 +31,6 @@ describe("auth", () => {
 
   it("accepts the right key", async () => {
     expect((await worker.fetch(req("/comments?thread=home"), env())).status).toBe(200);
-    const post = req("/comments", { method: "POST", body: { thread: "home", text: "hi" } });
-    expect((await worker.fetch(post, env())).status).toBe(201);
   });
 
   it("fails closed when the secret is not set", async () => {
@@ -66,36 +64,6 @@ describe("threads", () => {
   });
 });
 
-describe("parseComment", () => {
-  it("trims, rejects empty and over-long text", () => {
-    expect(parseComment({ thread: "home", text: "  hi \n" }, meta).comment.text).toBe("hi");
-    expect(parseComment({ thread: "home", text: "   " }, meta).error).toMatch(/empty/);
-    expect(parseComment({ thread: "home", text: 5 }, meta).error).toMatch(/empty/);
-    expect(parseComment({ thread: "home", text: "x".repeat(MAX_TEXT + 1) }, meta).error).toMatch(/longer/);
-    expect(parseComment({ thread: "home", text: "x".repeat(MAX_TEXT) }, meta).comment).toBeTruthy();
-  });
-
-  it("needs both pin coordinates, 0–100, and a band", () => {
-    const pin = { thread: "home", text: "t", xPercent: 10, yPercent: 20, band: "phone" };
-    expect(parseComment(pin, meta).comment).toMatchObject({ xPercent: 10, yPercent: 20, band: "phone" });
-    expect(parseComment({ ...pin, yPercent: undefined }, meta).error).toMatch(/both/);
-    expect(parseComment({ ...pin, xPercent: 101 }, meta).error).toMatch(/0–100/);
-    expect(parseComment({ ...pin, band: undefined }, meta).error).toMatch(/band/);
-    expect(parseComment({ ...pin, band: "watch" }, meta).error).toMatch(/band/);
-  });
-
-  it("rejects a band without a pin", () => {
-    expect(parseComment({ thread: "home", text: "t", band: "desktop" }, meta).error).toMatch(/band/);
-  });
-
-  it("keeps an optional trimmed name up to the cap", () => {
-    expect(parseComment({ thread: "home", text: "t", name: " Donyell " }, meta).comment.name).toBe("Donyell");
-    expect(parseComment({ thread: "home", text: "t", name: "  " }, meta).comment.name).toBeUndefined();
-    expect(parseComment({ thread: "home", text: "t", name: "x".repeat(MAX_NAME + 1) }, meta).error).toMatch(/name/i);
-    expect(parseComment({ thread: "home", text: "t", name: 7 }, meta).error).toMatch(/name/i);
-  });
-});
-
 describe("storage", () => {
   it("GET returns newest first", async () => {
     const list = [
@@ -107,19 +75,13 @@ describe("storage", () => {
     expect(newestFirst(list)[0].id).toBe("b");
   });
 
-  it("POST stores under its own thread", async () => {
-    const kv = fakeKV();
-    const res = await worker.fetch(req("/comments", { method: "POST", body: { thread: "blog/x", text: "note" } }), env(kv));
-    expect(res.status).toBe(201);
-    expect(JSON.parse(kv.store.get("blog/x"))[0].text).toBe("note");
-    expect([...kv.store.keys()]).toEqual(["blog/x"]);
-  });
-
-  it("refuses past the per-thread cap", async () => {
-    const full = Array.from({ length: MAX_PER_THREAD }, (_, i) => ({ id: String(i), text: "x", createdAt: meta.createdAt }));
-    const res = await worker.fetch(req("/comments", { method: "POST", body: { thread: "home", text: "one more" } }),
-      env(fakeKV({ home: JSON.stringify(full) })));
-    expect(res.status).toBe(409);
+  it("is read-only: refuses a new comment, even with the key, and changes nothing", async () => {
+    const before = JSON.stringify([{ id: "a", text: "old", createdAt: meta.createdAt }]);
+    const kv = fakeKV({ home: before });
+    const res = await worker.fetch(req("/comments", { method: "POST", body: { thread: "home", text: "note" } }), env(kv));
+    expect(res.status).toBe(410);
+    expect((await res.json()).error).toMatch(/Nodding/);
+    expect([...kv.store.entries()]).toEqual([["home", before]]);
   });
 
   it("rejects an invalid thread on GET", async () => {

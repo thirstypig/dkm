@@ -10,7 +10,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - GitHub Pages: a push to `main` deploys after typecheck and tests. HTTPS enforced.
 - DNS: Squarespace Domains. Contact form: Formspree.
 - Analytics: GA4, loaded only after a visitor accepts, so it undercounts.
-- Tests: Vitest (205), including the review Worker; Playwright end-to-end (17 checks on Chromium and WebKit phone).
+- Tests: Vitest (194), including the review Worker; Playwright end-to-end (17 checks on Chromium and WebKit phone).
 - Review comments: Nodding (nodding.pasadenaworks.com, site `dkm`), loaded only in review mode. The old `dkm-review` Worker is retired (read-only).
 
 ## URLs
@@ -55,7 +55,7 @@ To publish a post, set `draft: false` and add its slug to `tests/schedule.test.t
 - Full log with reasons: `docs/decisions.md`.
 
 ## Needs Jimmy
-- Leave one test comment at `https://dkm.pasadenaworks.com/?review` (the live Worker path is untested). Then send Donyell `https://dkm.pasadenaworks.com/?review` and the passphrase privately, not in the same message.
+- Add Donyell as an approver in Nodding's admin (site `dkm`), then send her `https://dkm.pasadenaworks.com/?review`. She signs in with an email link; there is no passphrase.
 - Share the approval checklist with Donyell; it is private to Jimmy.
 - Choose who receives form inquiries, and check Formspree's Spam tab.
 - Read the privacy page wording (no lawyer has).
