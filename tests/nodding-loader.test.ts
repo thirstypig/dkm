@@ -40,6 +40,15 @@ describe('Nodding loader', () => {
     expect(localStorage.getItem(REVIEW_KEY)).toBeNull();
   });
 
+  it('?review=off also turns it off for someone signed in, and forgets the sign-in here', () => {
+    localStorage.setItem(REVIEW_KEY, '1');
+    localStorage.setItem(SESSION_KEY, 'S'.repeat(43));
+    go('/?review=off');
+    expect(initReview()).toBe(false);
+    expect(tag()).toBeNull();
+    expect(localStorage.getItem(SESSION_KEY)).toBeNull();
+  });
+
   it('loads for someone already signed in to Nodding', () => {
     localStorage.setItem(SESSION_KEY, 'S'.repeat(43));
     expect(initReview()).toBe(true);

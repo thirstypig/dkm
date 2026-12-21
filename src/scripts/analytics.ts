@@ -43,6 +43,8 @@ export function initConsent({ id, liveHost, host = location.hostname }: Options)
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_domain: liveHost, // not the parent domain, which is another site
+      // Never the part after #: Nodding's sign-in link carries a one-time token there.
+      page_location: location.origin + location.pathname + location.search,
     });
     window.gtag('js', new Date());
     window.gtag('config', id);

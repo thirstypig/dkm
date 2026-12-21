@@ -5,7 +5,8 @@
  *
  * It adds Nodding's script when this browser is in review mode (a page was opened with ?review;
  * ?review=off turns it off), when someone is already signed in to Nodding, or when the page was
- * opened from Nodding's sign-in email (#nodding-login=…).
+ * opened from Nodding's sign-in email (#nodding-login=…). ?review=off also forgets this browser's
+ * Nodding sign-in, so it turns review mode off for everyone.
  *
  * The two keys are Nodding's own, so Nodding agrees about review mode (the DKM site in Nodding
  * has "Reviewers only" on).
@@ -25,9 +26,10 @@ export function initReview(): boolean {
   const url = new URL(location.href);
   const asked = url.searchParams.get('review');
   if (asked !== null) {
-    if (asked === 'off') store.del(REVIEW_KEY); else store.set(REVIEW_KEY, '1');
+    if (asked === 'off') { store.del(REVIEW_KEY); store.del(SESSION_KEY); } else store.set(REVIEW_KEY, '1');
     url.searchParams.delete('review');
     history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    if (asked === 'off') return false;
   }
   const on = store.get(REVIEW_KEY) === '1' || store.get(SESSION_KEY) !== null || /nodding-login=/.test(location.hash);
   if (!on) return false;
