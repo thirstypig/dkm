@@ -48,15 +48,19 @@ Domains (`pasadenaworks.com`; `dkm` CNAME → `thirstypig.github.io`).
 - **Analytics:** GA4 (`gaMeasurementId` in `site.ts`) loads only after the
   visitor accepts, only on the live hostname (`src/scripts/analytics.ts`). Never
   send form contents to it. If collection changes, update `/privacy/`.
-- **Reviewer-only feedback overlay** (since 2026-12-19; the pre-launch gate
-  stays gone): `src/features/review-overlay/`, loaded by one script in
-  `Base.astro`. Public visitors get a ~2.5 KB loader and nothing else; the
-  overlay chunk loads only after `?review` (remembered per browser, "Turn off
-  review" clears it). Comments live in the `dkm-review` Worker (`worker/`, KV
-  `dkm-review-COMMENTS`); every request needs the `REVIEW_KEY` Worker secret,
-  which **never goes in the repo, the site or chat**. Thread = page path; pins
-  carry a phone/tablet/desktop band. Worker tests run in `npm test`. Deploy:
-  `cd worker && npx wrangler@4 deploy` (James, with `!`).
+- **Reviewer-only feedback: Nodding** (since 2026-12-21; replaces the
+  2026-12-19 overlay): `src/features/nodding/loader.ts`, inlined by Astro into
+  every page from `Base.astro`. It adds Nodding's script
+  (nodding.pasadenaworks.com, site key `dkm`, "Reviewers only" on) only after
+  `?review` (remembered; `?review=off` forgets), for someone signed in to
+  Nodding, or on a page opened from Nodding's sign-in email. **Public visitors
+  never contact Nodding** (an e2e test checks it), so the privacy page needs no
+  change. Reviewers sign in with an email link; who may review and comment
+  resolving are in Nodding's admin. Tests stub Nodding's script and never call it.
+- The old `dkm-review` Worker (`worker/`, KV `dkm-review-COMMENTS`, which was
+  empty) is retired: read-only, kept two weeks, then James decides about
+  deleting it. Its `REVIEW_KEY` secret **never goes in the repo, the site or
+  chat**, and is no longer handed to anyone.
 - Photos: only Donyell, only from `src/assets/photos/`. No children, other
   talent, or third-party images. **Never repeat a photo or an outfit** across the
   site: `tests/photos.test.ts` maps each file to its look. No spare looks remain.

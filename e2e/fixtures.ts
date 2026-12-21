@@ -1,8 +1,6 @@
 import { test as base, expect, type Page } from '@playwright/test';
 
-export const WORKER = 'https://dkm-review.jimmyc316.workers.dev';
-
-/** Every page: outside requests are blocked (Formspree and the Worker are
+/** Every page: outside requests are blocked (Formspree and Nodding are
  *  routed per test, after this), analytics consent is "declined" so the
  *  banner stays out of the way, and console errors are collected. */
 export const test = base.extend<{ errors: string[] }>({
