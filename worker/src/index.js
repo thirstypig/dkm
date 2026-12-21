@@ -1,14 +1,15 @@
-// Reviewer-only comments for the live site (https://dkm.pasadenaworks.com).
+// RETIRED 2026-12-21: read-only. Feedback moved to Nodding (nodding.pasadenaworks.com).
+// Kept so old comments stay readable; James decides about deleting it.
 //
 //   GET  /comments?thread=blog/x  → { comments: [...] } newest first
-//   POST /comments {thread, text, name?, xPercent?, yPercent?, band?} → { comment }
+//   POST /comments → 410, nothing is saved
 //
 // Every request needs `Authorization: Bearer <REVIEW_KEY>`, a Worker secret
 // (`wrangler secret put REVIEW_KEY`). The site is public, so the key is never
-// in the page's JS: the reviewer types it once in the overlay.
+// in the page's JS.
 // KV key = thread id, value = JSON array of comments.
 
-import { validThread, parseComment, newestFirst, sameKey, MAX_BODY, MAX_PER_THREAD } from "./lib.js";
+import { validThread, newestFirst, sameKey } from "./lib.js";
 
 function cors(origin, env) {
   const allowed = (env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean);
@@ -62,20 +63,7 @@ export default {
     }
 
     if (request.method === "POST") {
-      const raw = await request.text();
-      if (raw.length > MAX_BODY) return json({ error: "Request too large" }, 413, corsHeaders);
-      let body;
-      try { body = JSON.parse(raw); } catch { return json({ error: "Body must be JSON" }, 400, corsHeaders); }
-      const { comment, error } = parseComment(body, { id: crypto.randomUUID(), createdAt: new Date().toISOString() });
-      if (error) return json({ error }, 400, corsHeaders);
-      // Read-modify-write is not atomic in KV: two posts in the same instant can
-      // drop one. Fine for a handful of reviewers; use a Durable Object if not.
-      const list = await readList(env, body.thread);
-      if (list.length >= MAX_PER_THREAD) return json({ error: "This page has too many comments" }, 409, corsHeaders);
-      list.push(comment);
-      await env.COMMENTS.put(body.thread, JSON.stringify(list));
-      console.log("[dkm-review] comment added", body.thread);
-      return json({ comment }, 201, corsHeaders);
+      return json({ error: "This review tool is read-only. Feedback has moved to Nodding." }, 410, corsHeaders);
     }
 
     return json({ error: "Method not allowed" }, 405, { ...corsHeaders, Allow: "GET, POST, OPTIONS" });
