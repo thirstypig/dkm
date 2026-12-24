@@ -1,7 +1,7 @@
 # DKM
 
 Site for Donyell Kennedy-McCullough — talent producing and booking.
-Live (unlisted, noindex): https://dkm.pasadenaworks.com
+Live (public and indexed since 2026-12-11): https://dkm.pasadenaworks.com
 
 ```sh
 npm ci
