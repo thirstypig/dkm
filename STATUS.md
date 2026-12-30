@@ -18,6 +18,7 @@ Marketing site for Donyell Kennedy-McCullough's talent producing and booking bus
 - Repo: https://github.com/thirstypig/dkm
 
 ## Shipped recently
+- 2026-12-30: Nodding's panel shows this site's version, build and last update.
 - 2026-12-19: Playwright end-to-end tests (`npm run e2e`, own CI job): contact form, phone menu and every page, tap areas, indexing, and the review overlay with a mocked Worker.
 - 2026-12-19: Rest of the design review: the service pages' inquiry buttons preselect that service on Contact; 44px tap areas on arrow and footer links; Home cards go straight to the service pages; Who She Works With in the footer; Read links and an inquiry band on the blog list.
 - 2026-12-19: Reviewer-only feedback overlay: comments and pins per page, opened with `?review`, stored in the `dkm-review` Worker behind a passphrase; public visitors load only a 2.6 KB loader (#24).
