@@ -13,8 +13,21 @@
  */
 export const NODDING_SRC = 'https://nodding.pasadenaworks.com/v1/nodding.js';
 export const SITE_KEY = 'dkm';
+/** The version line in Nodding's panel. Raise the version when reviewers would notice a change.
+ *  The build is GitHub's own count of deploys (astro.config.mjs); a build on a laptop has none. */
+export const SITE_VERSION = '1.0';
+const BUILD: string = typeof __BUILD_NUMBER__ === 'string' ? __BUILD_NUMBER__ : '';
+const BUILT_AT: string = typeof __BUILT_AT__ === 'string' ? __BUILT_AT__ : '';
 export const REVIEW_KEY = `nodding:review:${SITE_KEY}`;
 export const SESSION_KEY = `nodding:session:${SITE_KEY}`;
+
+function addMeta(name: string, content: string): void {
+  if (!content || document.querySelector(`meta[name="${name}"]`)) return;
+  const m = document.createElement('meta');
+  m.name = name;
+  m.content = content;
+  document.head.append(m);
+}
 
 const store = {
   get(k: string): string | null { try { return localStorage.getItem(k); } catch { return null; } },
@@ -33,6 +46,8 @@ export function initReview(): boolean {
   }
   const on = store.get(REVIEW_KEY) === '1' || store.get(SESSION_KEY) !== null || /nodding-login=/.test(location.hash);
   if (!on) return false;
+  addMeta('nodding-release', `Version ${SITE_VERSION}${BUILD ? ` · Build ${BUILD}` : ''}`);
+  addMeta('nodding-updated', BUILT_AT);
   if (!document.querySelector(`script[src="${NODDING_SRC}"]`)) {
     const s = document.createElement('script');
     s.src = NODDING_SRC;

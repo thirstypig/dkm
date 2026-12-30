@@ -18,12 +18,14 @@ describe('Nodding loader', () => {
     go('/about/');
     expect(initReview()).toBe(false);
     expect(tag()).toBeNull();
+    expect(document.querySelector('meta[name^="nodding-"]')).toBeNull();
   });
 
   it('?review adds the Nodding tag for site "dkm", remembers it and tidies the URL', () => {
     go('/about/?review&x=1#top');
     expect(initReview()).toBe(true);
     expect(tag()!.dataset.site).toBe('dkm');
+    expect(document.querySelector<HTMLMetaElement>('meta[name="nodding-release"]')!.content).toMatch(/^Version \d+\.\d+/);
     expect(localStorage.getItem(REVIEW_KEY)).toBe('1');
     expect(location.pathname + location.search + location.hash).toBe('/about/?x=1#top');
     document.head.innerHTML = '';
